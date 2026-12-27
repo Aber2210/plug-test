@@ -1,0 +1,70 @@
+# Moox v5 服务端本地演示/自托管编排样例：docker compose up -d --build
+# 数据持久化：moox-data 卷挂 /app/data（SQLite WAL + outbox）；重启容器账号/订单/配置不丢。
+# 定位：本文件是「本地模式（MOOX_MODE: local）」开箱演示栈（沙箱收银闭环演示可用）。
+#   - 即便 NODE_ENV=production（容器内构建运行口径），也显式 MOOX_MODE=local，不触发 bootModeGate 物理清库；
+#   - 若要在正式生产环境部署（MOOX_MODE=production、真实支付网关、审批/v1 策略），请使用同目录
+#     docker-compose.prod.yml（生产示例），切勿把本演示栈直接暴露公网。
+# TLS 由本机反代承担（Caddy/Nginx 终止后转发到 http://127.0.0.1:8787；端口仅绑定宿主机回环 127.0.0.1）。
+# 反代注意：只在你信任的 Caddy/Nginx 上设置/覆盖 X-Forwarded-For（proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for），
+#   并保证 MOOX_TRUST_PROXY 包含该反代地址（默认 127.0.0.1,::1 覆盖本机回环反代）。
+services:
+  moox-server:
+    # 构建 context 为仓库根（tsup 需解析仓库根 client-core 共享模块；与 server/Dockerfile 对齐）
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: moox-server:5.0.0-s2
+    container_name: moox-server
+    restart: unless-stopped
+    ports:
+      # 仅绑定宿主机回环，避免直接暴露 8787 到所有网卡（A-105）；由本机反代转发
+      - "127.0.0.1:8787:8787"
+    environment:
+      NODE_ENV: production
+      MOOX_HOST: 0.0.0.0
+      PORT: "8787"
+      # ---- 模式门控：本地演示显式 local（绝不因 NODE_ENV 隐式触发 production 清库）----
+      MOOX_MODE: local
+      # ---- 必填（生产 fail-fast 校验）----
+      MOOX_AUTH_SECRET: "${MOOX_AUTH_SECRET:?请在 .env 或环境变量中设置 32+ 位随机密钥}"
+      # ---- 来源白名单（Origin/Host 校验 + better-auth trustedOrigins）----
+      MOOX_ORIGIN: "${MOOX_ORIGIN:-http://localhost:8787}"
+      MOOX_EXTENSION_IDS: "${MOOX_EXTENSION_IDS:-}"
+      MOOX_BASE_URL: "${MOOX_BASE_URL:-}"
+      # ---- 管理员引导（该邮箱注册后自动授予 admin 角色）----
+      ADMIN_BOOTSTRAP_EMAIL: "${ADMIN_BOOTSTRAP_EMAIL:-}"
+      # ---- 注册审批：默认 0 = 新账号 pending 待管理员审批（安全默认）；审批入口：管理台用户页 / POST /api/v2/admin/users/:id/role {role:"user"} ----
+      MOOX_AUTO_APPROVE_SIGNUP: "${MOOX_AUTO_APPROVE_SIGNUP:-0}"
+      # ---- 受信反代 IP/CIDR（逗号分隔，绝不布尔 true；空串=false 不信 XFF）----
+      MOOX_TRUST_PROXY: "${MOOX_TRUST_PROXY:-127.0.0.1,::1}"
+      # ---- AI 上游（可留空 = 沙箱应答；也可在管理台运行时配置）----
+      MOOX_AI_UPSTREAM_BASE: "${MOOX_AI_UPSTREAM_BASE:-}"
+      MOOX_AI_UPSTREAM_KEY: "${MOOX_AI_UPSTREAM_KEY:-}"
+      MOOX_AI_MODELS: "${MOOX_AI_MODELS:-moox-lite,moox-pro,moox-max}"
+      # ---- 支付驱动：sandbox / hyperswitch / off（未知值拒绝启动）；off = 显式关闭支付不回落沙箱 ----
+      MOOX_PAY_DRIVER: "${MOOX_PAY_DRIVER:-sandbox}"
+      # 本地 local 模式不受生产沙箱门控影响；如临时切 MOOX_MODE=production 需显式设 1 才开放沙箱
+      MOOX_ALLOW_SANDBOX_PAY: "${MOOX_ALLOW_SANDBOX_PAY:-}"
+      # ---- v1 退役策略：ISO 日期（含当日零点起所有 /api/* v1 路由 410 + Sunset；空串 = 暂不退役保留兼容层）----
+      # 例：MOOX_LEGACY_V1_RETIRE_AT=2027-06-30；到期回滚只需清空该变量重启（无需发版）
+      MOOX_LEGACY_V1_RETIRE_AT: "${MOOX_LEGACY_V1_RETIRE_AT:-}"
+      # ---- SMTP（可选；未配置时验证码落 data/outbox 沙箱驱动）----
+      MOOX_SMTP_HOST: "${MOOX_SMTP_HOST:-}"
+      MOOX_SMTP_PORT: "${MOOX_SMTP_PORT:-}"
+      MOOX_SMTP_USER: "${MOOX_SMTP_USER:-}"
+      MOOX_SMTP_PASS: "${MOOX_SMTP_PASS:-}"
+      MOOX_SMTP_FROM: "${MOOX_SMTP_FROM:-}"
+      # ---- 限流 / 冷却 ----
+      MOOX_GLOBAL_RATE_LIMIT_MAX: "${MOOX_GLOBAL_RATE_LIMIT_MAX:-300}"
+      MOOX_OTP_RESEND_COOLDOWN_SECONDS: "${MOOX_OTP_RESEND_COOLDOWN_SECONDS:-60}"
+    volumes:
+      - moox-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/v2/health').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  moox-data:
