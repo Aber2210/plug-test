@@ -1,0 +1,33 @@
+name: browser-cap
+on:
+  push:
+    branches:
+      - remain-browser-cap
+jobs:
+  win-headed:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: install pw-core
+        run: npm install --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: run win headed probe
+        shell: pwsh
+        run: node probes-cap/win-headed.mjs
+  ubuntu-xvfb-ext:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: install pw + chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core@1.65.1
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: launch MV3 under xvfb
+        run: xvfb-run -a node probes-cap/ubuntu-ext.mjs
