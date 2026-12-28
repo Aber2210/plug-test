@@ -1,0 +1,244 @@
+import { loadPlaywright, resolveBrowserPath, openAssistantPage, sleep } from '../ci/remain-lib.mjs';
+import { runItem, check, waitUntil, writeResult } from './probe-util.mjs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ORIGIN = 'https://cf21c-assist.test';
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; base-uri 'self'";
+
+function clone(v) { return JSON.parse(JSON.stringify(v)); }
+function fulfillJson(route, status, obj) {
+  return route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(obj) });
+}
+async function renameSession(page, sid, title) {
+  await page.locator(`#sesslist .sess[data-id="${sid}"]`).click({ timeout: 5000 });
+  await page.evaluate((t) => { window.prompt = () => t; }, title);
+  await page.locator(`#sesslist .sess[data-id="${sid}"]`).dispatchEvent('dblclick');
+}
+async function rowTitle(page, sid) {
+  return await page.evaluate((id) => document.querySelector(`#sesslist .sess[data-id="${id}"] .t`)?.textContent || '', sid);
+}
+async function triggerFocusPull(page, getCountFn, prevGets) {
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  const got = await waitUntil(() => getCountFn() > prevGets, 3000, 40);
+  await sleep(350);
+  return got;
+}
+
+async function probeA309(browser) {
+  return await runItem('A-309', async (item) => {
+    const now = Date.now();
+    const s1 = { id: 'cf21c-a309-s1', title: '远端旧标题A309', createdAt: now - 100000, updatedAt: now - 100000, version: 1, messages: [{ role: 'user', content: '远端旧消息A309', at: now - 100000 }] };
+    const s2 = { id: 'cf21c-a309-s2', title: '会话二初始标题', createdAt: now - 90000, updatedAt: now - 90000, version: 1, messages: [{ role: 'user', content: '会话二消息', at: now - 90000 }] };
+    let remoteForGet = [clone(s1), clone(s2)];
+    let getCount = 0;
+    const puts = [];
+    let putFinished = 0;
+    const handler = async (route) => {
+      const req = route.request();
+      const u = new URL(req.url());
+      if (req.method() === 'GET' && u.pathname === '/api/v2/ai/sessions') {
+        await fulfillJson(route, 200, { sessions: clone(remoteForGet) });
+        getCount++;
+        return;
+      }
+      if (req.method() === 'PUT') {
+        const sid = decodeURIComponent(u.pathname.slice('/api/v2/ai/sessions/'.length));
+        let body = {};
+        try { body = req.postDataJSON() || {}; } catch { /* ignore */ }
+        puts.push({ at: Date.now(), sid, body });
+        if (sid === s1.id) await sleep(2400); // hold PUT in-flight window open
+        putFinished++;
+        return fulfillJson(route, 200, { saved: true, version: puts.length });
+      }
+      if (req.method() === 'DELETE') return fulfillJson(route, 200, { deleted: true });
+      return fulfillJson(route, 200, { ok: true });
+    };
+    const h = await openAssistantPage(browser, {
+      loggedIn: true, csp: CSP, originBase: ORIGIN,
+      routes: { '**/api/v2/ai/sessions**': handler },
+    });
+    try {
+      await h.page.waitForSelector(`#sesslist .sess[data-id="${s1.id}"]`, { timeout: 8000 });
+      await h.page.locator(`#sesslist .sess[data-id="${s1.id}"]`).click();
+
+      const localTitle = '本地未落盘新标题CF21C';
+      await h.page.evaluate((t) => { window.prompt = () => t; }, localTitle);
+      await h.page.locator(`#sesslist .sess[data-id="${s1.id}"]`).dispatchEvent('dblclick');
+      const titleImmediately = await rowTitle(h.page, s1.id);
+
+      // Variant / positive control: clean session s2 receives a genuine remote update during same pull.
+      remoteForGet = [clone(s1), { ...clone(s2), title: '会话二远端更新标题' }];
+      const prevGet = getCount;
+      const gotPull1 = await triggerFocusPull(h.page, () => getCount, prevGet);
+      const titleDuringDebounce = await rowTitle(h.page, s1.id);
+      const s2TitleAfterPull = await rowTitle(h.page, s2.id);
+      const logDuringDebounce = await h.page.evaluate(() => document.getElementById('log')?.textContent || '');
+
+      check(item, 'debounce-window-focus-pull-keeps-local-rename-and-messages', gotPull1 && titleImmediately === localTitle && titleDuringDebounce === localTitle && logDuringDebounce.includes('远端旧消息A309'),
+        { gotPull1, titleImmediately, titleDuringDebounce, expected: localTitle, getCount });
+      check(item, 'positive-clean-session-still-merges-remote-title-update', s2TitleAfterPull === '会话二远端更新标题',
+        { s2TitleAfterPull, expected: '会话二远端更新标题' });
+
+      // In-flight PUT window: pushTimers already deleted at timer fire, dirtyIds keeps local copy protected.
+      const putStartedOk = await waitUntil(() => puts.filter((p) => p.sid === s1.id).length >= 1, 4000, 50);
+      const prevGet2 = getCount;
+      const gotPull2 = await triggerFocusPull(h.page, () => getCount, prevGet2);
+      const titleDuringPut = await rowTitle(h.page, s1.id);
+      const putFinishedOk = await waitUntil(() => putFinished >= 1, 6000, 80);
+      // Now simulate server caught up with PUT payload; clean pull must converge to same title.
+      const lastPut = puts.filter((p) => p.sid === s1.id).at(-1);
+      remoteForGet = [{ ...clone(s1), title: lastPut?.body?.title || localTitle, messages: clone(lastPut?.body?.messages || s1.messages) }, clone(remoteForGet[1])];
+      const prevGet3 = getCount;
+      await triggerFocusPull(h.page, () => getCount, prevGet3);
+      const titleAfterSettled = await rowTitle(h.page, s1.id);
+      check(item, 'inflight-put-window-protected-and-converges-after-save', putStartedOk && gotPull2 && titleDuringPut === localTitle && putFinishedOk && titleAfterSettled === localTitle,
+        { putStartedOk, titleDuringPut, putFinishedOk, titleAfterSettled, putCount: puts.length });
+
+      // Local-only unsaved session absent from server list must survive focus pull while dirty/pending.
+      await h.page.locator('#new').click();
+      const localOnlyId = await h.page.evaluate(() => document.querySelector('#sesslist .sess.on')?.getAttribute('data-id') || '');
+      const localOnlyTitle = '本地独有未同步会话';
+      await h.page.evaluate((t) => { window.prompt = () => t; }, localOnlyTitle);
+      await h.page.locator(`#sesslist .sess[data-id="${localOnlyId}"]`).dispatchEvent('dblclick');
+      const prevGet4 = getCount;
+      const gotPull4 = await triggerFocusPull(h.page, () => getCount, prevGet4);
+      const localOnlyStillThere = await h.page.evaluate((id) => Boolean(document.querySelector(`#sesslist .sess[data-id="${id}"]`)), localOnlyId);
+      const localOnlyTitleDom = await rowTitle(h.page, localOnlyId);
+      check(item, 'local-only-pending-session-not-dropped-by-server-pull', gotPull4 && Boolean(localOnlyId) && localOnlyStillThere && localOnlyTitleDom === localOnlyTitle,
+        { localOnlyId, localOnlyStillThere, localOnlyTitleDom });
+    } finally {
+      await h.close();
+    }
+  });
+}
+
+async function runRetryScenario(browser, { sid, mode, newTitle }) {
+  const now = Date.now();
+  const seed = { id: sid, title: '重试前旧标题', createdAt: now - 50000, updatedAt: now - 50000, version: 1, messages: [{ role: 'user', content: 'retry seed', at: now - 50000 }] };
+  const putTimes = [];
+  const putBodies = [];
+  let deleteCount = 0;
+  let getCount = 0;
+  const handler = async (route) => {
+    const req = route.request();
+    const u = new URL(req.url());
+    if (req.method() === 'GET' && u.pathname === '/api/v2/ai/sessions') {
+      await fulfillJson(route, 200, { sessions: [clone({ ...seed, title: mode === 'abort' ? seed.title : currentServerTitle })] });
+      getCount++;
+      return;
+    }
+    if (req.method() === 'PUT') {
+      putTimes.push(Date.now());
+      let body = {};
+      try { body = req.postDataJSON() || {}; } catch { /* ignore */ }
+      putBodies.push(body);
+      const attempt = putTimes.length;
+      if (mode === 'status503' && attempt === 1) return fulfillJson(route, 503, { error: { code: 'TEMP_UNAVAILABLE', message: 'temporary' } });
+      if (mode === 'abort' && attempt === 1) return route.abort('connectionreset');
+      if (mode === 'biz400') return fulfillJson(route, 400, { error: { code: 'BAD_SESSION', message: 'business rejected' }, reason: 'stale' });
+      currentServerTitle = body.title || currentServerTitle;
+      return fulfillJson(route, 200, { saved: true, version: attempt });
+    }
+    if (req.method() === 'DELETE') {
+      deleteCount++;
+      return fulfillJson(route, 200, { deleted: true });
+    }
+    return fulfillJson(route, 200, { ok: true });
+  };
+  let currentServerTitle = seed.title;
+  const h = await openAssistantPage(browser, {
+    loggedIn: true, csp: CSP, originBase: ORIGIN,
+    routes: { '**/api/v2/ai/sessions**': handler },
+  });
+  try {
+    await h.page.waitForSelector(`#sesslist .sess[data-id="${sid}"]`, { timeout: 8000 });
+    await renameSession(h.page, sid, newTitle);
+    return {
+      h, putTimes, putBodies, getCount: () => getCount, deleteCount: () => deleteCount,
+      close: async () => { await h.close(); },
+    };
+  } catch (e) {
+    await h.close();
+    throw e;
+  }
+}
+
+async function probeA319(browser) {
+  return await runItem('A-319', async (item) => {
+    // 1) HTTP 503 transient failure -> bounded backoff retry succeeds; dirty state survives pull during backoff.
+    const s503 = await runRetryScenario(browser, { sid: 'cf21c-a319-503', mode: 'status503', newTitle: 'CF21C-503重试新标题' });
+    try {
+      const firstPut = await waitUntil(() => s503.putTimes.length >= 1, 4000, 50);
+      const gotRetryPull = await triggerFocusPull(s503.h.page, s503.getCount, s503.getCount());
+      const titleDuringBackoff = await rowTitle(s503.h.page, 'cf21c-a319-503');
+      const gotSecond = await waitUntil(() => s503.putTimes.length >= 2, 9000, 80);
+      await sleep(300);
+      const intervalMs = s503.putTimes.length >= 2 ? s503.putTimes[1] - s503.putTimes[0] : -1;
+      check(item, 'transient-503-retries-and-eventually-succeeds', firstPut && gotSecond && s503.putTimes.length === 2 && s503.putBodies[1]?.title === 'CF21C-503重试新标题',
+        { gotSecond, putCount: s503.putTimes.length, intervalMs, titles: s503.putBodies.map((b) => b.title) });
+      check(item, 'dirty-protection-held-during-retry-backoff-window', firstPut && gotRetryPull && titleDuringBackoff === 'CF21C-503重试新标题',
+        { gotRetryPull, titleDuringBackoff, expected: 'CF21C-503重试新标题', intervalMs });
+    } finally { await s503.close(); }
+
+    // 2) Network-level connection reset (status 0 / fetch throw) -> also retried.
+    const sNet = await runRetryScenario(browser, { sid: 'cf21c-a319-net', mode: 'abort', newTitle: 'CF21C-断网重试新标题' });
+    try {
+      const gotSecondNet = await waitUntil(() => sNet.putTimes.length >= 2, 9000, 80);
+      await sleep(250);
+      const netInterval = sNet.putTimes.length >= 2 ? sNet.putTimes[1] - sNet.putTimes[0] : -1;
+      check(item, 'variant-network-connection-reset-also-retried', gotSecondNet && sNet.putTimes.length === 2 && sNet.putBodies[1]?.title === 'CF21C-断网重试新标题',
+        { gotSecondNet, putCount: sNet.putTimes.length, netInterval });
+    } finally { await sNet.close(); }
+
+    // 3) Business 4xx rejection -> NOT blindly retried.
+    const sBiz = await runRetryScenario(browser, { sid: 'cf21c-a319-biz', mode: 'biz400', newTitle: 'CF21C-业务拒写标题' });
+    try {
+      await waitUntil(() => sBiz.putTimes.length >= 1, 4000, 50);
+      await sleep(5200);
+      check(item, 'variant-business-400-not-retried', sBiz.putTimes.length === 1,
+        { putCount: sBiz.putTimes.length, note: 'PUT HTTP 400 must not schedule 2.5s retry' });
+    } finally { await sBiz.close(); }
+
+    // 4) Delete session during backoff window -> pending retry cancelled, never PUTs deleted session again.
+    const sDel = await runRetryScenario(browser, { sid: 'cf21c-a319-del', mode: 'status503', newTitle: 'CF21C-删除前改名' });
+    try {
+      await waitUntil(() => sDel.putTimes.length >= 1, 4000, 50);
+      await sDel.h.page.evaluate(() => { window.confirm = () => true; });
+      await sDel.h.page.locator('#sesslist .sess[data-id="cf21c-a319-del"] .del').click({ timeout: 4000 });
+      const deletedOk = await waitUntil(() => sDel.deleteCount() >= 1, 4000, 50);
+      const putsAtDelete = sDel.putTimes.length;
+      await sleep(4000);
+      const stillInDom = await sDel.h.page.evaluate(() => Boolean(document.querySelector('#sesslist .sess[data-id="cf21c-a319-del"]')));
+      check(item, 'variant-deleted-session-cancels-pending-retry', deletedOk && sDel.putTimes.length === putsAtDelete && !stillInDom,
+        { deletedOk, putsAtDelete, putsAfter4s: sDel.putTimes.length, stillInDom });
+    } finally { await sDel.close(); }
+  });
+}
+
+let browser = null;
+const items = [];
+try {
+  const { chromium } = loadPlaywright();
+  browser = await chromium.launch({
+    executablePath: resolveBrowserPath(),
+    headless: process.env.MOOX_HEADLESS !== '0',
+    timeout: 90000,
+    args: ['--no-sandbox', '--no-proxy-server', '--disable-dev-shm-usage', '--disable-gpu'],
+  });
+  for (const [id, fn] of [['A-309', probeA309], ['A-319', probeA319]]) {
+    console.log(`CF21C_BEGIN ${id}`);
+    const it = await fn(browser);
+    items.push(it);
+    console.log(`CF21C_ITEM ${id} pass=${it.pass} harnessError=${it.harnessError ? 'YES' : 'null'} checks=${it.checks.filter((c) => c.pass).length}/${it.checks.length}`);
+  }
+} catch (e) {
+  items.push({ ledgerId: 'BROWSER_FATAL', pass: false, harnessError: String((e && (e.stack || e.message)) || e), checks: [] });
+} finally {
+  if (browser) { try { await browser.close(); } catch { /* ignore */ } }
+}
+const payload = { seat: 'confirm-21-c', lane: 'browser', role: process.env.CF21C_ROLE || 'unknown', items, allPass: items.length === 2 && items.every((i) => i.pass), harnessErrors: items.filter((i) => i.harnessError).length };
+writeResult(path.join(ROOT, 'cf21c-browser-results.json'), payload);
+console.log(`CF21C_SUMMARY lane=browser allPass=${payload.allPass} harnessErrors=${payload.harnessErrors}`);
+process.exit(0);
