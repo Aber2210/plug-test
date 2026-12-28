@@ -1,0 +1,29 @@
+name: ext-store-shots
+on:
+  push:
+    branches:
+      - "store-ext-assets"
+jobs:
+  ext-shots:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      NO_PROXY: "127.0.0.1,localhost"
+      MOOX_EDGE: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install playwright-core
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Run extension store screenshots
+        shell: pwsh
+        run: $pw=(Resolve-Path .e2e-tools/node_modules/playwright-core).Path; $env:MOOX_PW=$pw; $env:TPIR_PW=$pw; node ext-shots-capture.mjs
+      - name: Upload extension screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ext-store-screenshots
+          path: ext-png-out/
+          if-no-files-found: error

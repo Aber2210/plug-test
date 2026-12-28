@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moox Console</title>
+<link rel="stylesheet" href="/web/tokens.css">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/console/console.css">
+</head>
+<body>
+<div class="c-shell" id="shell">
+  <!-- 侧栏（shell.js 构建：品牌 + 分组导航 + 移动端遮罩） -->
+  <aside class="c-side" id="side" aria-label="console navigation"></aside>
+  <!-- 内容列：顶栏（面包屑 / 环境徽标 / 语言 / 主题 / 用户菜单）+ 页面容器 -->
+  <div class="c-main">
+    <header class="c-top" id="top"></header>
+    <main class="c-content" id="page"></main>
+  </div>
+</div>
+<script type="module" src="/web/console/shell.js"></script>
+</body>
+</html>
