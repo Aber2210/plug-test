@@ -1,0 +1,61 @@
+{
+  "name": "@moox/server",
+  "version": "5.0.0-s2",
+  "description": "Moox v5 服务端（S2 波次）：订阅订单/支付网关/AI 代理/SSE/管理台/快照同步/v1 兼容",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch --import tsx src/index.ts",
+    "build": "tsup",
+    "tokens:sync": "node ../tools/sync-tokens.mjs",
+    "tokens:check": "node ../tools/check-tokens.mjs",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "migrate": "drizzle-kit migrate",
+    "migrate:gen": "drizzle-kit generate",
+    "auth:gen": "npx -y auth@1.7.17 generate --config ./src/auth/auth.cli.ts --output ./src/db/auth-schema.ts -y",
+    "smoke": "node scripts/smoke.mjs",
+    "backup": "node scripts/backup.mjs",
+    "test:client": "node ../tests/client/assertions.mjs ..",
+    "test:ext": "node ../tests/client/ext-e2e.mjs ..",
+    "test:blob": "node ../tests/client/blob-lock.mjs .. && node ../tests/client/blob-sync.mjs ..",
+    "test:sw": "node ../tests/sw/messaging.mjs .. && node ../tests/sw/menus-enabled.mjs ..",
+    "test:typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "test:unit": "node scripts/run-unit.mjs",
+    "test:version": "node ../tools/check-version.mjs",
+    "test:aistop": "node ../tests/client/ai-stop-probe.mjs ..",
+    "test:all": "node scripts/run-test-all.mjs",
+    "test:i18n": "node ../tests/client/i18n-keys.mjs ..",
+    "test:boot": "node ../tests/client/extension-boot.mjs ..",
+    "test:e2e-all": "powershell -NoProfile -ExecutionPolicy Bypass -File ../tests/e2e-all.ps1 -BasePort 9950",
+    "test:full": "npm run test:all && npm run test:e2e-all",
+    "test:esm": "node --experimental-vm-modules ../tools/check-esm.mjs .. && node ../tools/check-cycles.mjs ..",
+    "test:context-gate": "node ../tools/check-context-gate.mjs",
+    "test:mobile": "node ../tests/client/mobile-web-probe.mjs ..",
+    "test:wsjourney": "node ../tests/client/web-s-journeys.mjs .."
+  },
+  "dependencies": {
+    "@fastify/cors": "11.3.1",
+    "@fastify/helmet": "13.2.0",
+    "@fastify/rate-limit": "11.2.1",
+    "@fastify/static": "^8.3.0",
+    "better-auth": "1.7.17",
+    "better-sqlite3": "12.11.1",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.7",
+    "nodemailer": "^7.0.10",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "22.20.5",
+    "@types/nodemailer": "^7.0.4",
+    "drizzle-kit": "0.31.11",
+    "tsup": "9.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
