@@ -1,0 +1,10 @@
+name: t
+on:
+  push:
+jobs:
+  j1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: complex run
+        run: node tests/ci/run-remain-suite.mjs --kind node --mode ${{ env.REMAIN_MODE }} ${{ startsWith(github.ref_name, 'remain-harness') && '--allow-empty' || '' }} --out "${{ runner.temp }}/remain-node-results.json"
