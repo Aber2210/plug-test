@@ -1,0 +1,53 @@
+/* Moox 统一设计令牌（唯一来源，2026-11-28 P1）
+ * 由 tools/sync-tokens.mjs 分发到：
+ *   css/tokens.css                 插件（css/ui.css 顶部 @import）
+ *   server/src/web/tokens.css      服务端 Web（shared + tokens-extra.css）
+ * 修改规则：只改本文件；改完执行 `node tools/sync-tokens.mjs` 并跑 `node tools/check-tokens.mjs`。
+ * 红线：禁止在页面 CSS 里硬编码颜色（渠道品牌色除外）。
+ */
+
+:root {
+  /* 基础色（亮色） */
+  --bg-1st: #fff;
+  --bg-2nd: #eee;
+  --bg-3rd: #ccc;
+  --bg-tree: rgba(113, 44, 249, .1);
+  --border-1st: #eee;
+  --border-2nd: #ddd;
+  --border-3rd: #ccc;
+  --text-1st: #202124;
+  --text-2nd: #4d5156;
+  --text-3rd: #666;
+  --link-1st: #1a0dab;
+  --link-2nd: #681da8;
+  --shadow-1st: #ddd;
+
+  /* 语义色 */
+  --accent: #1a73e8;
+  --ok: #30a46c;
+  --warn: #f5a623;
+  --danger: #d93025;
+  --text-invert: #fff;
+}
+
+:root.dark {
+  --bg-1st: #202124;
+  --bg-2nd: #303134;
+  --bg-3rd: #303134;
+  --bg-tree: rgba(138, 180, 248, .3);
+  --border-1st: #5f6368;
+  --border-2nd: #666;
+  --border-3rd: #999;
+  --text-1st: #bdc1c6;
+  --text-2nd: #dddee1;
+  --text-3rd: #999;
+  --link-1st: #8ab4f8;
+  --link-2nd: #c58af9;
+  --shadow-1st: #171717;
+
+  --accent: #8ab4f8;
+  --ok: #3dcc8a;
+  --warn: #ffc933;
+  --danger: #ff7264;
+  --text-invert: #202124;
+}
