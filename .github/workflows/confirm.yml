@@ -1,0 +1,75 @@
+name: confirm-c-independent
+concurrency:
+  group: "confirm-c-${{ github.ref_name }}"
+  cancel-in-progress: true
+'on':
+  push:
+    branches:
+      - "remain-confirm-c*"
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+jobs:
+  ubuntu-cf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CF_MODE: "base-red"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci server
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Run independent A-241 server probe
+        working-directory: server
+        env:
+          CF_OUT_DIR: ${{ runner.temp }}
+        run: node --import tsx ../tests/cf-c/server-probe.mjs
+      - name: Upload server results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf-c-server-results
+          path: ${{ runner.temp }}/cf-c-server-results.json
+          if-no-files-found: warn
+      - name: Run independent A-242 Docker verification
+        env:
+          CF_OUT_DIR: ${{ runner.temp }}
+        run: node tests/cf-c/docker-probe.mjs
+      - name: Upload docker results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf-c-docker-results
+          path: ${{ runner.temp }}/cf-c-docker-results.json
+          if-no-files-found: warn
+  windows-cf:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      CF_MODE: "base-red"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install playwright-core 1.65.1
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Configure Edge and Playwright env
+        shell: pwsh
+        run: $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV; "TPIR_CHROME=$edge" >> $env:GITHUB_ENV; $pw=(Resolve-Path .e2e-tools/node_modules/playwright-core).Path; "MOOX_PW=$pw" >> $env:GITHUB_ENV; "TPIR_PW=$pw" >> $env:GITHUB_ENV
+      - name: Run independent Web browser probes
+        env:
+          CF_OUT_DIR: ${{ runner.temp }}
+        run: node tests/cf-c/web-probe.mjs
+      - name: Upload web results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf-c-web-results
+          path: ${{ runner.temp }}/cf-c-web-results.json
+          if-no-files-found: warn
