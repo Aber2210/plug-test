@@ -1,0 +1,102 @@
+/* /assistant 页专有样式（N-125 / N-122）：抽屉遮罩与移动端层级、触控热区、16px 输入字号。
+ * 加载顺序在 app.css 与 shared/chat/chat.css 之后；抽屉移动浮层断点与 app.css 一致为 max-width: 768px。
+ * 抽屉 .side/.pane 在窄屏为 position:fixed; z-index:60，导航 .nv 为 z-index:50，遮罩取 55（高于导航与主区、低于抽屉）。 */
+
+.assistant-drawer-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0,0,0,0.36);
+}
+
+@media (max-width: 768px) {
+  /* 抽屉与遮罩顶缘对齐到 .mbar 下沿（JS 同步内联 top），使 mbar 开合按钮在抽屉打开时仍可点击。
+   * 遮罩只覆盖抽屉未遮挡区域（for-side/for-pane），保证点击遮罩中心必然命中遮罩而非抽屉。 */
+  .side, .pane { max-height: none; }
+  .side { width: 260px; max-width: 80vw; }
+  .pane { width: 300px; max-width: 80vw; }
+  .assistant-drawer-mask.for-side { left: min(260px, 80vw); right: 0; bottom: 0; }
+  .assistant-drawer-mask.for-pane { left: 0; right: min(300px, 80vw); bottom: 0; }
+  .app { height: calc(100dvh - 49px); }
+}
+
+@media (max-width: 720px) {
+  /* 顶栏与退出/语言按钮热区：退出按钮绝不折行或被邮箱挤压 */
+  .nv-in { flex-wrap: wrap; gap: 8px; row-gap: 4px; padding-left: 10px; padding-right: 10px; }
+  .nv-brand { display: inline-flex; align-items: center; min-height: 32px; }
+  .nv-user { min-width: 0; flex: 1 1 auto; gap: 6px; }
+  .nv-user > span:not(.nv-badge) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nv-user .nv-link {
+    flex: none;
+    white-space: nowrap;
+    min-width: 44px;
+    min-height: 36px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nv .nv-icon-btn { min-width: 36px; min-height: 36px; padding: 4px 10px; white-space: nowrap; }
+
+  /* 移动工具条与 composer */
+  .mbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+    padding-top: calc(6px + env(safe-area-inset-top, 0px));
+  }
+  .app .mbar .kt-btn { min-height: 40px; min-width: 40px; white-space: nowrap; }
+  .app .kt-btn { min-height: 40px; }
+  .app .ops { flex-wrap: wrap; padding-left: 12px; padding-right: 12px; width: auto; }
+  .app .ops .kt-btn { min-height: 36px; }
+  .sendbar {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .sendbar textarea { min-width: 0; font-size: 16px; }
+  .sendbar .kt-btn.primary { min-width: 72px; min-height: 44px; }
+
+  /* 会话删除按钮热区 */
+  .side .sess .del {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  /* 防 iOS 自动放大：输入控件 16px（覆盖 app.css .sendbar textarea 与 .inp） */
+  .app .sendbar textarea,
+  .app .pane input,
+  .app .pane select,
+  .app .pane textarea,
+  .app .pane .inp,
+  #auth input,
+  #auth select,
+  #auth textarea { font-size: 16px; }
+
+  /* 登录门表单按钮/链接/OTP 行 */
+  .otp-row { flex-wrap: wrap; }
+  .otp-row input { min-width: 0; }
+  #auth .kt-btn { min-height: 40px; white-space: nowrap; }
+  #auth .otp-row .kt-btn { min-height: 44px; }
+  .auth-foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; }
+  .auth-foot a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 4px; }
+  #log { padding: 12px; }
+}
+
+@media (max-width: 720px) {
+  /* 参数面板浮层关闭时（屏外 transform）仍保证控件矩形 ≥24px 底线，目标 36px */
+  .app .pane .kt-field select,
+  .app .pane .kt-field input,
+  .app .pane select.inp,
+  .app .pane input { min-height: 36px; height: auto; }
+}
+/* 原 assistant/index.html 内联样式迁移至此（服务端 CSP style-src 'self' 禁内联样式） */
+[hidden] { display: none !important; }
+/* 控制台内嵌（?embed=1）：隐藏站点导航与页脚，只保留助手本体 */
+body.embed #nav, body.embed footer { display: none !important; }
+body.embed .wrap { padding-top: 0 !important; }
