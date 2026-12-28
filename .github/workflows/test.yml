@@ -1,0 +1,15 @@
+name: t
+on:
+  push:
+    branches:
+      - "remain-*"
+  workflow_dispatch:
+env:
+  REMAIN_MODE: ${{ startsWith(github.ref_name, 'remain-base-red') && 'base-red' || 'fixed' }}
+  IS_BASE_RED: ${{ startsWith(github.ref_name, 'remain-base-red') }}
+jobs:
+  j1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo ok
