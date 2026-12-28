@@ -1,0 +1,37 @@
+name: store-assets-capture
+on:
+  push:
+    branches:
+      - "store-assets-ci"
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      NO_PROXY: "127.0.0.1,localhost"
+      MOOX_EDGE: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Build server
+        working-directory: server
+        run: npm run build
+      - name: Install playwright-core
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Run store capture
+        shell: pwsh
+        run: $pw=(Resolve-Path .e2e-tools/node_modules/playwright-core).Path; $env:MOOX_PW=$pw; $env:TPIR_PW=$pw; node store-assets-capture.mjs
+      - name: Upload store screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: store-png-out/
+          if-no-files-found: error
