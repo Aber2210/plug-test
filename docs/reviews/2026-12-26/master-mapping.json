@@ -1,0 +1,3271 @@
+{
+  "generated_at": "2026-12-26",
+  "base_commit": "33e9540e6c9a96dc1849e14c07a3eaf537956ed0",
+  "counts": {
+    "software_items_total": 63,
+    "by_severity": {
+      "P1": 14,
+      "P2": 42,
+      "P3": 7
+    },
+    "process_only_items": 1,
+    "source_ids_expected_total": 128,
+    "source_ids_referenced_total": 128,
+    "orphan_source_ids": 0,
+    "unknown_source_refs": 0,
+    "anchors_checked": 410,
+    "anchors_ok": 410,
+    "ca_inactive_records_explained": 8
+  },
+  "coverage_note": "src_to_master keys include all 125 active source IDs (BASE 12 + RED 19 + AUD 37 + TPIR 18 + CA active 39) plus 3 MAIN independent review tags. Inactive CA 8 records are tracked in ca_inactive_dispositions.",
+  "slugs_to_master_id": {
+    "pay-off-fallback": "A-101",
+    "pending-gate-bypass": "A-102",
+    "ssrf-client": "A-103",
+    "internal-plan-order": "A-104",
+    "trustproxy-xff": "A-105",
+    "list-version-lww": "A-106",
+    "sendmsg-timeout-retry": "A-107",
+    "paint-active-prompt-scope": "A-108",
+    "gate-sw-menu": "P-101",
+    "gate-extension-boot": "P-102",
+    "gate-e2e-suites-debt": "P-103",
+    "web-login-journey-dead": "U-101",
+    "wipe-guard-false-promise": "U-102",
+    "default-prod-deploy": "P-104",
+    "settings-prompt-popover-hidden": "U-103",
+    "unlimited-storage-disclosure": "U-104",
+    "menus-isvalidurl": "A-109",
+    "replace-clear-tombstones": "A-110",
+    "import-merge-sanitize": "A-111",
+    "group-delete-orphan": "A-112",
+    "session-future-updatedat": "A-113",
+    "ai-cloud-push-false-ok": "A-114",
+    "ai-stream-done-break": "A-115",
+    "ai-proxy-stream-integrity": "A-116",
+    "ai-upstream-hang-signal": "A-117",
+    "web-push-409-storm": "P-105",
+    "showairesult-lock": "A-118",
+    "master-key-race": "A-119",
+    "device-limit-expired-nonatomic": "A-120",
+    "trash-purge-error-toast-tomb-race": "A-121",
+    "next-list-id-collision": "A-122",
+    "price-patch-zero": "A-123",
+    "refund-order-close-keeps-sub": "A-124",
+    "ssrf-dns-redirect-residual": "A-125",
+    "render-no-sandbox-root": "A-126",
+    "sse-dedup-broadcast-loop": "A-127",
+    "sw-dup-alive-n-iterable": "A-128",
+    "aipage-listener-leak": "A-129",
+    "window-open-clobbered": "U-105",
+    "quota429-body-mismatch": "U-106",
+    "web-assistant-api-contract": "U-107",
+    "limiter-map-unbounded": "P-106",
+    "session-bytes-nplus1": "P-107",
+    "prefetch-upsert-asset-etag": "P-108",
+    "pageeligible-map": "P-109",
+    "batch-nplus1-ipc": "P-110",
+    "highlight-untracked-dup": "A-130",
+    "gate-assertions-falsegreen": "P-111",
+    "gate-check-progress": "P-112",
+    "gate-testall-wiring": "P-113",
+    "gate-e2e-harness": "P-114",
+    "gate-scalar-count": "P-115",
+    "gate-checkesm-root-walk": "P-116",
+    "architecture-common-auth-cycle": "P-117",
+    "docker-build-native-spa": "P-118",
+    "process-acceptance-baseline": "P-119",
+    "dead-handlers-exports": "P-120",
+    "dev-tooling-scripts-hygiene": "P-121",
+    "web-api-no-timeout": "U-108",
+    "doc-drift-pack": "U-109",
+    "code-comments-todo-l0-pack": "U-110",
+    "web-console-minor-errors": "U-111",
+    "sse-connections-metric": "P-122",
+    "manual-release-gate": "P-123"
+  },
+  "master_to_sources": {
+    "A-101": [
+      "TPIR:R1-A-01",
+      "CA:L1:2346b3:3ae83d"
+    ],
+    "A-102": [
+      "AUD-16",
+      "AUD-29",
+      "RED-02",
+      "TPIR:R1-C-01",
+      "CA:L1:24ec68:15a793"
+    ],
+    "A-103": [
+      "BASE-01",
+      "RED-01",
+      "AUD-13",
+      "AUD-28",
+      "TPIR:R1-A-02",
+      "CA:L1:9b85bc:b0fd08"
+    ],
+    "A-104": [
+      "AUD-12"
+    ],
+    "A-105": [
+      "AUD-14"
+    ],
+    "A-106": [
+      "AUD-01",
+      "RED-04"
+    ],
+    "A-107": [
+      "AUD-02"
+    ],
+    "A-108": [
+      "MAIN:paint-active-prompt"
+    ],
+    "P-101": [
+      "BASE-03",
+      "RED-05",
+      "AUD-34"
+    ],
+    "P-102": [
+      "BASE-04"
+    ],
+    "P-103": [
+      "BASE-11"
+    ],
+    "U-101": [
+      "AUD-09",
+      "TPIR:R1-C-02",
+      "CA:L1:15826b:bfad5c"
+    ],
+    "U-102": [
+      "BASE-02",
+      "TPIR:R1-C-03",
+      "CA:L1:92623e:6e64df"
+    ],
+    "P-104": [
+      "MAIN:deploy-default-prod"
+    ],
+    "U-103": [
+      "MAIN:popover-zindex"
+    ],
+    "U-104": [
+      "TPIR:R1-C-05",
+      "CA:L1:ffa5b7:49d4cc"
+    ],
+    "A-109": [
+      "RED-06"
+    ],
+    "A-110": [
+      "AUD-03"
+    ],
+    "A-111": [
+      "AUD-04",
+      "TPIR:R1-B-02",
+      "CA:L1:c4c308:fbf5de"
+    ],
+    "A-112": [
+      "TPIR:R1-B-03",
+      "CA:L1:75a294:2cfe06"
+    ],
+    "A-113": [
+      "AUD-06"
+    ],
+    "A-114": [
+      "AUD-05"
+    ],
+    "A-115": [
+      "AUD-10"
+    ],
+    "A-116": [
+      "TPIR:R1-A-03",
+      "CA:L1:a18649:c0821c"
+    ],
+    "A-117": [
+      "AUD-22"
+    ],
+    "P-105": [
+      "RED-16"
+    ],
+    "A-118": [
+      "AUD-23"
+    ],
+    "A-119": [
+      "AUD-24"
+    ],
+    "A-120": [
+      "AUD-25"
+    ],
+    "A-121": [
+      "AUD-26"
+    ],
+    "A-122": [
+      "AUD-27"
+    ],
+    "A-123": [
+      "AUD-07"
+    ],
+    "A-124": [
+      "AUD-08"
+    ],
+    "A-125": [
+      "TPIR:R1-A-05",
+      "AUD-15"
+    ],
+    "A-126": [
+      "AUD-17"
+    ],
+    "A-127": [
+      "AUD-18"
+    ],
+    "A-128": [
+      "RED-08",
+      "TPIR:R1-B-01",
+      "CA:L1:3ee51a:288f91"
+    ],
+    "A-129": [
+      "BASE-07"
+    ],
+    "U-105": [
+      "TPIR:R1-B-05",
+      "CA:L1:da1c46:5b8057"
+    ],
+    "U-106": [
+      "TPIR:R1-B-04",
+      "CA:L1:da1c46:592fed"
+    ],
+    "U-107": [
+      "CA:L1:3f95b2:a47839",
+      "CA:L1:3f95b2:7e1640"
+    ],
+    "P-106": [
+      "RED-18",
+      "AUD-21",
+      "CA:L1:48366b:3c8598"
+    ],
+    "P-107": [
+      "RED-17",
+      "AUD-19"
+    ],
+    "P-108": [
+      "RED-15",
+      "AUD-20"
+    ],
+    "P-109": [
+      "CA:L1:c4c308:c9f6e2"
+    ],
+    "P-110": [
+      "RED-14"
+    ],
+    "A-130": [
+      "RED-03"
+    ],
+    "P-111": [
+      "AUD-35",
+      "BASE-05"
+    ],
+    "P-112": [
+      "RED-07",
+      "BASE-05"
+    ],
+    "P-113": [
+      "AUD-36",
+      "BASE-05"
+    ],
+    "P-114": [
+      "BASE-06",
+      "AUD-37"
+    ],
+    "P-115": [
+      "BASE-12"
+    ],
+    "P-116": [
+      "RED-11"
+    ],
+    "P-117": [
+      "AUD-32"
+    ],
+    "P-118": [
+      "AUD-33"
+    ],
+    "P-119": [
+      "BASE-09"
+    ],
+    "P-120": [
+      "RED-09"
+    ],
+    "P-121": [
+      "RED-10",
+      "RED-12",
+      "CA:L1:dbdfce:fe459c"
+    ],
+    "U-108": [
+      "RED-19"
+    ],
+    "U-109": [
+      "BASE-08",
+      "TPIR:R1-C-04",
+      "TPIR:R1-C-06",
+      "TPIR:R1-C-07",
+      "CA:L1:92623e:eee701",
+      "CA:L1:93e4a5:1045d6",
+      "CA:L1:93e4a5:6f515f"
+    ],
+    "U-110": [
+      "RED-13",
+      "AUD-30",
+      "CA:LOG001:c4c308:2b3073",
+      "CA:LOG001:34ea8c:34d341",
+      "CA:LOG001:7a703e:524cca",
+      "CA:LOG001:7a703e:4cf1a1",
+      "CA:LOG001:7a703e:d865b1",
+      "CA:LOG001:7a703e:c7b7ce",
+      "CA:LOG001:7a703e:4a1a3d",
+      "CA:LOG001:7a703e:84f75e",
+      "CA:LOG001:7a703e:c7b7ce~2",
+      "CA:LOG001:7a703e:a79f90",
+      "CA:MNT001:24ec68:c9e073",
+      "CA:MNT001:98a57a:6f12fb",
+      "CA:MNT001:e8c33d:7dac75",
+      "CA:MNT001:e8c33d:1e7076"
+    ],
+    "U-111": [
+      "AUD-11",
+      "AUD-31",
+      "CA:L1:6d4838:42ecfc",
+      "CA:L1:7b965e:3e3fa2",
+      "CA:L1:dea969:67122e",
+      "TPIR:R1-A-04",
+      "CA:L1:98a57a:3403e2"
+    ],
+    "P-122": [
+      "TPIR:R1-A-06",
+      "CA:L1:cf6f1b:6a6d92"
+    ],
+    "P-123": [
+      "BASE-10"
+    ]
+  },
+  "source_to_master": {
+    "AUD-01": [
+      "A-106"
+    ],
+    "AUD-02": [
+      "A-107"
+    ],
+    "AUD-03": [
+      "A-110"
+    ],
+    "AUD-04": [
+      "A-111"
+    ],
+    "AUD-05": [
+      "A-114"
+    ],
+    "AUD-06": [
+      "A-113"
+    ],
+    "AUD-07": [
+      "A-123"
+    ],
+    "AUD-08": [
+      "A-124"
+    ],
+    "AUD-09": [
+      "U-101"
+    ],
+    "AUD-10": [
+      "A-115"
+    ],
+    "AUD-11": [
+      "U-111"
+    ],
+    "AUD-12": [
+      "A-104"
+    ],
+    "AUD-13": [
+      "A-103"
+    ],
+    "AUD-14": [
+      "A-105"
+    ],
+    "AUD-15": [
+      "A-125"
+    ],
+    "AUD-16": [
+      "A-102"
+    ],
+    "AUD-17": [
+      "A-126"
+    ],
+    "AUD-18": [
+      "A-127"
+    ],
+    "AUD-19": [
+      "P-107"
+    ],
+    "AUD-20": [
+      "P-108"
+    ],
+    "AUD-21": [
+      "P-106"
+    ],
+    "AUD-22": [
+      "A-117"
+    ],
+    "AUD-23": [
+      "A-118"
+    ],
+    "AUD-24": [
+      "A-119"
+    ],
+    "AUD-25": [
+      "A-120"
+    ],
+    "AUD-26": [
+      "A-121"
+    ],
+    "AUD-27": [
+      "A-122"
+    ],
+    "AUD-28": [
+      "A-103"
+    ],
+    "AUD-29": [
+      "A-102"
+    ],
+    "AUD-30": [
+      "U-110"
+    ],
+    "AUD-31": [
+      "U-111"
+    ],
+    "AUD-32": [
+      "P-117"
+    ],
+    "AUD-33": [
+      "P-118"
+    ],
+    "AUD-34": [
+      "P-101"
+    ],
+    "AUD-35": [
+      "P-111"
+    ],
+    "AUD-36": [
+      "P-113"
+    ],
+    "AUD-37": [
+      "P-114"
+    ],
+    "BASE-01": [
+      "A-103"
+    ],
+    "BASE-02": [
+      "U-102"
+    ],
+    "BASE-03": [
+      "P-101"
+    ],
+    "BASE-04": [
+      "P-102"
+    ],
+    "BASE-05": [
+      "P-111",
+      "P-112",
+      "P-113"
+    ],
+    "BASE-06": [
+      "P-114"
+    ],
+    "BASE-07": [
+      "A-129"
+    ],
+    "BASE-08": [
+      "U-109"
+    ],
+    "BASE-09": [
+      "P-119"
+    ],
+    "BASE-10": [
+      "P-123"
+    ],
+    "BASE-11": [
+      "P-103"
+    ],
+    "BASE-12": [
+      "P-115"
+    ],
+    "CA:L1:15826b:bfad5c": [
+      "U-101"
+    ],
+    "CA:L1:2346b3:3ae83d": [
+      "A-101"
+    ],
+    "CA:L1:24ec68:15a793": [
+      "A-102"
+    ],
+    "CA:L1:3ee51a:288f91": [
+      "A-128"
+    ],
+    "CA:L1:3f95b2:7e1640": [
+      "U-107"
+    ],
+    "CA:L1:3f95b2:a47839": [
+      "U-107"
+    ],
+    "CA:L1:48366b:3c8598": [
+      "P-106"
+    ],
+    "CA:L1:6d4838:42ecfc": [
+      "U-111"
+    ],
+    "CA:L1:75a294:2cfe06": [
+      "A-112"
+    ],
+    "CA:L1:7b965e:3e3fa2": [
+      "U-111"
+    ],
+    "CA:L1:92623e:6e64df": [
+      "U-102"
+    ],
+    "CA:L1:92623e:eee701": [
+      "U-109"
+    ],
+    "CA:L1:93e4a5:1045d6": [
+      "U-109"
+    ],
+    "CA:L1:93e4a5:6f515f": [
+      "U-109"
+    ],
+    "CA:L1:98a57a:3403e2": [
+      "U-111"
+    ],
+    "CA:L1:9b85bc:b0fd08": [
+      "A-103"
+    ],
+    "CA:L1:a18649:c0821c": [
+      "A-116"
+    ],
+    "CA:L1:c4c308:c9f6e2": [
+      "P-109"
+    ],
+    "CA:L1:c4c308:fbf5de": [
+      "A-111"
+    ],
+    "CA:L1:cf6f1b:6a6d92": [
+      "P-122"
+    ],
+    "CA:L1:da1c46:592fed": [
+      "U-106"
+    ],
+    "CA:L1:da1c46:5b8057": [
+      "U-105"
+    ],
+    "CA:L1:dbdfce:fe459c": [
+      "P-121"
+    ],
+    "CA:L1:dea969:67122e": [
+      "U-111"
+    ],
+    "CA:L1:ffa5b7:49d4cc": [
+      "U-104"
+    ],
+    "CA:LOG001:34ea8c:34d341": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:4a1a3d": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:4cf1a1": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:524cca": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:84f75e": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:a79f90": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:c7b7ce": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:c7b7ce~2": [
+      "U-110"
+    ],
+    "CA:LOG001:7a703e:d865b1": [
+      "U-110"
+    ],
+    "CA:LOG001:c4c308:2b3073": [
+      "U-110"
+    ],
+    "CA:MNT001:24ec68:c9e073": [
+      "U-110"
+    ],
+    "CA:MNT001:98a57a:6f12fb": [
+      "U-110"
+    ],
+    "CA:MNT001:e8c33d:1e7076": [
+      "U-110"
+    ],
+    "CA:MNT001:e8c33d:7dac75": [
+      "U-110"
+    ],
+    "MAIN:deploy-default-prod": [
+      "P-104"
+    ],
+    "MAIN:paint-active-prompt": [
+      "A-108"
+    ],
+    "MAIN:popover-zindex": [
+      "U-103"
+    ],
+    "RED-01": [
+      "A-103"
+    ],
+    "RED-02": [
+      "A-102"
+    ],
+    "RED-03": [
+      "A-130"
+    ],
+    "RED-04": [
+      "A-106"
+    ],
+    "RED-05": [
+      "P-101"
+    ],
+    "RED-06": [
+      "A-109"
+    ],
+    "RED-07": [
+      "P-112"
+    ],
+    "RED-08": [
+      "A-128"
+    ],
+    "RED-09": [
+      "P-120"
+    ],
+    "RED-10": [
+      "P-121"
+    ],
+    "RED-11": [
+      "P-116"
+    ],
+    "RED-12": [
+      "P-121"
+    ],
+    "RED-13": [
+      "U-110"
+    ],
+    "RED-14": [
+      "P-110"
+    ],
+    "RED-15": [
+      "P-108"
+    ],
+    "RED-16": [
+      "P-105"
+    ],
+    "RED-17": [
+      "P-107"
+    ],
+    "RED-18": [
+      "P-106"
+    ],
+    "RED-19": [
+      "U-108"
+    ],
+    "TPIR:R1-A-01": [
+      "A-101"
+    ],
+    "TPIR:R1-A-02": [
+      "A-103"
+    ],
+    "TPIR:R1-A-03": [
+      "A-116"
+    ],
+    "TPIR:R1-A-04": [
+      "U-111"
+    ],
+    "TPIR:R1-A-05": [
+      "A-125"
+    ],
+    "TPIR:R1-A-06": [
+      "P-122"
+    ],
+    "TPIR:R1-B-01": [
+      "A-128"
+    ],
+    "TPIR:R1-B-02": [
+      "A-111"
+    ],
+    "TPIR:R1-B-03": [
+      "A-112"
+    ],
+    "TPIR:R1-B-04": [
+      "U-106"
+    ],
+    "TPIR:R1-B-05": [
+      "U-105"
+    ],
+    "TPIR:R1-C-01": [
+      "A-102"
+    ],
+    "TPIR:R1-C-02": [
+      "U-101"
+    ],
+    "TPIR:R1-C-03": [
+      "U-102"
+    ],
+    "TPIR:R1-C-04": [
+      "U-109"
+    ],
+    "TPIR:R1-C-05": [
+      "U-104"
+    ],
+    "TPIR:R1-C-06": [
+      "U-109"
+    ],
+    "TPIR:R1-C-07": [
+      "U-109"
+    ]
+  },
+  "anchor_validation": [
+    {
+      "master_id": "A-101",
+      "anchor": "server/src/index.ts:94",
+      "ok": true,
+      "snippet": "if (config.payDriver === \"hyperswitch\") {"
+    },
+    {
+      "master_id": "A-101",
+      "anchor": "server/src/index.ts:98",
+      "ok": true,
+      "snippet": "} else {"
+    },
+    {
+      "master_id": "A-101",
+      "anchor": "server/src/routes/legacy-v1.ts:374",
+      "ok": true,
+      "snippet": "app.post(\"/api/pay/sandbox/:id/complete\", async (request: FastifyRequest, reply: FastifyRe"
+    },
+    {
+      "master_id": "A-101",
+      "anchor": "server/src/routes/pay.ts:68",
+      "ok": true,
+      "snippet": "if (!sandboxOnly(request, reply, payDriver)) return reply;"
+    },
+    {
+      "master_id": "A-101",
+      "anchor": "server/src/services/orders.ts:94",
+      "ok": true,
+      "snippet": "// 网关侧下单（sandbox 同步 / hyperswitch 异步）：external 驱动把 payment_id 落 gateway_ref"
+    },
+    {
+      "master_id": "A-102",
+      "anchor": "server/src/routes/legacy-v1.ts:94",
+      "ok": true,
+      "snippet": "const v1Auth = async (request: FastifyRequest, reply: FastifyReply): Promise<MooxUserField"
+    },
+    {
+      "master_id": "A-102",
+      "anchor": "server/src/routes/legacy-v1.ts:406",
+      "ok": true,
+      "snippet": "await handleChatCompletion(request, reply, { db, runtime, limiter: aiLimiter, userId: u.id"
+    },
+    {
+      "master_id": "A-102",
+      "anchor": "server/src/services/ai-proxy.ts:142",
+      "ok": true,
+      "snippet": "if (deps.disabled) {"
+    },
+    {
+      "master_id": "A-102",
+      "anchor": "server/src/services/hub-instance.ts:29",
+      "ok": true,
+      "snippet": "if (user.banned === true) {"
+    },
+    {
+      "master_id": "A-102",
+      "anchor": "server/src/auth/auth.ts:90",
+      "ok": true,
+      "snippet": ": (config.autoApproveSignup ? \"user\" : \"pending\");"
+    },
+    {
+      "master_id": "A-102",
+      "anchor": "server/src/config.ts:51",
+      "ok": true,
+      "snippet": "MOOX_AUTO_APPROVE_SIGNUP: z.string().trim().default(\"0\"),"
+    },
+    {
+      "master_id": "A-103",
+      "anchor": "js/ai.js:174",
+      "ok": true,
+      "snippet": "function isPrivateHost(hostname) {"
+    },
+    {
+      "master_id": "A-103",
+      "anchor": "js/ai.js:175",
+      "ok": true,
+      "snippet": "let h = String(hostname || '').toLowerCase();"
+    },
+    {
+      "master_id": "A-103",
+      "anchor": "js/ai.js:184",
+      "ok": true,
+      "snippet": "if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('."
+    },
+    {
+      "master_id": "A-103",
+      "anchor": "js/ai.js:201",
+      "ok": true,
+      "snippet": "if (isPrivateHost(parsed.hostname)) throw new Error(errMsg('err.ai.intranet'));"
+    },
+    {
+      "master_id": "A-103",
+      "anchor": "js/ai.js:217",
+      "ok": true,
+      "snippet": "if (isPrivateHost(finalHost)) {"
+    },
+    {
+      "master_id": "A-103",
+      "anchor": "server/src/services/extract.ts:30",
+      "ok": true,
+      "snippet": "export function isPrivateHost(hostname: string): boolean {"
+    },
+    {
+      "master_id": "A-104",
+      "anchor": "server/src/services/orders.ts:50",
+      "ok": true,
+      "snippet": "if (!plans[planKey] || planKey === \"free\") return { ok: false, code: \"plan_not_found\" };"
+    },
+    {
+      "master_id": "A-104",
+      "anchor": "server/src/services/features.ts:128",
+      "ok": true,
+      "snippet": "// Internal（2026-11-28）：内部账号专用，不对外售卖（支付渠道无此档）"
+    },
+    {
+      "master_id": "A-104",
+      "anchor": "server/src/services/features.ts:131",
+      "ok": true,
+      "snippet": "price: { month: 0, year: 0 },"
+    },
+    {
+      "master_id": "A-104",
+      "anchor": "server/src/routes/subscription.ts:60",
+      "ok": true,
+      "snippet": "for (const [k, p] of Object.entries(runtime.plans)) {"
+    },
+    {
+      "master_id": "A-104",
+      "anchor": "server/src/routes/legacy-v1.ts:300",
+      "ok": true,
+      "snippet": "for (const [k, p] of Object.entries(runtime.plans)) {"
+    },
+    {
+      "master_id": "A-105",
+      "anchor": "server/src/index.ts:58",
+      "ok": true,
+      "snippet": "trustProxy: config.isProd, // 生产信任反代 X-Forwarded-*（真实 IP / TLS 判定）"
+    },
+    {
+      "master_id": "A-105",
+      "anchor": "server/src/routes/auth.ts:89",
+      "ok": true,
+      "snippet": "const ip = request.ip;"
+    },
+    {
+      "master_id": "A-105",
+      "anchor": "server/src/routes/auth.ts:128",
+      "ok": true,
+      "snippet": "const perIp = limiters.otpPerIp.check(`otp-ip:${ip}`);"
+    },
+    {
+      "master_id": "A-105",
+      "anchor": "server/docker-compose.yml:11",
+      "ok": true,
+      "snippet": "- \"8787:8787\""
+    },
+    {
+      "master_id": "A-105",
+      "anchor": "server/docker-compose.yml:14",
+      "ok": true,
+      "snippet": "MOOX_HOST: 0.0.0.0"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "js/home.js:312",
+      "ok": true,
+      "snippet": "// time 必须随每次编辑更新：sync.mergeSnapshot 以 time 判新旧（「取新者」），"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "js/home.js:314",
+      "ok": true,
+      "snippet": "const touch = (l) => { l.time = now(); return l; };"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "js/home.js:340",
+      "ok": true,
+      "snippet": "await dbPut(touch(back));"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "js/home.js:603",
+      "ok": true,
+      "snippet": "l.updatedAt = now();          // 只改版本号，不动 time/createdAt（否则卡片日期会变成今天）"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "js/sync.js:98",
+      "ok": true,
+      "snippet": "if (typeof t === 'number' && t >= (ll.updatedAt || ll.time || 0)) toDelete.push(ll._id);"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "js/sync.js:112",
+      "ok": true,
+      "snippet": "if (!ll || (rl.updatedAt || rl.time || 0) > (ll.updatedAt || ll.time || 0)) toPut.push(rl)"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "server/src/web/app/app.js:150",
+      "ok": true,
+      "snippet": "if (!l || (rl.time || 0) > (l.time || 0)) localLists.set(String(rl._id), rl);"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "server/src/web/app/app.js:154",
+      "ok": true,
+      "snippet": "if (l && typeof t === 'number' && t >= (l.time || 0)) localLists.delete(id);"
+    },
+    {
+      "master_id": "A-106",
+      "anchor": "server/src/web/app/app.js:240",
+      "ok": true,
+      "snippet": "l.title = t; l.time = Date.now();"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/common.js:649",
+      "ok": true,
+      "snippet": "export const sendMsg = (type, data, { timeout = 5000 } = {}) =>"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/common.js:654",
+      "ok": true,
+      "snippet": "const timer = setTimeout(() => finish({ errcode: -3, errmsg: 'timeout' }), timeout);"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/common.js:660",
+      "ok": true,
+      "snippet": "const coldMiss = !res && (!err || /receiving end|port closed|context/i.test(err.message ||"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/auth.js:115",
+      "ok": true,
+      "snippet": "timeoutMs: 30000,"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/auth.js:171",
+      "ok": true,
+      "snippet": "// 与页面侧 sendMsg 的 10s 对齐，避免「页面已放弃、SW 还在跑」（A-11）"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/auth.js:173",
+      "ok": true,
+      "snippet": "timeoutMs: timeoutMs || 30000,"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/account.js:481",
+      "ok": true,
+      "snippet": "const r = unwrap(await sendMsg('subscription.order', { plan: planKey, period, channel })) "
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/readlater.js:106",
+      "ok": true,
+      "snippet": "try { unwrap(await sendMsg('ai.summarizeReadLater', { id: it.id })); await reload(); toast"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/readlater.js:1020",
+      "ok": true,
+      "snippet": "try { unwrap(await sendMsg('ai.summarizeReadLater', { id: it.id })); ok++; }"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/account.js:304",
+      "ok": true,
+      "snippet": "await unwrap(await sendMsg('auth.sendOtp', { email, type: 'sign-in' }));"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "js/options.js:569",
+      "ok": true,
+      "snippet": "const r = unwrap(await sendMsg('readlater.replaceAll', { items: readlater }));"
+    },
+    {
+      "master_id": "A-107",
+      "anchor": "server/src/services/mail.ts:105",
+      "ok": true,
+      "snippet": "this.#transport = nodemailer.createTransport({"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:476",
+      "ok": true,
+      "snippet": "paintActivePrompt();"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:650",
+      "ok": true,
+      "snippet": "if (pendingSkill) { pendingSkill = null; paintActivePrompt(); }"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:636",
+      "ok": true,
+      "snippet": "s.messages.push({ role: 'assistant', content: finalText, at: now() });"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:656",
+      "ok": true,
+      "snippet": "await saveSessions(s.id);"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:660",
+      "ok": true,
+      "snippet": "resolveDone();"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:824",
+      "ok": true,
+      "snippet": "function paintActivePrompt() {"
+    },
+    {
+      "master_id": "A-108",
+      "anchor": "js/aipage.js:693",
+      "ok": true,
+      "snippet": "await generate();"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "tests/sw/messaging.mjs:132",
+      "ok": true,
+      "snippet": "const need = ['note-store-all', 'note-store-left', 'rl-add-page', 'ai-page'];"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "tests/sw/messaging.mjs:134",
+      "ok": true,
+      "snippet": "rec('SW-05', ids.length >= 15 && missing.length === 0, `menus=${ids.length} missing=${miss"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "js/sw/menus.js:64",
+      "ok": true,
+      "snippet": "create({ id: MENU_OPEN, title: bgT('open'), contexts: WITH_ACTION, documentUrlPatterns: DO"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "js/sw/menus.js:74",
+      "ok": true,
+      "snippet": "create({ id: MENU_RL_PAGE, title: bgT('rlAddPage'), contexts: ['page', 'frame', 'action'],"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "js/sw/menus.js:76",
+      "ok": true,
+      "snippet": "create({ id: MENU_AI_PAGE, title: bgT('aiPage'), contexts: ['page', 'frame', 'action'], do"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "js/background.js:1133",
+      "ok": true,
+      "snippet": "case 'note-show-lists': return openMainPage();"
+    },
+    {
+      "master_id": "P-101",
+      "anchor": "server/package.json:24",
+      "ok": true,
+      "snippet": "\"test:all\": \"npm run test:esm && node ../tools/check-progress.mjs && npm run test:i18n && "
+    },
+    {
+      "master_id": "P-102",
+      "anchor": "tests/client/extension-boot.mjs:28",
+      "ok": true,
+      "snippet": "const child = spawn(EDGE, ["
+    },
+    {
+      "master_id": "P-102",
+      "anchor": "tests/client/extension-boot.mjs:30",
+      "ok": true,
+      "snippet": "`--load-extension=${ROOT}`,"
+    },
+    {
+      "master_id": "P-102",
+      "anchor": "tests/client/extension-boot.mjs:59",
+      "ok": true,
+      "snippet": "try { child.kill(); } catch { /* 已退出 */ }"
+    },
+    {
+      "master_id": "P-102",
+      "anchor": "tests/client/extension-boot.mjs:67",
+      "ok": true,
+      "snippet": "check('BOOT-01 扩展加载期间无未捕获异常', uncaught.length === 0,"
+    },
+    {
+      "master_id": "P-102",
+      "anchor": "tests/client/extension-boot.mjs:83",
+      "ok": true,
+      "snippet": "fs.rmSync(PROF, { recursive: true, force: true });"
+    },
+    {
+      "master_id": "P-102",
+      "anchor": "tests/client/extension-boot.mjs:84",
+      "ok": true,
+      "snippet": "console.log(`SUMMARY pass=${pass} fail=${fail} total=${pass + fail}`);"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-all.ps1:12",
+      "ok": true,
+      "snippet": "$suites = @("
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b7-rlbatch.ps1:90",
+      "ok": true,
+      "snippet": "Invoke-CdpEval $Port 'readlater' \"(() => { const bs = Array.from(document.querySelectorAll"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b19-export.ps1:98",
+      "ok": true,
+      "snippet": "$btn = Invoke-CdpEval $Port 'readlater' \"(async () => { try { const menu = Array.from(docu"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b29-assistant.ps1:156",
+      "ok": true,
+      "snippet": "Invoke-CdpEval $Port 'ai' \"(() => { const b = Array.from(document.querySelectorAll('.kt-to"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b29-assistant.ps1:158",
+      "ok": true,
+      "snippet": "$setc = Invoke-CdpEval $Port 'ai' \"(() => { const c = document.getElementById('ai-setcard'"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b31-aicloud.ps1:135",
+      "ok": true,
+      "snippet": "await m.verifyEmail({ email: 'aicloud@test.dev', otp: '$otp' });"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b47-rl-assistant.ps1:295",
+      "ok": true,
+      "snippet": "const ask = Array.from(document.querySelectorAll('#rl-list .ops .kt-btn')).find((b) => {"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b47-rl-assistant.ps1:325",
+      "ok": true,
+      "snippet": "const ask = Array.from(ops.querySelectorAll('button')).find((b) => (b.textContent || '').i"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-b48-webapp.ps1:1",
+      "ok": true,
+      "snippet": "# Moox E2E：B48 Web 工作台（/app）——云快照消费/回写全旅程"
+    },
+    {
+      "master_id": "P-103",
+      "anchor": "tests/e2e-slow-api.ps1:44",
+      "ok": true,
+      "snippet": "$s = Invoke-CdpEval -Port $Port -UrlMatch 'moox' -Js \"JSON.stringify({ cards:document.quer"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/web/login/index.html:39",
+      "ok": true,
+      "snippet": "<a id=\"lnk-ai\" href=\"/ai\"></a>"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/web/login/index.html:40",
+      "ok": true,
+      "snippet": "<a id=\"lnk-status\" href=\"/status\"></a>"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/web/login/login.js:46",
+      "ok": true,
+      "snippet": "return '/console';"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/web/login/login.js:79",
+      "ok": true,
+      "snippet": "location.replace(safeNext());"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/routes/console.ts:36",
+      "ok": true,
+      "snippet": "<li><a href=\"/status\">服务状态</a></li>"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/routes/console.ts:81",
+      "ok": true,
+      "snippet": "<li><a href=\"/admin\">旧版管理台（过渡保留）</a></li>"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/routes/console.ts:195",
+      "ok": true,
+      "snippet": "app.get(\"/account\", accountHandler);"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/routes/console.ts:208",
+      "ok": true,
+      "snippet": "app.get(\"/app\", appHandler);"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/routes/console.ts:219",
+      "ok": true,
+      "snippet": "app.get(\"/assistant\", assistantHandler);"
+    },
+    {
+      "master_id": "U-101",
+      "anchor": "server/src/routes/console.ts:241",
+      "ok": true,
+      "snippet": "if (!u) return reply.redirect(loginUrl(consolePath), 302);"
+    },
+    {
+      "master_id": "U-102",
+      "anchor": "docs/使用说明.md:110",
+      "ok": true,
+      "snippet": "- **浏览器清理防护**（设置 → 通用 → 数据管理段，**默认开启**）：自动把清单、稍后读与设置"
+    },
+    {
+      "master_id": "U-102",
+      "anchor": "docs/使用说明.md:115",
+      "ok": true,
+      "snippet": "登录会话与明文凭据不进入镜像，恢复后请重新登录并在设置页重新填写凭据。关闭开关 = 停止"
+    },
+    {
+      "master_id": "U-102",
+      "anchor": "docs/使用说明.md:151",
+      "ok": true,
+      "snippet": "因此「浏览器清理防护」（见设置）不能保证数据绝不被清，但保证**清了能自动回来**。"
+    },
+    {
+      "master_id": "U-102",
+      "anchor": "docs/使用说明.md:162",
+      "ok": true,
+      "snippet": "| 浏览器「清除浏览数据」后，Moox 的标签/稍后读/设置被清空 | 打开 Moox 主页会自动从 Chrome 同步备份恢复并提示条数（设置 → 通用 → 浏览器清理防护，默认"
+    },
+    {
+      "master_id": "U-102",
+      "anchor": "tests/e2e-all.ps1:41",
+      "ok": true,
+      "snippet": "# b44 数据防清空保护已随 9a556ef 回滚移除（套件与实现一并删除）"
+    },
+    {
+      "master_id": "U-102",
+      "anchor": "js/common.js:1",
+      "ok": true,
+      "snippet": "// Moox 公共模块：存储、IndexedDB、消息、加密（含静态数据加密）、通用工具"
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/docker-compose.yml:11",
+      "ok": true,
+      "snippet": "- \"8787:8787\""
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/docker-compose.yml:13",
+      "ok": true,
+      "snippet": "NODE_ENV: production"
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/docker-compose.yml:14",
+      "ok": true,
+      "snippet": "MOOX_HOST: 0.0.0.0"
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/docker-compose.yml:29",
+      "ok": true,
+      "snippet": "MOOX_PAY_DRIVER: \"${MOOX_PAY_DRIVER:-sandbox}\""
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/src/config.ts:85",
+      "ok": true,
+      "snippet": "z.enum([\"local\", \"production\"]).default(\"local\"),"
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/src/config.ts:73",
+      "ok": true,
+      "snippet": "MOOX_LEGACY_V1_RETIRE_AT: z.string().trim().default(\"\"),"
+    },
+    {
+      "master_id": "P-104",
+      "anchor": "server/src/services/ai-proxy.ts:354",
+      "ok": true,
+      "snippet": "const normalize = effectiveMode(db) === \"production\";"
+    },
+    {
+      "master_id": "U-103",
+      "anchor": "css/ui.css:109",
+      "ok": true,
+      "snippet": "}.ai-scroll > .kt-chat {max-width:96rem;margin:0 auto;width:100%}.ai-composer {max-width:9"
+    },
+    {
+      "master_id": "U-103",
+      "anchor": "css/ui.css:39",
+      "ok": true,
+      "snippet": "border-radius:14px;padding:2px 12px;font-size:1.25rem;cursor:pointer}.kt-toast-action:hove"
+    },
+    {
+      "master_id": "U-103",
+      "anchor": "js/aipage.js:393",
+      "ok": true,
+      "snippet": "function openAnchorPopover(anchor, id, build) {"
+    },
+    {
+      "master_id": "U-103",
+      "anchor": "js/aipage.js:429",
+      "ok": true,
+      "snippet": "function openPromptPopover(anchor, onPick) {"
+    },
+    {
+      "master_id": "U-103",
+      "anchor": "js/aipage.js:473",
+      "ok": true,
+      "snippet": "const btnLib = el('button', { class: 'ai-field-btn', type: 'button' }, t('ai.openPromptLib"
+    },
+    {
+      "master_id": "U-104",
+      "anchor": "manifest.json:35",
+      "ok": true,
+      "snippet": "\"unlimitedStorage\""
+    },
+    {
+      "master_id": "U-104",
+      "anchor": "docs/权限用途说明.md:3",
+      "ok": true,
+      "snippet": "> 对应 manifest v4.18.6（权限集与 v4.16.0 一致；本文初版基于 v4.16.0）。商店提审时需逐条填写权限问答，本文为标准答案底稿。"
+    },
+    {
+      "master_id": "U-104",
+      "anchor": "docs/权限用途说明.md:7",
+      "ok": true,
+      "snippet": "| 权限 | 用途 | 触发时机 |"
+    },
+    {
+      "master_id": "U-104",
+      "anchor": "js/aipage.js:58",
+      "ok": true,
+      "snippet": "// 配额防护（审查汇总 D8/P1-7）：manifest 无 unlimitedStorage，storage.local 默认 10MB，"
+    },
+    {
+      "master_id": "A-109",
+      "anchor": "js/sw/menus.js:3",
+      "ok": true,
+      "snippet": "import { getSettings } from '../common.js';"
+    },
+    {
+      "master_id": "A-109",
+      "anchor": "js/sw/menus.js:94",
+      "ok": true,
+      "snippet": "const usable = (t) => t && t.url && isValidUrl(t.url);"
+    },
+    {
+      "master_id": "A-109",
+      "anchor": "js/sw/menus.js:100",
+      "ok": true,
+      "snippet": "upd('note-store-left', leftHas);"
+    },
+    {
+      "master_id": "A-109",
+      "anchor": "js/sw/menus.js:105",
+      "ok": true,
+      "snippet": "} catch { /* SW 回收边界：忽略 */ }"
+    },
+    {
+      "master_id": "A-109",
+      "anchor": "js/background.js:624",
+      "ok": true,
+      "snippet": "const isValidUrl = (u) => !!u && !/^(about|chrome|chrome-extension|edge|file|wss|ws|javasc"
+    },
+    {
+      "master_id": "A-110",
+      "anchor": "js/background.js:331",
+      "ok": true,
+      "snippet": "await addRlTombstones((await getReadLater()).map((x) => x.id));  // 旧条目先入墓碑防同步复活"
+    },
+    {
+      "master_id": "A-110",
+      "anchor": "js/background.js:333",
+      "ok": true,
+      "snippet": "await storageSet({ [RL_TOMBSTONE_KEY]: {} });   // 清空墓碑：文件即新真源"
+    },
+    {
+      "master_id": "A-110",
+      "anchor": "js/options.js:563",
+      "ok": true,
+      "snippet": "if (cur.length) await dbDeleteMany(cur.map((l) => l._id));"
+    },
+    {
+      "master_id": "A-110",
+      "anchor": "js/options.js:565",
+      "ok": true,
+      "snippet": "await storageSet({ mxListTombstones: {} });"
+    },
+    {
+      "master_id": "A-110",
+      "anchor": "js/sync.js:110",
+      "ok": true,
+      "snippet": "for (const rl of filteredRemoteLists) {"
+    },
+    {
+      "master_id": "A-110",
+      "anchor": "js/sync.js:112",
+      "ok": true,
+      "snippet": "if (!ll || (rl.updatedAt || rl.time || 0) > (ll.updatedAt || ll.time || 0)) toPut.push(rl)"
+    },
+    {
+      "master_id": "A-111",
+      "anchor": "js/background.js:306",
+      "ok": true,
+      "snippet": "'readlater.importMerge': ({ items }) => withRlLock(async () => {"
+    },
+    {
+      "master_id": "A-111",
+      "anchor": "js/background.js:314",
+      "ok": true,
+      "snippet": "if (!r || !r.id || !r.url) continue;"
+    },
+    {
+      "master_id": "A-111",
+      "anchor": "js/background.js:316",
+      "ok": true,
+      "snippet": "const ex = map.get(r.id);"
+    },
+    {
+      "master_id": "A-111",
+      "anchor": "js/background.js:320",
+      "ok": true,
+      "snippet": "await setReadLater(Array.from(map.values()));"
+    },
+    {
+      "master_id": "A-111",
+      "anchor": "js/background.js:329",
+      "ok": true,
+      "snippet": ".filter((x) => x && x.id && x.url && /^https?:/i.test(x.url))"
+    },
+    {
+      "master_id": "A-112",
+      "anchor": "js/readlater.js:589",
+      "ok": true,
+      "snippet": "async function deleteGroup(g) {"
+    },
+    {
+      "master_id": "A-112",
+      "anchor": "js/readlater.js:590",
+      "ok": true,
+      "snippet": "const n = items.filter((x) => x.groupId === g.id).length;"
+    },
+    {
+      "master_id": "A-112",
+      "anchor": "js/readlater.js:596",
+      "ok": true,
+      "snippet": "await saveGroups(rlGroups.filter((x) => x.id !== g.id));"
+    },
+    {
+      "master_id": "A-113",
+      "anchor": "server/src/services/ai-sessions.ts:69",
+      "ok": true,
+      "snippet": "const incomingUpdatedAt = Number(body.updatedAt) || now;"
+    },
+    {
+      "master_id": "A-113",
+      "anchor": "server/src/services/ai-sessions.ts:72",
+      "ok": true,
+      "snippet": "const tomb = db.select().from(aiTombstones).where(and(eq(aiTombstones.userId, userId), eq("
+    },
+    {
+      "master_id": "A-113",
+      "anchor": "server/src/services/ai-sessions.ts:73",
+      "ok": true,
+      "snippet": "if (tomb && incomingUpdatedAt <= tomb.deletedAt) {"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "js/common.js:933",
+      "ok": true,
+      "snippet": "export async function aiCloudPush(serverUrl, token, session) {"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "js/common.js:939",
+      "ok": true,
+      "snippet": "if (!res.ok) throw planErrorFromRes(res) || new Error(`HTTP ${res.status}`);"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "js/common.js:940",
+      "ok": true,
+      "snippet": "return true;"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "js/aipage.js:106",
+      "ok": true,
+      "snippet": "await aiCloudPush(ctx.serverUrl, ctx.token, s);"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "js/aipage.js:107",
+      "ok": true,
+      "snippet": "delete tombstones[id];                  // 云端已覆盖墓碑（异常期删除后又继续使用的兜底）"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "server/src/routes/ai.ts:224",
+      "ok": true,
+      "snippet": "// tombstone / stale：非错误（幂等/LWW 拒绝），返回服务端当前状态"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "server/src/routes/ai.ts:225",
+      "ok": true,
+      "snippet": "return reply.send({ saved: false, reason: result.reason, updatedAt: result.updatedAt });"
+    },
+    {
+      "master_id": "A-114",
+      "anchor": "server/src/routes/ai.ts:227",
+      "ok": true,
+      "snippet": "sseHub.broadcast(user.id, { event: \"change\", domain: \"ai\" });"
+    },
+    {
+      "master_id": "A-115",
+      "anchor": "client-core/ai-stream.js:62",
+      "ok": true,
+      "snippet": "for (;;) {"
+    },
+    {
+      "master_id": "A-115",
+      "anchor": "client-core/ai-stream.js:63",
+      "ok": true,
+      "snippet": "const { done, value } = await reader.read();"
+    },
+    {
+      "master_id": "A-115",
+      "anchor": "client-core/ai-stream.js:68",
+      "ok": true,
+      "snippet": "while ((idx = buf.indexOf('\\n')) >= 0) {"
+    },
+    {
+      "master_id": "A-115",
+      "anchor": "client-core/ai-stream.js:73",
+      "ok": true,
+      "snippet": "if (data === '[DONE]') { buf = ''; break; }"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/src/services/ai-proxy.ts:399",
+      "ok": true,
+      "snippet": "// 受理成功：usage 落 ok 行（流水口径=上游受理；中途断流不回改，与配额不回滚同口径）"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/src/services/ai-proxy.ts:400",
+      "ok": true,
+      "snippet": "logAiUsage(db, { userId, channelId, model, status: \"ok\" });"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/src/services/ai-proxy.ts:444",
+      "ok": true,
+      "snippet": "if (abortSignal.aborted) {"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/src/services/ai-proxy.ts:465",
+      "ok": true,
+      "snippet": "} catch (err) {"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/src/services/ai-proxy.ts:466",
+      "ok": true,
+      "snippet": "request.log?.warn({ channelId, model, err: String(err instanceof Error ? err.message : err"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/src/services/ai-proxy.ts:468",
+      "ok": true,
+      "snippet": "reply.raw.write(\"data: [DONE]\\n\\n\");"
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/CONTRACT.md:457",
+      "ok": true,
+      "snippet": "配额事务化（受理预留 used+1，上游失败回滚）；429 响应体："
+    },
+    {
+      "master_id": "A-116",
+      "anchor": "server/CONTRACT.md:745",
+      "ok": true,
+      "snippet": "`{\"error\":{\"message\":\"…\"}}`。上游失败 → 配额回滚（01 P1-3 语义不变）+ `ai_usage_log` 落 `error` 行。"
+    },
+    {
+      "master_id": "A-117",
+      "anchor": "server/src/services/ai-proxy.ts:251",
+      "ok": true,
+      "snippet": "const abortSignal = { aborted: false };"
+    },
+    {
+      "master_id": "A-117",
+      "anchor": "server/src/services/ai-proxy.ts:252",
+      "ok": true,
+      "snippet": "request.raw.on(\"close\", () => { abortSignal.aborted = true; });"
+    },
+    {
+      "master_id": "A-117",
+      "anchor": "server/src/services/ai-proxy.ts:319",
+      "ok": true,
+      "snippet": "up = await fetch(built.url, {"
+    },
+    {
+      "master_id": "A-117",
+      "anchor": "server/src/services/ai-proxy.ts:323",
+      "ok": true,
+      "snippet": "signal: abortSignal.aborted ? AbortSignal.abort() : undefined,"
+    },
+    {
+      "master_id": "A-117",
+      "anchor": "server/src/services/ai-proxy.ts:326",
+      "ok": true,
+      "snippet": "rollbackAiQuota(db, userId);"
+    },
+    {
+      "master_id": "A-117",
+      "anchor": "server/src/services/ai-proxy.ts:416",
+      "ok": true,
+      "snippet": "const { done, value } = await reader.read();"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:6",
+      "ok": true,
+      "snippet": "// 推送时机：编辑防抖 800ms；冲突（409）→ 拉取合并 → 重推（有限次）。渲染全 textContent/createElement。"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:188",
+      "ok": true,
+      "snippet": "async function doPush() {"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:199",
+      "ok": true,
+      "snippet": "if (seq === pushSeq) { paintSync(); retryTimer = setTimeout(pump, 3000); }"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:202",
+      "ok": true,
+      "snippet": "if (r.status === 409) {"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:204",
+      "ok": true,
+      "snippet": "const pr = await api('/api/v2/sync', { headers: cv ? { 'If-Moox-Version': String(cv) } : {"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:205",
+      "ok": true,
+      "snippet": "if (pr.ok && pr.json) { dirty = true; mergeRemote(pr.json, parseInt(pr.headers.get('X-Moox"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:206",
+      "ok": true,
+      "snippet": "if (seq === pushSeq) { dirty = true; paintSync(true); return doPush(); }   // 合并后以新基准重推"
+    },
+    {
+      "master_id": "P-105",
+      "anchor": "server/src/web/app/app.js:209",
+      "ok": true,
+      "snippet": "if (!r.ok) { if (seq === pushSeq) { paintSync(); toast(errMsg(r), false); } return; }"
+    },
+    {
+      "master_id": "A-118",
+      "anchor": "js/background.js:979",
+      "ok": true,
+      "snippet": "async function showAiResult(entry, replaceId) {"
+    },
+    {
+      "master_id": "A-118",
+      "anchor": "js/background.js:990",
+      "ok": true,
+      "snippet": "const items = await getReadLater();"
+    },
+    {
+      "master_id": "A-118",
+      "anchor": "js/background.js:996",
+      "ok": true,
+      "snippet": "await setReadLater(items);"
+    },
+    {
+      "master_id": "A-118",
+      "anchor": "js/background.js:997",
+      "ok": true,
+      "snippet": "notifyPages('readlater');"
+    },
+    {
+      "master_id": "A-118",
+      "anchor": "js/background.js:378",
+      "ok": true,
+      "snippet": "'readlater.markRead': ({ id, read }) => withRlLock(async () => {"
+    },
+    {
+      "master_id": "A-118",
+      "anchor": "js/background.js:468",
+      "ok": true,
+      "snippet": "scheduleAutoSync(); // aiSummary 进同步快照"
+    },
+    {
+      "master_id": "A-119",
+      "anchor": "js/common.js:60",
+      "ok": true,
+      "snippet": "if (_secretKey) return _secretKey;"
+    },
+    {
+      "master_id": "A-119",
+      "anchor": "js/common.js:62",
+      "ok": true,
+      "snippet": "// 注意：IndexedDB 事件回调里不能跨 await 再用同一事务（事务会自动提交）。"
+    },
+    {
+      "master_id": "A-119",
+      "anchor": "js/common.js:71",
+      "ok": true,
+      "snippet": "const stored = await new Promise((res) => {"
+    },
+    {
+      "master_id": "A-119",
+      "anchor": "js/common.js:78",
+      "ok": true,
+      "snippet": "const key = await crypto.subtle.generateKey("
+    },
+    {
+      "master_id": "A-119",
+      "anchor": "js/common.js:81",
+      "ok": true,
+      "snippet": "const tx = db.transaction('keys', 'readwrite');"
+    },
+    {
+      "master_id": "A-119",
+      "anchor": "js/common.js:82",
+      "ok": true,
+      "snippet": "tx.objectStore('keys').put({ id: 'main', key });"
+    },
+    {
+      "master_id": "A-120",
+      "anchor": "server/src/services/entitlements.ts:68",
+      "ok": true,
+      "snippet": "export function devicesActive(db: Db, userId: string): number {"
+    },
+    {
+      "master_id": "A-120",
+      "anchor": "server/src/services/entitlements.ts:69",
+      "ok": true,
+      "snippet": "return db.select({ id: session.id }).from(session).where(eq(session.userId, userId)).all()"
+    },
+    {
+      "master_id": "A-120",
+      "anchor": "server/src/services/entitlements.ts:155",
+      "ok": true,
+      "snippet": "const active = devicesActive(db, user.id);"
+    },
+    {
+      "master_id": "A-120",
+      "anchor": "server/src/auth/auth.ts:110",
+      "ok": true,
+      "snippet": "before: async (session, ctx) => {"
+    },
+    {
+      "master_id": "A-120",
+      "anchor": "server/src/auth/auth.ts:114",
+      "ok": true,
+      "snippet": "const verdict = checkDeviceLimit(db, runtime, { id: u.id, role: (u as { role?: string | nu"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:34",
+      "ok": true,
+      "snippet": "// 单事务批量删除：逐条 await 每条一个事务，条目多时显著变慢"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:36",
+      "ok": true,
+      "snippet": "await new Promise((resolve) => {"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:40",
+      "ok": true,
+      "snippet": "tx.oncomplete = resolve;"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:41",
+      "ok": true,
+      "snippet": "tx.onerror = resolve;"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:47",
+      "ok": true,
+      "snippet": "const { mxListTombstones: tombs = {} } = await storageGet({ mxListTombstones: {} });"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:49",
+      "ok": true,
+      "snippet": "await storageSet({ mxListTombstones: tombs });"
+    },
+    {
+      "master_id": "A-121",
+      "anchor": "js/sw/trash.js:52",
+      "ok": true,
+      "snippet": "return { purged: expired.length };"
+    },
+    {
+      "master_id": "A-122",
+      "anchor": "client-core/util.js:15",
+      "ok": true,
+      "snippet": "let _idSeq = 0;"
+    },
+    {
+      "master_id": "A-122",
+      "anchor": "client-core/util.js:16",
+      "ok": true,
+      "snippet": "export const nextListId = () => Date.now() * 1000 + (++_idSeq % 1000);"
+    },
+    {
+      "master_id": "A-122",
+      "anchor": "client-core/util.js:25",
+      "ok": true,
+      "snippet": "return nextListId();"
+    },
+    {
+      "master_id": "A-123",
+      "anchor": "server/src/services/runtime-config.ts:482",
+      "ok": true,
+      "snippet": "if (sp.price && typeof sp.price === \"object\") {"
+    },
+    {
+      "master_id": "A-123",
+      "anchor": "server/src/services/runtime-config.ts:484",
+      "ok": true,
+      "snippet": "entry.price = {"
+    },
+    {
+      "master_id": "A-123",
+      "anchor": "server/src/services/runtime-config.ts:486",
+      "ok": true,
+      "snippet": "year: Math.max(0, Number(price.year) || 0),"
+    },
+    {
+      "master_id": "A-123",
+      "anchor": "server/src/services/runtime-config.ts:349",
+      "ok": true,
+      "snippet": "month: Math.max(0, Number(p.price.month ?? target.price.month) || 0),"
+    },
+    {
+      "master_id": "A-123",
+      "anchor": "server/src/services/runtime-config.ts:350",
+      "ok": true,
+      "snippet": "year: Math.max(0, Number(p.price.year ?? target.price.year) || 0),"
+    },
+    {
+      "master_id": "A-124",
+      "anchor": "server/src/routes/admin.ts:559",
+      "ok": true,
+      "snippet": "// 语义：把 paid 订单标记为 closed 并在 note 追加退款记录；实际资金退回需在支付渠道后台完成。"
+    },
+    {
+      "master_id": "A-124",
+      "anchor": "server/src/routes/admin.ts:569",
+      "ok": true,
+      "snippet": "if (o.status !== \"paid\") {"
+    },
+    {
+      "master_id": "A-124",
+      "anchor": "server/src/routes/admin.ts:573",
+      "ok": true,
+      "snippet": "db.update(orders).set({ status: \"closed\", note }).where(eq(orders.id, id)).run();"
+    },
+    {
+      "master_id": "A-124",
+      "anchor": "server/src/routes/admin.ts:574",
+      "ok": true,
+      "snippet": "writeAudit(db, { action: \"admin.user\", actor: admin.email, target: o.userId, detail: JSON."
+    },
+    {
+      "master_id": "A-125",
+      "anchor": "server/src/services/extract.ts:30",
+      "ok": true,
+      "snippet": "export function isPrivateHost(hostname: string): boolean {"
+    },
+    {
+      "master_id": "A-125",
+      "anchor": "server/src/services/extract.ts:380",
+      "ok": true,
+      "snippet": "if (isPrivateHost(parsed.hostname) && !allowPrivate) throw new ExtractError(\"EXTRACT_INTRA"
+    },
+    {
+      "master_id": "A-125",
+      "anchor": "server/src/services/extract.ts:385",
+      "ok": true,
+      "snippet": "res = await fetch(url, { credentials: \"omit\", cache: \"no-store\", signal: ctrl.signal } as "
+    },
+    {
+      "master_id": "A-125",
+      "anchor": "js/ai.js:201",
+      "ok": true,
+      "snippet": "if (isPrivateHost(parsed.hostname)) throw new Error(errMsg('err.ai.intranet'));"
+    },
+    {
+      "master_id": "A-125",
+      "anchor": "js/ai.js:210",
+      "ok": true,
+      "snippet": "throw new Error(/aborted|abort/i.test(e.message) ? errMsg('err.ai.fetchTimeout', FETCH_TIM"
+    },
+    {
+      "master_id": "A-125",
+      "anchor": "js/ai.js:217",
+      "ok": true,
+      "snippet": "if (isPrivateHost(finalHost)) {"
+    },
+    {
+      "master_id": "A-126",
+      "anchor": "server/src/services/render.ts:178",
+      "ok": true,
+      "snippet": "\"--disable-gpu\", \"--no-sandbox\", \"--window-size=1280,900\","
+    },
+    {
+      "master_id": "A-126",
+      "anchor": "server/src/services/render.ts:165",
+      "ok": true,
+      "snippet": "try {"
+    },
+    {
+      "master_id": "A-126",
+      "anchor": "server/Dockerfile:14",
+      "ok": true,
+      "snippet": "FROM node:22-slim AS runtime"
+    },
+    {
+      "master_id": "A-126",
+      "anchor": "server/Dockerfile:29",
+      "ok": true,
+      "snippet": "CMD [\"node\", \"dist/index.js\"]"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "server/src/services/sync.ts:77",
+      "ok": true,
+      "snippet": "// 同内容去重（v1 契约：客户端合并后回推与云端一致 → 不落库不增版本、不再广播）。"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "server/src/services/sync.ts:80",
+      "ok": true,
+      "snippet": "if (row && withoutExportedAt(row.data) === withoutExportedAt(data)) {"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "server/src/services/sync.ts:81",
+      "ok": true,
+      "snippet": "return { ok: true, version: cloudVersion };"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "server/src/routes/sync.ts:105",
+      "ok": true,
+      "snippet": "sseHub.broadcast(user.id, { event: \"change\", version: result.version, domain: \"snapshot\" }"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "js/common.js:691",
+      "ok": true,
+      "snippet": "const v = parseInt(j && j.version, 10) || 0;"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "js/common.js:692",
+      "ok": true,
+      "snippet": "if (v > 0 && typeof onVersion === 'function') onVersion(v);"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "js/common.js:805",
+      "ok": true,
+      "snippet": "onVersion: () => {   // 防抖：连续 change 事件合并为一次拉取（拉取本身 304 廉价）"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "js/common.js:807",
+      "ok": true,
+      "snippet": "timer = setTimeout(() => { sendMsg('sync.remoteChanged').catch(() => {}); }, 800);"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "js/background.js:506",
+      "ok": true,
+      "snippet": "'sync.remoteChanged': async () => {"
+    },
+    {
+      "master_id": "A-127",
+      "anchor": "js/background.js:515",
+      "ok": true,
+      "snippet": "const r = await sync.accountSync();"
+    },
+    {
+      "master_id": "A-128",
+      "anchor": "service_worker.js:7",
+      "ok": true,
+      "snippet": "import './js/sw/blob-glue.js';"
+    },
+    {
+      "master_id": "A-128",
+      "anchor": "service_worker.js:8",
+      "ok": true,
+      "snippet": "import './js/background.js';"
+    },
+    {
+      "master_id": "A-128",
+      "anchor": "js/sw/blob-glue.js:15",
+      "ok": true,
+      "snippet": "const _e = { alive:async()=>new Promise(((e,t)=>e(\"alive\")))},ve=async()=>{chrome.runtime."
+    },
+    {
+      "master_id": "A-128",
+      "anchor": "js/background.js:228",
+      "ok": true,
+      "snippet": "'alive': async () => 'alive',"
+    },
+    {
+      "master_id": "A-128",
+      "anchor": "js/background.js:530",
+      "ok": true,
+      "snippet": "chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {"
+    },
+    {
+      "master_id": "A-128",
+      "anchor": "tests/sw/messaging.mjs:100",
+      "ok": true,
+      "snippet": "rec('SW-01', listeners.message.length === 1 && r && r.data === 'alive', `listeners=${liste"
+    },
+    {
+      "master_id": "A-129",
+      "anchor": "js/app.js:103",
+      "ok": true,
+      "snippet": "root.innerHTML = '';"
+    },
+    {
+      "master_id": "A-129",
+      "anchor": "js/app.js:104",
+      "ok": true,
+      "snippet": "await mod.main();"
+    },
+    {
+      "master_id": "A-129",
+      "anchor": "js/aipage.js:712",
+      "ok": true,
+      "snippet": "if (!mdCopyBound) {"
+    },
+    {
+      "master_id": "A-129",
+      "anchor": "js/aipage.js:903",
+      "ok": true,
+      "snippet": "document.addEventListener('click', closeAllMenus);"
+    },
+    {
+      "master_id": "A-129",
+      "anchor": "js/aipage.js:904",
+      "ok": true,
+      "snippet": "document.addEventListener('keydown', (e) => {"
+    },
+    {
+      "master_id": "A-129",
+      "anchor": "js/aipage.js:910",
+      "ok": true,
+      "snippet": "document.addEventListener('scroll', closeAllMenus, true);"
+    },
+    {
+      "master_id": "U-105",
+      "anchor": "js/rl-assistant.js:557",
+      "ok": true,
+      "snippet": "try { sessionStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* 忽略 */ }"
+    },
+    {
+      "master_id": "U-105",
+      "anchor": "js/rl-assistant.js:566",
+      "ok": true,
+      "snippet": "open = !open;"
+    },
+    {
+      "master_id": "U-105",
+      "anchor": "js/rl-assistant.js:590",
+      "ok": true,
+      "snippet": "try { open = sessionStorage.getItem(OPEN_KEY) === '1'; } catch { open = false; }"
+    },
+    {
+      "master_id": "U-105",
+      "anchor": "js/rl-assistant.js:613",
+      "ok": true,
+      "snippet": "if (!open) { open = true; applyOpen(); }"
+    },
+    {
+      "master_id": "U-105",
+      "anchor": "js/common.js:266",
+      "ok": true,
+      "snippet": "rlAiAssistant: 'on',"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "js/rl-assistant.js:224",
+      "ok": true,
+      "snippet": "// 429 文案（aipage quota429Message 同口径的轻量版：响应体 {used,quota,resetAt}）"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "js/rl-assistant.js:226",
+      "ok": true,
+      "snippet": "const b = (e && e.body) || {};"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "js/rl-assistant.js:227",
+      "ok": true,
+      "snippet": "if (typeof b.quota !== 'number') return '';"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "client-core/ai-stream.js:41",
+      "ok": true,
+      "snippet": "const text = await res.text().catch(() => '');"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "client-core/ai-stream.js:44",
+      "ok": true,
+      "snippet": "err.status = res.status;"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "client-core/ai-stream.js:45",
+      "ok": true,
+      "snippet": "err.responseBody = text;"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "js/aipage.js:568",
+      "ok": true,
+      "snippet": "function quota429Message(e) {"
+    },
+    {
+      "master_id": "U-106",
+      "anchor": "js/aipage.js:570",
+      "ok": true,
+      "snippet": "try { j = JSON.parse(e.responseBody || '{}'); } catch { return null; }"
+    },
+    {
+      "master_id": "U-107",
+      "anchor": "server/src/web/assistant/ai.js:144",
+      "ok": true,
+      "snippet": "SESSIONS = SESSIONS.filter((x) => x.id !== s.id);"
+    },
+    {
+      "master_id": "U-107",
+      "anchor": "server/src/web/assistant/ai.js:146",
+      "ok": true,
+      "snippet": "api('/api/v2/ai/sessions/' + encodeURIComponent(s.id), { method: 'DELETE' }).catch(() => {"
+    },
+    {
+      "master_id": "U-107",
+      "anchor": "server/src/web/assistant/ai.js:147",
+      "ok": true,
+      "snippet": "paintList();"
+    },
+    {
+      "master_id": "U-107",
+      "anchor": "server/src/web/assistant/ai.js:244",
+      "ok": true,
+      "snippet": "const res = await fetch(apiUrl('/api/v2/ai/chat/completions'), {"
+    },
+    {
+      "master_id": "U-107",
+      "anchor": "server/src/web/assistant/ai.js:247",
+      "ok": true,
+      "snippet": "credentials: 'same-origin',"
+    },
+    {
+      "master_id": "U-107",
+      "anchor": "server/src/web/common.js:1",
+      "ok": true,
+      "snippet": "// Moox v5 服务端 Web 共享脚本（全部页面复用；CSP 禁内联脚本 → 独立文件）。"
+    },
+    {
+      "master_id": "P-106",
+      "anchor": "server/src/plugins/rate-limit.ts:17",
+      "ok": true,
+      "snippet": "#hits = new Map<string, { windowStart: number; count: number }>();"
+    },
+    {
+      "master_id": "P-106",
+      "anchor": "server/src/plugins/rate-limit.ts:25",
+      "ok": true,
+      "snippet": "check(key: string, now = Date.now()): number | null {"
+    },
+    {
+      "master_id": "P-106",
+      "anchor": "server/src/plugins/rate-limit.ts:28",
+      "ok": true,
+      "snippet": "this.#hits.set(key, { windowStart: now, count: 1 });"
+    },
+    {
+      "master_id": "P-106",
+      "anchor": "server/src/routes/auth.ts:128",
+      "ok": true,
+      "snippet": "const perIp = limiters.otpPerIp.check(`otp-ip:${ip}`);"
+    },
+    {
+      "master_id": "P-106",
+      "anchor": "server/src/routes/auth.ts:132",
+      "ok": true,
+      "snippet": "const cooldown = limiters.otpResendCooldown.check(`otp-cd:${email.toLowerCase()}`);"
+    },
+    {
+      "master_id": "P-106",
+      "anchor": "server/src/routes/rl.ts:57",
+      "ok": true,
+      "snippet": "const wait = extractPerAcc.check(`extract:${user.id}`) ?? extractPerAcc.check(`extract:${u"
+    },
+    {
+      "master_id": "P-107",
+      "anchor": "server/src/services/ai-sessions.ts:35",
+      "ok": true,
+      "snippet": "export function pullSessions(db: Db, userId: string): { sessions: CloudSession[]; deleted:"
+    },
+    {
+      "master_id": "P-107",
+      "anchor": "server/src/services/ai-sessions.ts:43",
+      "ok": true,
+      "snippet": "const msgs = db.select().from(aiMessages)"
+    },
+    {
+      "master_id": "P-107",
+      "anchor": "server/src/services/ai-sessions.ts:107",
+      "ok": true,
+      "snippet": "const otherBytes = sessionsBytesExcluding(db, userId, id) + (snap?.size ?? 0);"
+    },
+    {
+      "master_id": "P-107",
+      "anchor": "server/src/services/ai-sessions.ts:183",
+      "ok": true,
+      "snippet": "export function sessionsBytesExcluding(db: Db, userId: string, excludeSessionId: string): "
+    },
+    {
+      "master_id": "P-107",
+      "anchor": "server/src/services/ai-sessions.ts:187",
+      "ok": true,
+      "snippet": "const msgs = db.select({ content: aiMessages.content }).from(aiMessages)"
+    },
+    {
+      "master_id": "P-107",
+      "anchor": "server/src/services/ai-sessions.ts:189",
+      "ok": true,
+      "snippet": "return msgs.reduce((n, m) => n + Buffer.byteLength(m.content, \"utf8\"), 0);"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "js/ai.js:97",
+      "ok": true,
+      "snippet": "const res = await httpFetch(base + '/api/v2/rl/article', {"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "js/ai.js:101",
+      "ok": true,
+      "snippet": "timeoutMs: 20000,"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "js/ai.js:113",
+      "ok": true,
+      "snippet": "// （服务端 20/min 限流下批量导入自然被限，不做退避——首读路径有缓存兜底）。"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "js/ai.js:114",
+      "ok": true,
+      "snippet": "export async function prefetchServerArticle(url) {"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "js/ai.js:118",
+      "ok": true,
+      "snippet": "// 预读队列专用（阶段 C）：GET 先查已有（省抓取配额）→ 404 才 POST upsert。"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "js/background.js:248",
+      "ok": true,
+      "snippet": "ai.prefetchServerArticle(r.entry.url).catch((e) => dbgWarn('ai-prefetch', '预取失败', r.entry."
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/routes/rl.ts:57",
+      "ok": true,
+      "snippet": "const wait = extractPerAcc.check(`extract:${user.id}`) ?? extractPerAcc.check(`extract:${u"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/routes/rl.ts:87",
+      "ok": true,
+      "snippet": "if (inm && inm === `\"${article.hash}\"`) return reply.code(304).send();"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/routes/rl.ts:107",
+      "ok": true,
+      "snippet": "const asset = readAsset(db, id);"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/routes/rl.ts:112",
+      "ok": true,
+      "snippet": ".header(\"Cache-Control\", `private, max-age=${90 * 86400}, immutable`)"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/services/rl-store.ts:147",
+      "ok": true,
+      "snippet": "const out = await extractPageText(url, { limit: 40000, rich: true, htmlCap: 150000 });"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/services/rl-store.ts:182",
+      "ok": true,
+      "snippet": "const img = await downloadImage(src);"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/services/rl-store.ts:190",
+      "ok": true,
+      "snippet": "tx.delete(rlAssets).where(and(eq(rlAssets.userId, userId), eq(rlAssets.urlHash, h))).run()"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/services/rl-store.ts:193",
+      "ok": true,
+      "snippet": "const id = randomBytes(12).toString(\"hex\");"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/services/rl-store.ts:199",
+      "ok": true,
+      "snippet": "html = html.split(`src=\"${src}\"`).join(`src=\"${assetUrl}\"`);"
+    },
+    {
+      "master_id": "P-108",
+      "anchor": "server/src/services/rl-store.ts:204",
+      "ok": true,
+      "snippet": "const contentHash = createHash(\"sha256\").update(html).digest(\"hex\");"
+    },
+    {
+      "master_id": "P-109",
+      "anchor": "js/background.js:95",
+      "ok": true,
+      "snippet": "const pageEligibleCache = new Map(); // key `${tabId}|${url}` -> { ok, at }"
+    },
+    {
+      "master_id": "P-109",
+      "anchor": "js/background.js:98",
+      "ok": true,
+      "snippet": "const key = tab.id + '|' + tab.url;"
+    },
+    {
+      "master_id": "P-109",
+      "anchor": "js/background.js:99",
+      "ok": true,
+      "snippet": "const hit = pageEligibleCache.get(key);"
+    },
+    {
+      "master_id": "P-109",
+      "anchor": "js/background.js:139",
+      "ok": true,
+      "snippet": "pageEligibleCache.set(key, { ok, at: Date.now() });"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/readlater.js:592",
+      "ok": true,
+      "snippet": "for (const x of items.filter((x) => x.groupId === g.id)) {"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/readlater.js:593",
+      "ok": true,
+      "snippet": "try { await sendMsg('readlater.update', { id: x.id, groupId: '' }); } catch { /* 单条失败继续 */"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/background.js:283",
+      "ok": true,
+      "snippet": "const removed = (await getReadLater()).find((x) => x.id === id);"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/background.js:284",
+      "ok": true,
+      "snippet": "const items = (await getReadLater()).filter((x) => x.id !== id);"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/background.js:341",
+      "ok": true,
+      "snippet": "'readlater.batch': ({ ids, action, tags, groupId, orders }) => withRlLock(async () => {"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/background.js:361",
+      "ok": true,
+      "snippet": "else if (action === 'group') { it.groupId = String(groupId || ''); it.updatedAt = now(); }"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/home.js:1424",
+      "ok": true,
+      "snippet": "const r = unwrap(await sendMsg('readlater.add', { url: tab.url, title: tab.title || tab.ur"
+    },
+    {
+      "master_id": "P-110",
+      "anchor": "js/common.js:1037",
+      "ok": true,
+      "snippet": "if (items.some((x) => normalizeUrl(x.url) === url)) {"
+    },
+    {
+      "master_id": "A-130",
+      "anchor": "js/highlight.js:1",
+      "ok": true,
+      "snippet": "// 轻量语法高亮（阅读视图 v5）：稍后读的代码块该有颜色——单遍 tokenizer，"
+    },
+    {
+      "master_id": "A-130",
+      "anchor": "server/src/web/app/hl.js:1",
+      "ok": true,
+      "snippet": "// 轻量语法高亮（阅读视图 v5）：稍后读的代码块该有颜色——单遍 tokenizer，"
+    },
+    {
+      "master_id": "A-130",
+      "anchor": "tools/sync-tokens.mjs:21",
+      "ok": true,
+      "snippet": "const sharedJs = ['logic.js', 'summary.js', 'item.js', 'icons.js', 'adapter.js'];"
+    },
+    {
+      "master_id": "A-130",
+      "anchor": "tools/check-tokens.mjs:34",
+      "ok": true,
+      "snippet": "for (const f of ['logic.js', 'summary.js', 'item.js', 'icons.js', 'adapter.js']) {"
+    },
+    {
+      "master_id": "P-111",
+      "anchor": "tests/client/assertions.mjs:645",
+      "ok": true,
+      "snippet": "const claimsPath = process.env.TPIR_CLAIMS || [path.join(SELF_DIR, 'claims.md'), path.join"
+    },
+    {
+      "master_id": "P-111",
+      "anchor": "tests/client/assertions.mjs:646",
+      "ok": true,
+      "snippet": "if (!claimsPath) { console.log('ASSERT F-11-a SKIP | 仓库内无 claims.md（artifacts/tpir 未提交），该断"
+    },
+    {
+      "master_id": "P-111",
+      "anchor": "tests/client/assertions.mjs:660",
+      "ok": true,
+      "snippet": "process.exit(0);"
+    },
+    {
+      "master_id": "P-111",
+      "anchor": "AGENTS.md:30",
+      "ok": true,
+      "snippet": "- 客户端断言：`node tests/client/assertions.mjs . <label>`（要求 30/30）"
+    },
+    {
+      "master_id": "P-111",
+      "anchor": "server/package.json:20",
+      "ok": true,
+      "snippet": "\"test:client\": \"node ../tests/client/assertions.mjs ..\","
+    },
+    {
+      "master_id": "P-112",
+      "anchor": "tools/check-progress.mjs:12",
+      "ok": true,
+      "snippet": "{ file: '_tpir/round-02/re-review/BATCH-01/bundle/backlog.md', re: /\\bN-\\d{2}\\b/g, label: "
+    },
+    {
+      "master_id": "P-112",
+      "anchor": "tools/check-progress.mjs:13",
+      "ok": true,
+      "snippet": "{ file: 'docs/architecture/README.md', re: /\\bA-\\d{2}\\b/g, label: '架构问题' },"
+    },
+    {
+      "master_id": "P-112",
+      "anchor": "tools/check-progress.mjs:14",
+      "ok": true,
+      "snippet": "{ file: 'docs/architecture/blob-upgrade-plan.md', re: /\\bB-\\d{2}\\b/g, label: 'blob 升级' },"
+    },
+    {
+      "master_id": "P-112",
+      "anchor": "tools/check-progress.mjs:23",
+      "ok": true,
+      "snippet": "if (!fs.existsSync(p)) { console.log(`SKIP ${s.label}：${s.file} 不存在`); continue; }"
+    },
+    {
+      "master_id": "P-112",
+      "anchor": "tools/check-progress.mjs:31",
+      "ok": true,
+      "snippet": "console.log(`SUMMARY missing=${missingTotal}`);"
+    },
+    {
+      "master_id": "P-112",
+      "anchor": "docs/发布检查单.md:26",
+      "ok": true,
+      "snippet": "- [ ] ⛔ `node tools/check-progress.mjs` 输出 `SUMMARY missing=0`"
+    },
+    {
+      "master_id": "P-113",
+      "anchor": "server/package.json:14",
+      "ok": true,
+      "snippet": "\"tokens:check\": \"node ../tools/check-tokens.mjs\","
+    },
+    {
+      "master_id": "P-113",
+      "anchor": "server/package.json:24",
+      "ok": true,
+      "snippet": "\"test:all\": \"npm run test:esm && node ../tools/check-progress.mjs && npm run test:i18n && "
+    },
+    {
+      "master_id": "P-113",
+      "anchor": "server/package.json:25",
+      "ok": true,
+      "snippet": "\"test:i18n\": \"node ../tests/client/i18n-keys.mjs ..\","
+    },
+    {
+      "master_id": "P-113",
+      "anchor": "server/package.json:29",
+      "ok": true,
+      "snippet": "\"test:esm\": \"node --experimental-vm-modules ../tools/check-esm.mjs ..\""
+    },
+    {
+      "master_id": "P-113",
+      "anchor": "server/scripts/sync-client-core.mjs:1",
+      "ok": true,
+      "snippet": "// 同步 client-core → server/src/web/vendor/client-core/（服务端 Web 页的共享内核副本）。"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/e2e-all.ps1:9",
+      "ok": true,
+      "snippet": "[string]$ExtensionDir = 'D:\\Agent\\.zcode\\MMM\\moox',"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/e2e-all.ps1:49",
+      "ok": true,
+      "snippet": "function Invoke-Suite([string]$ScriptPath, [int]$P, $ExtraArgs) {"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/e2e-all.ps1:54",
+      "ok": true,
+      "snippet": "function Get-FailCount([string]$Text) {"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/e2e-all.ps1:57",
+      "ok": true,
+      "snippet": "return 1"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/e2e-all.ps1:79",
+      "ok": true,
+      "snippet": "$knownShape = ($r2.Text -match 'NO_TARGET|EVAL_TIMEOUT')"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/e2e-all.ps1:80",
+      "ok": true,
+      "snippet": "if ($null -ne $limit -and $n2 -le $limit -and $knownShape) {"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/check-repo-hygiene.ps1:7",
+      "ok": true,
+      "snippet": "[string]$ExtensionDir = 'D:\\Agent\\.zcode\\MMM\\moox',"
+    },
+    {
+      "master_id": "P-114",
+      "anchor": "tests/_harness.ps1:26",
+      "ok": true,
+      "snippet": "$prof = Join-Path $env:TEMP (\"$ProfilePrefix-\" + [guid]::NewGuid().ToString('N').Substring"
+    },
+    {
+      "master_id": "P-115",
+      "anchor": "tests/e2e-b19-export.ps1:106",
+      "ok": true,
+      "snippet": "$failed = $results | Where-Object { -not $_.ok }"
+    },
+    {
+      "master_id": "P-115",
+      "anchor": "tests/e2e-b19-export.ps1:107",
+      "ok": true,
+      "snippet": "Write-Host (\"===== e2e-b19-export: {0} passed / {1} failed =====\" -f ($results.Count - $fa"
+    },
+    {
+      "master_id": "P-115",
+      "anchor": "tests/e2e-b7-rlbatch.ps1:143",
+      "ok": true,
+      "snippet": "$failed = $results | Where-Object { -not $_.ok }"
+    },
+    {
+      "master_id": "P-115",
+      "anchor": "tests/e2e-b7-rlbatch.ps1:144",
+      "ok": true,
+      "snippet": "Write-Host (\"===== e2e-b7-rlbatch: {0} passed / {1} failed =====\" -f ($results.Count - $fa"
+    },
+    {
+      "master_id": "P-116",
+      "anchor": "tools/check-esm.mjs:10",
+      "ok": true,
+      "snippet": "const ROOT = path.resolve(process.argv[2] || '.');"
+    },
+    {
+      "master_id": "P-116",
+      "anchor": "tools/check-esm.mjs:11",
+      "ok": true,
+      "snippet": "const SKIP = new Set(['node_modules', 'artifacts', '.git', 'dist', 'tests', 'docs', 'archi"
+    },
+    {
+      "master_id": "P-116",
+      "anchor": "tools/check-esm.mjs:13",
+      "ok": true,
+      "snippet": "(function walk(dir) {"
+    },
+    {
+      "master_id": "P-116",
+      "anchor": "tools/check-esm.mjs:17",
+      "ok": true,
+      "snippet": "if (e.isDirectory()) walk(p);"
+    },
+    {
+      "master_id": "P-116",
+      "anchor": "tools/deadcode.mjs:8",
+      "ok": true,
+      "snippet": "const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'artifacts', 'archive', '.workb"
+    },
+    {
+      "master_id": "P-117",
+      "anchor": "js/common.js:7",
+      "ok": true,
+      "snippet": "import { getSession } from './auth.js';"
+    },
+    {
+      "master_id": "P-117",
+      "anchor": "js/auth.js:15",
+      "ok": true,
+      "snippet": "import { storageGet, storageSet, storageRemove, getSettings, errMsg, now,"
+    },
+    {
+      "master_id": "P-117",
+      "anchor": "js/auth.js:16",
+      "ok": true,
+      "snippet": "encryptSecret, decryptSecret, httpFetch, httpErr } from './common.js';"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/Dockerfile:2",
+      "ok": true,
+      "snippet": "# better-sqlite3 为原生模块：生产层必须携带完整 node_modules 绑定（node:22-slim 与构建层同基础镜像，"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/Dockerfile:5",
+      "ok": true,
+      "snippet": "FROM node:22-slim AS build"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/Dockerfile:17",
+      "ok": true,
+      "snippet": "# 生产依赖（better-sqlite3 原生绑定完整复制；pino worker 文件在依赖树内一并就位）"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/Dockerfile:19",
+      "ok": true,
+      "snippet": "RUN npm ci --omit=dev && npm cache clean --force"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/Dockerfile:20",
+      "ok": true,
+      "snippet": "# 产物 + 迁移 SQL + 静态 Web 资源（resolveWebDir 兜底路径：dist/../src/web）"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/src/services/render.ts:38",
+      "ok": true,
+      "snippet": "const fromEnv = String(env.MOOX_RENDER_BROWSER || \"\").trim();"
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/src/services/render.ts:44",
+      "ok": true,
+      "snippet": "const candidates = process.platform === \"win32\""
+    },
+    {
+      "master_id": "P-118",
+      "anchor": "server/src/services/rl-store.ts:156",
+      "ok": true,
+      "snippet": "const renderUsable = isShellLikely(text, out.bytes) && isRenderAvailable();"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/验收标准-v4.16.md:4",
+      "ok": true,
+      "snippet": "> 配套自动化：`tests/e2e-all.ps1`（22 套件）。人工测试按本清单逐项勾选并记录。"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/验收标准-v4.16.md:28",
+      "ok": true,
+      "snippet": "- [ ] AC4.1 Multi-provider：添加 ≥2 个 Provider，切换「使用」后 AI 请求发往对应 baseUrl；每 Provider 独立模型优先于全局"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/验收标准-v4.16.md:30",
+      "ok": true,
+      "snippet": "- [ ] AC4.3 rlAutoSummarize 开启 + Provider 方式配置时，新条目自动生成摘要（P0-3 回归）。"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/验收标准-v4.16.md:63",
+      "ok": true,
+      "snippet": "| 账号模式 | 本地账号 · 远程账号 · 未登录 |"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/验收标准-v4.16.md:79",
+      "ok": true,
+      "snippet": "- 订阅支付闭环（beta 期仅免费档，待产品确认）；"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/GIT-VERSIONING.md:9",
+      "ok": true,
+      "snippet": "| 评审/整改批次 | `_tpir/round-01/re-review/<BATCH-ID>/` | batch-01~03 | base/fixed/delta 固化，bas"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/PLAYBOOK-code-audit-tpir.md:17",
+      "ok": true,
+      "snippet": "3. **TPIR 行为评审（独立）**：claims 来自用户可见文本 + 口述约束（含 C 席漏提检查）；建 bundle/contract/矩阵计划（`S1–S8` 优先级；"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "docs/发布检查单.md:10",
+      "ok": true,
+      "snippet": "- [ ] ⛔ 仓库根目录不得有 `_` 开头的目录/文件（`_locales` 除外）——Chrome 会拒绝加载扩展；`node tests/client/extension-"
+    },
+    {
+      "master_id": "P-119",
+      "anchor": "tools/check-progress.mjs:12",
+      "ok": true,
+      "snippet": "{ file: '_tpir/round-02/re-review/BATCH-01/bundle/backlog.md', re: /\\bN-\\d{2}\\b/g, label: "
+    },
+    {
+      "master_id": "P-120",
+      "anchor": "js/background.js:263",
+      "ok": true,
+      "snippet": "'ui.openReadLater': async () => { await focusOrOpenExt('#/readlater'); return true; },"
+    },
+    {
+      "master_id": "P-120",
+      "anchor": "js/background.js:266",
+      "ok": true,
+      "snippet": "'ai.retrySummarize': async ({ url, title, id }) => {"
+    },
+    {
+      "master_id": "P-120",
+      "anchor": "js/background.js:406",
+      "ok": true,
+      "snippet": "'ai.ask': (d) => ai.ask(d || {}),"
+    },
+    {
+      "master_id": "P-120",
+      "anchor": "js/ai.js:375",
+      "ok": true,
+      "snippet": "export async function ask({ messages }) {"
+    },
+    {
+      "master_id": "P-120",
+      "anchor": "js/ai.js:298",
+      "ok": true,
+      "snippet": "export async function fetchPageRich(url, { textLimit = 40000, htmlCap = 150000 } = {}) {"
+    },
+    {
+      "master_id": "P-120",
+      "anchor": "js/debug-log.js:24",
+      "ok": true,
+      "snippet": "export async function dbgSetEnabled(v) {"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "client-core/http.js:3",
+      "ok": true,
+      "snippet": "//Web 端经 server/src/web/vendor/client-core/ 同步副本直接 import（见 server/scripts/sync-client-cor"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "server/scripts/sync-client-core.mjs:5",
+      "ok": true,
+      "snippet": "// 注意（2026-11 架构清理 A-02）：Web 页当前没有 import 这些副本，产物**不再入库**；"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "server/scripts/sync-client-core.mjs:7",
+      "ok": true,
+      "snippet": "// 约定：client-core 源文件头部已标注双端消费方式；改动源后必须重跑本脚本再提交两端产物。"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "server/scripts/sync-client-core.mjs:17",
+      "ok": true,
+      "snippet": "const BANNER = \"// [vendor 副本，勿手改] 源: client-core/（与扩展端 js/common.js 同源消费）。\\n// 同步: node s"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "tools/assistant-stream-probe.mjs:2",
+      "ok": true,
+      "snippet": "// 用法：node D:/Agent/.tmp/tpir02/stream-probe.mjs --port 10241 --base http://127.0.0.1:3001"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "tools/assistant-stream-probe.mjs:10",
+      "ok": true,
+      "snippet": "body: JSON.stringify({ email: 'admin@moox.local', password: 'Admin1234' }),"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "tools/webapp-shot.mjs:2",
+      "ok": true,
+      "snippet": "// 用法：node tools/webapp-shot.mjs --port 10170 --out D:/Agent/.tmp/x.png --path /app"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "tools/oneoff/README.md:15",
+      "ok": true,
+      "snippet": "新增一次性脚本请放这里，并在上表登记；产品代码不要从这里 import。"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "server/scripts/seed-walkthrough.sh:8",
+      "ok": true,
+      "snippet": "SCRIPT_DIR=$(cd \"$(dirname \"$0\")\" && pwd)"
+    },
+    {
+      "master_id": "P-121",
+      "anchor": "server/scripts/seed-walkthrough.sh:9",
+      "ok": true,
+      "snippet": "OUT=/d/Agent/.zcode/MMM/moox/server/data/outbox"
+    },
+    {
+      "master_id": "U-108",
+      "anchor": "server/src/web/common.js:364",
+      "ok": true,
+      "snippet": "export async function api(path, { method = 'GET', body, headers = {} } = {}) {"
+    },
+    {
+      "master_id": "U-108",
+      "anchor": "client-core/http.js:8",
+      "ok": true,
+      "snippet": "export async function httpFetch(url, { method = 'GET', headers, body, timeoutMs = 30000, s"
+    },
+    {
+      "master_id": "U-108",
+      "anchor": "client-core/http.js:15",
+      "ok": true,
+      "snippet": "const timer = setTimeout(() => ctrl.abort(), timeoutMs);"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/使用说明.md:3",
+      "ok": true,
+      "snippet": "> 配套自托管后端参考实现见扩展目录内 `server/`（账号 / 订阅 / 支付沙箱 / AI 代理，零依赖 Node.js），部署说明见 `server/README.md`"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/使用说明.md:33",
+      "ok": true,
+      "snippet": "- **网页右键 → Moox**："
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/使用说明.md:86",
+      "ok": true,
+      "snippet": "找回密码同样走邮箱验证码两步（重置成功会吊销全部已登录会话）。v5 已移除邀请码与本机"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/使用说明.md:101",
+      "ok": true,
+      "snippet": "真实商户接入只需替换服务端 `payGatewayCreate()`（微信 Native Pay / 支付宝预下单）。"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/使用说明.md:103",
+      "ok": true,
+      "snippet": "### 4. 设置（options.html）"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "js/stub-redirect.js:3",
+      "ok": true,
+      "snippet": "// manifest 的 options_ui 入口打开的是空白页——改为外部脚本（安全/程序审查 P2-8）。"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "js/stub-redirect.js:5",
+      "ok": true,
+      "snippet": "'options.html': '#/options',"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "js/sw/menus.js:1",
+      "ok": true,
+      "snippet": "// 右键菜单（三组：便签列表 / 稍后阅读 / AI总结）+ 子项动态置灰。"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "js/sw/menus.js:8",
+      "ok": true,
+      "snippet": "// 2026-11-28：由三组子菜单改为五项平铺（用户要求）"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "manifest.json:6",
+      "ok": true,
+      "snippet": "\"version\": \"4.19.3\","
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "manifest.json:40",
+      "ok": true,
+      "snippet": "\"options_ui\": {"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/发布检查单.md:7",
+      "ok": true,
+      "snippet": "- [ ] ⛔ `manifest.json` 的 `version` 已是本次目标版本（当前 `4.19.0`）"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "docs/GIT-VERSIONING.md:7",
+      "ok": true,
+      "snippet": "| 扩展（主版本轴） | `manifest.json` 的 `version` | 4.19.0 | 用户可见版本；发布即改此值 |"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "server/README.md:18",
+      "ok": true,
+      "snippet": "npm run smoke          # 332 项全旅程冒烟（含内置内存 mock AI 上游 + Hyperswitch mock）"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "server/README.md:60",
+      "ok": true,
+      "snippet": "| `MOOX_SMTP_*` | 空 | SMTP 驱动（未接 nodemailer；未配置时用落盘沙箱驱动） |"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "server/README.md:115",
+      "ok": true,
+      "snippet": "POST /api/v2/pay/notify/:channel            真实网关验签占位（TODO；未实现验签前一律 501 拒绝结算）"
+    },
+    {
+      "master_id": "U-109",
+      "anchor": "server/README.md:9",
+      "ok": true,
+      "snippet": "- 旧实现 `server/moox-server.js` 仅作语义参考，V 验收后从工作区删除；`data.json` 沙箱数据作废不迁移（01 裁决 30）。"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "js/ai.js:203",
+      "ok": true,
+      "snippet": "const FETCH_TIMEOUT_MS = 30000;"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "js/ai.js:232",
+      "ok": true,
+      "snippet": "throw new Error(/aborted|abort/i.test(e.message) ? errMsg('err.ai.readTimeout', 12) : errM"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "server/src/services/features.ts:41",
+      "ok": true,
+      "snippet": "/** AI 总结次数/日（请求级计数，语义不变；0 = 不限为负防御钳 0） */"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "server/src/services/quota.ts:25",
+      "ok": true,
+      "snippet": "if (quota >= 0 && used >= quota) {"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "js/aipage.js:58",
+      "ok": true,
+      "snippet": "// 配额防护（审查汇总 D8/P1-7）：manifest 无 unlimitedStorage，storage.local 默认 10MB，"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "server/src/auth/auth.ts:21",
+      "ok": true,
+      "snippet": "* TODO(安全)已结：better-auth 2026-11-03 安全发布已于 2026-11-05 升级消化"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "server/src/routes/pay.ts:201",
+      "ok": true,
+      "snippet": "// TODO(其他真实网关)：接入微信 Native Pay / 支付宝 precreate 后在此验签："
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "js/debug-log.js:34",
+      "ok": true,
+      "snippet": "if (level === 'warn') console.warn(...line); else console.log(...line);"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "server/src/services/mode.ts:243",
+      "ok": true,
+      "snippet": "console.log(`[mode-gate] 已先备份当前库 → ${dest}（销毁前快照，R1-security P2-8 纵深）`);"
+    },
+    {
+      "master_id": "U-110",
+      "anchor": "js/background.js:209",
+      "ok": true,
+      "snippet": "if (n) console.log('[migrate] 已从遗留 moox 库迁回清单:', n);"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/plugins/origin-guard.ts:49",
+      "ok": true,
+      "snippet": "const bare = h.split(\":\")[0] ?? h;"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/web/console/shell.js:325",
+      "ok": true,
+      "snippet": "if (k) query[decodeURIComponent(k)] = decodeURIComponent(v ?? '');"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/web/console/pages/security.js:20",
+      "ok": true,
+      "snippet": "'delete-user', 'sessions-revoke', 'rate-limited', 'order.create', 'order.settle', 'admin.c"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "client-core/http.js:28",
+      "ok": true,
+      "snippet": "const err = new Error(aborted ? errMsg('err.http.timeout', Math.round(timeoutMs / 1000)) :"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/lib/errors.ts:45",
+      "ok": true,
+      "snippet": ": (entry ? (lang === \"en\" ? entry[1] : entry[0]) : code);"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/services/ai-proxy.ts:350",
+      "ok": true,
+      "snippet": "console.warn(`[ai-proxy] upstream error status=${status} channel=${channelId ?? \"-\"} model"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/routes/pay.ts:47",
+      "ok": true,
+      "snippet": "if (!o || !o.sandboxTokenHash || sha256(token) !== o.sandboxTokenHash) {"
+    },
+    {
+      "master_id": "U-111",
+      "anchor": "server/src/routes/pay.ts:53",
+      "ok": true,
+      "snippet": "const user = await requireAuth(request, reply, auth);"
+    },
+    {
+      "master_id": "P-122",
+      "anchor": "server/src/services/sse-hub.ts:36",
+      "ok": true,
+      "snippet": "return this.#bySession.size;"
+    },
+    {
+      "master_id": "P-122",
+      "anchor": "server/src/routes/health.ts:22",
+      "ok": true,
+      "snippet": "app.get(\"/api/v2/health\", async (_req, reply) => {"
+    },
+    {
+      "master_id": "P-123",
+      "anchor": "docs/发布检查单.md:30",
+      "ok": true,
+      "snippet": "## 3. 真机必测（自动化覆盖不到）"
+    },
+    {
+      "master_id": "P-123",
+      "anchor": "docs/发布检查单.md:32",
+      "ok": true,
+      "snippet": "以下四项必须在带扩展的真实浏览器中人工验证，任一失败即停止发布。"
+    },
+    {
+      "master_id": "P-123",
+      "anchor": "docs/发布检查单.md:34",
+      "ok": true,
+      "snippet": "- [ ] ⚠️ **阅读器**：稍后读列表点任一标题 → 右侧/内嵌出现阅读面板（正文与顶部操作按钮，内部类名 `.mx-reader`）→「问本文 / Ask AI」可见且可点"
+    },
+    {
+      "master_id": "P-123",
+      "anchor": "docs/验收标准-v4.16.md:69",
+      "ok": true,
+      "snippet": "**双设备同步专项**（P0 修复回归，必须真机双开）："
+    }
+  ],
+  "ca_inactive_dispositions": [
+    {
+      "id": "MNT003:d11614:8f1f68",
+      "status": "false_positive",
+      "sev": "P3",
+      "cat": "maintainability",
+      "loc": "tools/oneoff/scripts-flatten-v3.py:89",
+      "msg": "print 输出(确认是否应改为日志)",
+      "why": "L0 对一次性迁移/探测 CLI Python 脚本的 print() 机械报“应改日志”，CLI 脚本 stdout 输出属正常接口，已按规则追加 false_positive。"
+    },
+    {
+      "id": "MNT003:d11614:02b9ff",
+      "status": "false_positive",
+      "sev": "P3",
+      "cat": "maintainability",
+      "loc": "tools/oneoff/scripts-flatten-v3.py:131",
+      "msg": "print 输出(确认是否应改为日志)",
+      "why": "L0 对一次性迁移/探测 CLI Python 脚本的 print() 机械报“应改日志”，CLI 脚本 stdout 输出属正常接口，已按规则追加 false_positive。"
+    },
+    {
+      "id": "LOG001:06e89d:f06d83",
+      "status": "false_positive",
+      "sev": "P3",
+      "cat": "maintainability",
+      "loc": "js/theme-boot.js:14",
+      "msg": "console.log 输出(确认是否应改为日志)",
+      "why": "L0 LOG001 对 theme-boot 首帧防闪或一次性回收清理等有意控制台输出机械命中，人工核实非调试残留并标 false_positive（具体逐条说明亦见 03 报告）。"
+    },
+    {
+      "id": "MNT003:53a841:b20b6f",
+      "status": "false_positive",
+      "sev": "P3",
+      "cat": "maintainability",
+      "loc": "tests/mock-ai-upstream.py:80",
+      "msg": "print 输出(确认是否应改为日志)",
+      "why": "L0 对一次性迁移/探测 CLI Python 脚本的 print() 机械报“应改日志”，CLI 脚本 stdout 输出属正常接口，已按规则追加 false_positive。"
+    },
+    {
+      "id": "COR003:53a841:d74ff0",
+      "status": "false_positive",
+      "sev": "P2",
+      "cat": "correctness",
+      "loc": "tests/mock-ai-upstream.py:67",
+      "msg": "except 块内出现 pass(缩进感知/单行),异常被静默吞掉",
+      "why": "L0 对测试 mock 服务器夹具中有意写的异常容错分支报 except pass，属测试夹具边界处理而非业务吞异常，已标 false_positive。"
+    },
+    {
+      "id": "LOG001:4a9937:5502f7",
+      "status": "false_positive",
+      "sev": "P3",
+      "cat": "maintainability",
+      "loc": "js/sw/trash.js:50",
+      "msg": "console.log 输出(确认是否应改为日志)",
+      "why": "L0 LOG001 对 theme-boot 首帧防闪或一次性回收清理等有意控制台输出机械命中，人工核实非调试残留并标 false_positive（具体逐条说明亦见 03 报告）。"
+    },
+    {
+      "id": "MNT003:4ec9f6:cfd9bf",
+      "status": "false_positive",
+      "sev": "P3",
+      "cat": "maintainability",
+      "loc": "tools/oneoff/scripts-probe-b2.py:31",
+      "msg": "print 输出(确认是否应改为日志)",
+      "why": "L0 对一次性迁移/探测 CLI Python 脚本的 print() 机械报“应改日志”，CLI 脚本 stdout 输出属正常接口，已按规则追加 false_positive。"
+    },
+    {
+      "id": "L1:dbdfce:21d849",
+      "status": "stale",
+      "sev": "P3",
+      "cat": "correctness",
+      "loc": "server/scripts/seed-walkthrough.sh:9",
+      "msg": "otp_for 依赖硬编码的本机绝对路径 OUT 读取沙箱 outbox，而服务实际 outboxDir 由 MOOX_DB_PATH 决定；换检出目录或自定义 MOOX_DB_PATH 时 otp_for 返回空串且 verify-email 的 curl -s 忽略 HTTP 400，导致 4 个账号未验证后续下单/AI 断言连锁失败",
+      "why": "对账入账时的早期重复草案证据记录（同文件同行已另有 confirmed 正式记录 L1:dbdfce:fe459c），已由 audit.py mark 标为 stale；按只追加规则未删除原文。"
+    }
+  ]
+}

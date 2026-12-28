@@ -1,0 +1,175 @@
+/* Moox 主页专属样式（v4.3 原生渲染；共享组件见 ui.css） */
+
+/* ---------- 页面骨架 ---------- */
+/* width:100%（Bug4）：#root 为 flex 纵列时 auto margin 项默认 fit-content 收缩，
+   列宽随各视图内容浮动（实测 1039→1020→900px），侧栏/内容区随点击整体跳动——
+   与 .kt-main 同款修法：显式 width:100% 断开内容对列宽的反馈 */
+.mx-home{width:100%;margin:1.8rem auto 0;max-width:146rem;padding:0 3rem}
+.mx-toolbar{display:flex;align-items:center;gap:1.4rem;margin:0 0 1.6rem;flex-wrap:wrap}
+.mx-search{flex:1;min-width:22rem;max-width:46rem;height:3.6rem;border-radius:18px;border:1px solid var(--border-2nd);
+  background-color:var(--bg-2nd);color:var(--text-1st);padding:0 1.6rem 0 3.8rem;font-size:1.4rem;
+  background-image:url('../images/icon.search.svg');background-repeat:no-repeat;background-size:20px 20px;
+  background-position:left 1.2rem center}
+.mx-search:focus{outline:0;border-color:var(--accent)}
+.mx-match{font-size:1.3rem;color:var(--text-3rd)}
+.mx-totalbar{display:flex;align-items:center;gap:.8rem;color:var(--text-2nd);font-size:1.4rem;white-space:nowrap}
+.mx-totalbar .count{color:var(--text-1st);font-weight:600}
+.mx-layout{display:flex;align-items:flex-start;gap:1.8rem}
+.mx-content{flex:1;min-width:0}
+
+/* ---------- 左侧导航列（可折叠，记忆状态） ---------- */
+.mx-sidenav{width:190px;flex:none;position:sticky;top:74px;align-self:flex-start;
+  background:var(--bg-2nd);border:1px solid var(--border-1st);border-radius:14px;padding:.9rem;
+  transition:width .18s ease}
+.mx-sidenav .mx-sidehead{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.1rem .4rem .6rem}
+.mx-sidenav .mx-sidehead .t{font-size:1.2rem;color:var(--text-3rd);letter-spacing:.5px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-sidenav .mx-side-toggle{width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--border-2nd);border-radius:8px;background:var(--bg-1st);color:var(--text-1st);
+  font-size:1.4rem;line-height:1;padding:0;cursor:pointer;transition:background .15s,color .15s}
+.mx-sidenav .mx-side-toggle:hover{background:var(--bg-tree);color:var(--accent);border-color:var(--accent)}
+.mx-sidenav button[data-view]{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;border:0;
+  background:transparent;color:var(--text-1st);padding:.65rem 1rem;border-radius:9px;cursor:pointer;
+  font-size:1.4rem;transition:background .15s;white-space:nowrap;overflow:hidden}
+.mx-sidenav button[data-view] .label{overflow:hidden;text-overflow:ellipsis}
+.mx-sidenav button[data-view]:hover{background:var(--bg-tree)}
+.mx-sidenav button[data-view].active{background:var(--bg-tree);color:var(--accent);font-weight:600}
+.mx-sidenav button[data-view].danger{color:#d93025}
+.mx-sidenav button[data-view].danger.active{background:rgba(217,48,37,.12)}
+.mx-sidenav .n{margin-left:auto;font-size:1.2rem;color:var(--text-3rd);background:var(--bg-1st);
+  border-radius:9px;padding:.05rem .7rem;min-width:2.2rem;text-align:center;flex:none}
+.mx-sidenav button[data-view].active .n{color:var(--accent)}
+.mx-sidenav hr{border:0;border-top:1px dashed var(--border-1st);margin:.7rem 0;width:100%}
+.mx-sidenav.collapsed{width:56px;padding:.9rem .6rem}
+.mx-sidenav.collapsed .label,.mx-sidenav.collapsed .n,.mx-sidenav.collapsed .mx-sidehead .t{display:none}
+.mx-sidenav.collapsed button[data-view]{justify-content:center;padding:.65rem 0}
+.mx-sidenav.collapsed .mx-sidehead{justify-content:center;padding:0 0 .4rem}
+
+/* ---------- 清单卡片 ---------- */
+.mx-card{background:var(--bg-1st);border:1px solid var(--border-2nd);border-radius:14px;
+  padding:1.3rem 1.8rem 1.1rem;margin-bottom:1.6rem}
+.mx-card.head-highlight{animation:mx-pulse 1s ease}
+@keyframes mx-pulse{0%{box-shadow:0 0 0 0 rgba(107,159,255,.55)}100%{box-shadow:0 0 0 12px rgba(107,159,255,0)}}
+.mx-card-head{display:flex;align-items:center;gap:1.1rem;flex-wrap:nowrap;min-width:0}
+.mx-star{border:0;background:transparent;cursor:pointer;font-size:1.7rem;line-height:1;flex:none;
+  color:var(--text-3rd);opacity:.55;padding:.2rem;border-radius:6px}
+.mx-star:hover{opacity:1;transform:scale(1.08)}
+.mx-star.on{color:#f9ab00;opacity:1}
+.mx-lockicon{flex:none;font-size:1.3rem;opacity:.7}
+.mx-titlewrap{min-width:0;flex:0 1 auto}
+.mx-card-title{font-size:1.9rem;font-weight:600;color:var(--text-1st);margin:0;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text;border-radius:6px;padding:.05rem .3rem}
+.mx-card-title:hover{background:var(--bg-tree);color:var(--accent)}
+.mx-card-title input{font-size:1.9rem;font-weight:600;border:1px solid var(--accent);border-radius:8px;
+  background:var(--bg-2nd);color:var(--text-1st);padding:.1rem .6rem;width:100%}
+/* UI2 + 迭代二 #3：计数只有数字炫彩渐变（与组名同字号、带彩色光泽），
+   「标签页」单位普通色号常规字号；整个计数仍可双击重命名 */
+.mx-count{display:inline-flex;align-items:baseline;font-size:1.4rem;color:var(--text-2nd);
+  white-space:nowrap;flex:none;cursor:pointer;border-radius:6px;padding:.1rem .4rem}
+.mx-count .num{font-size:1.9rem;font-weight:600;line-height:1.2;padding:0 .15rem;
+  background:linear-gradient(100deg,#7df9ff 0%,#5b8cff 45%,#c06bff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(91,140,255,.35));transition:filter .2s}
+:root.light .mx-count .num,html.light .mx-count .num{filter:drop-shadow(0 0 4px rgba(47,107,255,.22))}
+.mx-count:hover .num{filter:drop-shadow(0 0 10px rgba(122,165,255,.6)) brightness(1.15)}
+/* 迭代二 #3：日期放于上标（flex 项用 align-self 顶到行首），周几 + 时间 */
+sup.mx-time{font-size:1.05rem;color:var(--text-3rd);white-space:nowrap;flex:none;
+  align-self:flex-start;margin-top:.2rem;line-height:1}
+.mx-time{font-size:1.25rem;color:var(--text-3rd);white-space:nowrap;flex:none}
+.mx-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex:none;position:relative}
+.mx-abtn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid transparent;background:transparent;
+  color:var(--link-1st);border-radius:9px;padding:.45rem 1rem;cursor:pointer;font-size:1.4rem;white-space:nowrap}
+.mx-abtn:hover{background:var(--bg-tree);color:var(--accent)}
+.mx-abtn.danger{color:#d93025}
+.mx-abtn.danger:hover{background:rgba(217,48,37,.1)}
+.mx-moremenu{position:absolute;right:0;top:calc(100% + 6px);min-width:23rem;background:var(--bg-1st);
+  border:1px solid var(--border-2nd);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);
+  padding:.5rem;z-index:600;display:none}
+.mx-moremenu.open{display:block}
+.mx-moremenu button{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;border:0;
+  border-radius:8px;background:transparent;color:var(--text-1st);cursor:pointer;font-size:1.4rem;padding:.6rem 1rem}
+.mx-moremenu button:hover{background:var(--bg-tree);color:var(--accent)}
+.mx-moremenu button.danger{color:#d93025}
+.mx-moremenu hr{border:0;border-top:1px dashed var(--border-1st);margin:.4rem 0}
+
+/* ---------- 行右键菜单（Bug2：自定义打开方式） ---------- */
+.mx-rowmenu{position:fixed;z-index:700;min-width:16rem;background:var(--bg-1st);
+  border:1px solid var(--border-2nd);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.22);
+  padding:.5rem;animation:kt-fade .12s ease}
+.mx-rowmenu button{display:flex;align-items:center;width:100%;text-align:left;border:0;
+  border-radius:8px;background:transparent;color:var(--text-1st);cursor:pointer;font-size:1.4rem;padding:.55rem 1rem}
+.mx-rowmenu button:hover{background:var(--bg-tree);color:var(--accent)}
+.mx-rowmenu button.danger{color:#d93025}
+.mx-rowmenu hr{border:0;border-top:1px dashed var(--border-1st);margin:.4rem 0}
+
+/* ---------- 标签行 ---------- */
+.mx-rows{margin-top:.9rem}
+.mx-tabrow{display:flex;align-items:center;gap:1rem;padding:.5rem .6rem;border-radius:9px;min-width:0}
+.mx-tabrow:hover{background:var(--bg-tree)}
+.mx-tabrow .fav{width:16px;height:16px;border-radius:4px;flex:none}
+.mx-tabrow .fav-emoji{width:16px;text-align:center;flex:none;font-size:1.4rem}
+.mx-tablink{color:var(--link-1st);font-size:1.45rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mx-tabrow .mx-rowmain{display:flex;flex-direction:column;min-width:0;flex:1}
+.mx-url{font-size:1.15rem;color:var(--text-3rd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;max-width:100%}
+.mx-rops{margin-left:auto;display:none;gap:.1rem;flex:none}
+.mx-tabrow:hover .mx-rops,.mx-tabrow:focus-within .mx-rops{display:flex}
+/* listHoverBar=off（设置→通用）：隐藏清单行悬停操作条（产品审查 P1-4） */
+.no-hoverops .mx-tabrow:hover .mx-rops,.no-hoverops .mx-tabrow:focus-within .mx-rops{display:none}
+.mx-rops button{border:0;background:transparent;color:var(--text-2nd);border-radius:7px;
+  padding:.3rem .65rem;cursor:pointer;font-size:1.25rem;white-space:nowrap}
+.mx-rops button:hover{background:var(--bg-1st);color:var(--accent)}
+.mx-rops button.del:hover{color:#d93025;background:rgba(217,48,37,.1)}
+.mx-tabrow.dragging{opacity:.35}
+.mx-tabrow.drop-above{box-shadow:inset 0 2px 0 var(--accent)}
+.mx-tabrow.drop-below{box-shadow:inset 0 -2px 0 var(--accent)}
+.mx-card.drop-into{outline:2px dashed var(--accent);outline-offset:3px}
+.mx-empty-hint{padding:1.2rem 1rem;color:var(--text-3rd);font-size:1.35rem}
+
+/* ---------- 回收站 / 归档批量条 / 空态 ---------- */
+#mx-trash-view{display:none}
+#mx-trash-view.show{display:block}
+.mx-trashhead{display:flex;align-items:center;gap:1rem;margin:0 0 1.4rem;color:var(--text-2nd);font-size:1.5rem}
+.mx-tabrow.kb-focus{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.mx-trashcard{background:var(--bg-2nd);border:1px dashed var(--border-2nd);border-radius:14px;
+  padding:1.4rem 2rem;margin-bottom:1.4rem}
+.mx-trashcard .t{font-size:1.6rem;font-weight:600;color:var(--text-1st)}
+.mx-trashcard .m{font-size:1.2rem;color:var(--text-3rd);margin:.4rem 0 1rem}
+.mx-trashcard .ops{display:flex;gap:.8rem}
+/* #mx-archive-bar / .kt-empty / .mx-empty-guide / .kt-toast-action 统一定义在 ui.css（曾在此重复，已去重） */
+
+/* ---------- 右侧目录树（星标清单） ---------- */
+.mx-tree{width:180px;flex:none;position:sticky;top:74px;align-self:flex-start;
+  border-left:1px solid var(--border-1st);padding:.4rem 0 .4rem 1.4rem;margin-left:.4rem}
+.mx-tree .t{font-size:1.2rem;color:var(--text-3rd);padding:.2rem 0 .7rem}
+.mx-tree a{display:block;padding:.55rem 1rem;border-radius:8px;color:var(--text-2nd);font-size:1.35rem;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.mx-tree a:hover{background:var(--bg-tree);color:var(--accent)}
+
+/* 大清单「显示全部」按钮（R9 行上限渐进展开） */
+.mx-showall{display:block;width:100%;margin:.5rem 0 .3rem;padding:.55rem 0;border:1px dashed var(--border-2nd);
+  border-radius:9px;background:transparent;color:var(--text-2nd);font-size:1.3rem;cursor:pointer}
+.mx-showall:hover{border-color:var(--accent);color:var(--accent);background:var(--bg-tree)}
+
+/* ---------- 多选批量条（R15） ---------- */
+.mx-batchbar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 1.2rem;padding:.7rem 1.2rem;
+  background:var(--bg-tree);border:1px solid var(--border-2nd);border-radius:12px}
+.mx-batchbar[hidden]{display:none}
+.mx-batchbar #mx-batch-count{font-size:1.4rem;color:var(--text-1st);font-weight:600}
+.mx-batch-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.mx-tabrow .mx-pick{flex:none;width:1.5rem;height:1.5rem;margin:0;cursor:pointer;opacity:.55}
+.mx-tabrow:hover .mx-pick,.mx-tabrow .mx-pick:checked{opacity:1}
+
+/* favicon 占位符中性底色：浅色主题下不再与背景同化（P2-3） */
+.fav{background:rgba(127,127,127,.18);border-radius:3px;flex:none}
+.fav-emoji{background:rgba(127,127,127,.18);border-radius:3px;display:inline-flex;align-items:center;justify-content:center}
+
+/* 批量选择时隐藏行内操作条（P2-6，与稍后读同规则） */
+.mx-content.picking .mx-rops{display:none}
+
+/* 首页全宽布局：页脚保持通栏 + 左对齐（ui.css 的居中列页脚仅用于 kt-main 页；2026-11-09） */
+.mx-home ~ .kt-footer .inner{margin:0 5rem;max-width:none;padding:1rem 0 0}
+/* 右侧收藏组：拖动排序（2026-11-28） */
+.mx-tree a[draggable="true"]{cursor:grab}
+.mx-tree a.dragging{opacity:.45}
+.mx-tree a.drop-before{box-shadow:inset 0 2px 0 var(--accent)}
+.mx-tree a.drop-after{box-shadow:inset 0 -2px 0 var(--accent)}

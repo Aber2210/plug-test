@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- API base：留空=同源；部署到独立域名时填 https://api.example.com -->
+<meta name="moox-api" content="">
+<title>Moox · 用户中心</title>
+<link rel="stylesheet" href="/web/tokens.css">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/account/account.css">
+</head>
+<body>
+<!-- Web 用户中心（/account，登录即可用，不限 admin）：单列四卡布局（account.js 构建） -->
+<main class="wrap acct-wrap">
+  <!-- 顶部：品牌 + 语言 pill（中/EN，与控制台同款）+ 三态主题按钮 -->
+  <header class="acct-head">
+    <div class="acct-brand">
+      <span class="acct-logo">◆</span>
+      <h1 id="ac-title"></h1>
+    </div>
+    <div class="acct-prefs">
+      <div class="nv-icon-btn lang-pill" id="ac-lang" role="group" title="zh / en"></div>
+      <button class="nv-icon-btn" id="ac-theme" type="button"></button>
+    </div>
+  </header>
+  <!-- 返回链接：← AI 助手 / 控制台（仅 admin，account.js 按 role 渲染） -->
+  <nav class="acct-links" id="ac-links"></nav>
+  <!-- 四卡：账号信息 / 订阅与用量 / 设备与会话 / 退出登录 -->
+  <section class="kt-card" id="card-profile"></section>
+  <section class="kt-card" id="card-sub"></section>
+  <section class="kt-card" id="card-sess"></section>
+  <section class="kt-card" id="card-out"></section>
+</main>
+<!-- toast（common.js：吊销成功/失败反馈；app.css #toast 样式） -->
+<p id="toast" role="status"></p>
+<script type="module" src="/web/account/account.js"></script>
+</body>
+</html>

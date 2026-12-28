@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- API base：留空=同源；部署到独立域名时填 https://api.example.com -->
+<meta name="moox-api" content="">
+<title>Moox · 登录</title>
+<link rel="stylesheet" href="/web/tokens.css">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/login/login.css">
+</head>
+<body>
+<main class="wrap wrap-narrow login-wrap">
+  <!-- 品牌区 -->
+  <div class="login-brand">
+    <span class="login-logo">◆</span>
+    <h1 id="brand"></h1>
+  </div>
+  <!-- 登录/注册卡：密码登录 / 验证码登录 / 注册账号 / 找回密码（CSP 无内联脚本，login.js 驱动） -->
+  <section class="kt-card login-card" id="lg-card">
+    <h2 id="lg-title"></h2>
+    <p class="hint" id="lg-sub"></p>
+    <div class="login-tabs" id="lg-tabs" role="tablist">
+      <button type="button" class="kt-btn on" id="tab-pwd" data-mode="pwd" role="tab" aria-selected="true"></button>
+      <button type="button" class="kt-btn" id="tab-otp" data-mode="otp" role="tab" aria-selected="false"></button>
+      <button type="button" class="kt-btn" id="tab-reg" data-mode="reg" role="tab" aria-selected="false"></button>
+      <button type="button" class="kt-btn" id="tab-reset" data-mode="reset" role="tab" aria-selected="false"></button>
+    </div>
+
+    <!-- 密码登录 -->
+    <form class="login-pane" id="pane-pwd" novalidate>
+      <div class="kt-field">
+        <label for="lg-email" id="l-email"></label>
+        <input id="lg-email" type="email" autocomplete="username" spellcheck="false">
+      </div>
+      <div class="kt-field">
+        <label for="lg-pwd" id="l-pwd"></label>
+        <input id="lg-pwd" type="password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="kt-btn primary w-full" id="lg-btn"></button>
+    </form>
+
+    <!-- 验证码登录（emailOTP disableSignUp=true：仅限已注册账号） -->
+    <form class="login-pane" id="pane-otp" hidden novalidate>
+      <div class="kt-field">
+        <label for="lg-otp-email" id="l-otp-email"></label>
+        <input id="lg-otp-email" type="email" autocomplete="username" spellcheck="false">
+      </div>
+      <div class="kt-field">
+        <label for="lg-otp" id="l-otp"></label>
+        <input id="lg-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false">
+      </div>
+      <button type="button" class="kt-btn w-full" id="lg-otp-send"></button>
+      <button type="submit" class="kt-btn primary w-full" id="lg-otp-btn"></button>
+    </form>
+
+    <!-- 注册账号：sign-up/email → email-otp/verify-email（遵循服务端邮箱验证与 MOOX_AUTO_APPROVE_SIGNUP 审批） -->
+    <form class="login-pane" id="pane-reg" hidden novalidate>
+      <div class="kt-field">
+        <label for="lg-reg-email" id="l-reg-email"></label>
+        <input id="lg-reg-email" type="email" autocomplete="username" spellcheck="false">
+      </div>
+      <div class="kt-field">
+        <label for="lg-reg-pwd" id="l-reg-pwd"></label>
+        <input id="lg-reg-pwd" type="password" autocomplete="new-password">
+      </div>
+      <div class="kt-field">
+        <label for="lg-reg-pwd2" id="l-reg-pwd2"></label>
+        <input id="lg-reg-pwd2" type="password" autocomplete="new-password">
+      </div>
+      <button type="submit" class="kt-btn primary w-full" id="lg-reg-btn"></button>
+      <div class="reg-verify" id="reg-verify" hidden>
+        <p class="hint reg-verify-hint" id="reg-code-hint"></p>
+        <div class="kt-field">
+          <label for="lg-reg-otp" id="l-reg-otp"></label>
+          <input id="lg-reg-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false">
+        </div>
+        <button type="button" class="kt-btn w-full" id="lg-reg-resend"></button>
+        <button type="submit" class="kt-btn primary w-full" id="lg-reg-verify-btn"></button>
+      </div>
+    </form>
+
+    <!-- 找回密码：request-password-reset → email-otp/reset-password -->
+    <form class="login-pane" id="pane-reset" hidden novalidate>
+      <div class="kt-field">
+        <label for="lg-reset-email" id="l-reset-email"></label>
+        <input id="lg-reset-email" type="email" autocomplete="username" spellcheck="false">
+      </div>
+      <div class="kt-field">
+        <label for="lg-reset-otp" id="l-reset-otp"></label>
+        <input id="lg-reset-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false">
+      </div>
+      <button type="button" class="kt-btn w-full" id="lg-reset-send"></button>
+      <div class="kt-field">
+        <label for="lg-reset-pwd" id="l-reset-pwd"></label>
+        <input id="lg-reset-pwd" type="password" autocomplete="new-password">
+      </div>
+      <button type="submit" class="kt-btn primary w-full" id="lg-reset-btn"></button>
+    </form>
+
+    <p class="login-msg" id="lg-msg" role="alert"></p>
+  </section>
+  <!-- 底部：注册入口 / AI 助手 / 公开健康检查 / 语言·主题 -->
+  <footer class="login-foot">
+    <p class="hint login-reg-row"><button type="button" class="login-reg-btn" id="lg-reg"></button></p>
+    <nav class="login-links">
+      <a id="lnk-ai" href="/assistant"></a>
+      <a id="lnk-status" href="/api/v2/health" target="_blank" rel="noopener"></a>
+    </nav>
+    <div class="login-prefs">
+      <button class="nv-icon-btn" id="lg-lang" type="button" title="zh / en"></button>
+      <button class="nv-icon-btn" id="lg-theme" type="button"></button>
+    </div>
+  </footer>
+</main>
+<script type="module" src="/web/login/login.js"></script>
+</body>
+</html>
