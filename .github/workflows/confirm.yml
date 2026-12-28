@@ -1,0 +1,35 @@
+name: confirm-a
+concurrency:
+  group: "confirm-a-cf-${ github.ref_name }"
+  cancel-in-progress: true
+on:
+  push:
+    branches:
+      - "remain-confirm-a*"
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+jobs:
+    confirm:
+      runs-on: ubuntu-latest
+      timeout-minutes: 35
+      steps:
+        - uses: actions/checkout@v4
+        - uses: actions/setup-node@v4
+          with:
+            node-version: "22"
+        - name: npm ci server
+          working-directory: server
+          run: npm ci --no-audit --no-fund
+        - name: Install fake-indexeddb for client probes
+          run: npm install --no-save --no-package-lock --no-audit --no-fund fake-indexeddb
+        - name: Build server dist
+          working-directory: server
+          run: npm run build
+        - name: Run independent confirmation probes
+          run: node tests/cfa/run-all.mjs
+        - name: Upload confirmation results
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: cf-results
+            path: cf-results.json
