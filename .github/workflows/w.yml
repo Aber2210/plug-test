@@ -1,0 +1,35 @@
+name: one-ubuntu-static
+'on':
+  push:
+    branches:
+    - remain-ytest-*
+jobs:
+  ubuntu-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: ${{ !startsWith(github.ref_name, 'remain-base-red') }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: server/package-lock.json
+    - name: npm ci
+      working-directory: server
+      run: npm ci --no-audit --no-fund
+    - name: Typecheck
+      working-directory: server
+      run: npm run test:typecheck
+    - name: ESM cycles tokens i18n blob sw
+      working-directory: server
+      run: npm run test:esm && npm run tokens:check && npm run test:i18n && npm run test:blob && npm run test:sw
+    - name: Version
+      working-directory: server
+      run: npm run test:version
+    - name: Build
+      working-directory: server
+      run: npm run build
+    - name: Smoke
+      working-directory: server
+      run: npm run smoke
