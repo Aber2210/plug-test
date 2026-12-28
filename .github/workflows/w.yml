@@ -1,0 +1,40 @@
+name: one-windows-e2e-all
+'on':
+  push:
+    branches:
+    - remain-ytest-*
+jobs:
+  windows-e2e-all:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    if: ${{ !startsWith(github.ref_name, 'remain-base-red') }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: server/package-lock.json
+    - name: npm ci server and browser env
+      working-directory: server
+      run: npm ci --no-audit --no-fund
+    - name: Set Edge env
+      shell: pwsh
+      run: $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV; "TPIR_CHROME=$edge" >> $env:GITHUB_ENV
+    - name: Build server
+      working-directory: server
+      run: npm run build
+    - name: Run e2e-all (26 suites)
+      working-directory: server
+      run: npm run test:e2e-all
+    - name: Collect e2e logs
+      if: always()
+      shell: pwsh
+      run: New-Item -ItemType Directory -Force -Path e2e-logs-artifact | Out-Null; Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'moox-e2e-logs*' | ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1 | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination e2e-logs-artifact -Recurse -Force -ErrorAction SilentlyContinue } }; if ((Get-ChildItem e2e-logs-artifact -Recurse -File).Count -eq 0) { Get-ChildItem -LiteralPath $env:TEMP -Recurse -Filter '01-*-run1.log' -ErrorAction SilentlyContinue | Copy-Item -Destination e2e-logs-artifact -Force }
+    - name: Upload e2e logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: e2e-all-logs
+        path: e2e-logs-artifact
+        if-no-files-found: warn
