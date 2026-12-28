@@ -1,0 +1,14 @@
+{
+  "name": "Moox 工作台",
+  "short_name": "Moox",
+  "description": "Moox 清单与稍后读 — 与扩展端共用同一份云数据",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#202124",
+  "theme_color": "#202124",
+  "icons": [
+    { "src": "/web/icons/moox-128x128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "/web/icons/moox-256x256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}
