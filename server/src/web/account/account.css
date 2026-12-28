@@ -1,0 +1,164 @@
+/* Web 用户中心页（/account）专有样式：单列四卡布局。
+ * 全部消费 tokens.css 令牌 + app.css 组件（kt-card/kt-btn/uc-badge/uc-bar/nv-icon-btn/lang-pill），
+ * 本文件只做页面布局，禁止硬编码颜色（红线：零散落 hex）。 */
+
+.acct-wrap { max-width: 44rem; padding-top: var(--sp-5); }
+
+/* ---------- 顶部：品牌 + 语言/主题按钮 ---------- */
+.acct-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.acct-brand { display: flex; align-items: center; gap: var(--sp-2); }
+.acct-brand h1 { font-size: 20px; margin: 0; color: var(--text-1st); }
+.acct-logo { color: var(--accent); font-weight: 800; }
+.acct-prefs { display: flex; align-items: center; gap: var(--sp-2); }
+
+/* ---------- 返回链接行 ---------- */
+.acct-links { display: flex; gap: var(--sp-4); margin-bottom: var(--sp-4); font-size: 13.5px; }
+
+/* ---------- 卡 1 账号信息 ---------- */
+.acct-email {
+  font-size: 22px;
+  font-weight: 700;
+  word-break: break-all;
+  margin: 0 0 var(--sp-2);
+  color: var(--text-1st);
+}
+.acct-badges { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+.acct-kv { margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.acct-kv > div { display: flex; gap: var(--sp-3); font-size: 13.5px; }
+.acct-kv dt { color: var(--text-3rd); min-width: 88px; flex: none; }
+.acct-kv dd { margin: 0; color: var(--text-1st); word-break: break-all; }
+
+/* ---------- 卡 2 订阅与用量（权益清单 + 三色进度条） ---------- */
+.acct-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-2);
+}
+.acct-card-head h2 { margin: 0; }
+.acct-ents { margin: 0 0 var(--sp-4); display: flex; flex-direction: column; }
+.acct-ent {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: 13.5px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border-1st);
+}
+.acct-ent:last-child { border-bottom: 0; }
+.acct-ent dt { color: var(--text-2nd); }
+.acct-ent dd { margin: 0; color: var(--text-1st); font-variant-numeric: tabular-nums; }
+.acct-usage { display: flex; flex-direction: column; gap: var(--sp-3); }
+.acct-usage-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: 13px;
+  color: var(--text-2nd);
+  margin-bottom: 2px;
+}
+.acct-usage-head b { color: var(--text-1st); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* ---------- 卡 3 设备与会话（list-sessions 行卡） ---------- */
+.acct-sess-list { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-3); }
+.acct-sess-row {
+  border: 1px solid var(--border-1st);
+  border-radius: var(--r-2);
+  padding: var(--sp-2) var(--sp-3);
+}
+.acct-sess-top { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.acct-sess-ip { font-weight: 600; font-size: 13.5px; color: var(--text-1st); word-break: break-all; }
+.acct-sess-time { margin-left: auto; color: var(--text-3rd); font-size: 12px; white-space: nowrap; }
+.acct-sess-ua {
+  margin-top: 2px;
+  color: var(--text-3rd);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acct-sess-del {
+  border: 0;
+  background: none;
+  color: var(--danger);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 0;
+  flex: none;
+}
+.acct-sess-del:hover { text-decoration: underline; }
+.acct-sess-del:disabled { opacity: .5; cursor: not-allowed; text-decoration: none; }
+
+/* ---------- 卡 4 退出登录 ---------- */
+.acct-out-desc { color: var(--text-2nd); font-size: 13.5px; margin: 0 0 var(--sp-3); }
+
+/* ---------- N-131③：页内自绘确认弹窗（替代原生 window.confirm） ---------- */
+.acct-confirm-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.acct-confirm-box {
+  background: var(--bg-1st);
+  border: 1px solid var(--border-2nd);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-2, 0 8px 24px rgba(0,0,0,.18));
+  box-sizing: border-box;
+}
+.acct-confirm-text { margin: 0 0 16px; color: var(--text-1st); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.acct-confirm-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; }
+.acct-confirm-box .kt-btn { min-height: 40px; min-width: 80px; padding: 6px 16px; box-sizing: border-box; }
+
+/* ---------- N-122：长文本折行与卡片内对齐 ---------- */
+.acct-links a { display: inline-flex; align-items: center; min-height: 32px; }
+.acct-sess-ua { overflow-wrap: anywhere; }
+.acct-ent { align-items: baseline; }
+.acct-ent dt { min-width: 0; overflow-wrap: anywhere; }
+.acct-ent dd { text-align: right; max-width: 56%; overflow-wrap: anywhere; }
+.acct-card-head { flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .wrap.acct-wrap { padding-left: 12px; padding-right: 12px; }
+  #ac-lang { min-height: 36px; }
+  #ac-lang .lang-seg {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 4px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  #ac-theme.nv-icon-btn { min-height: 36px; min-width: 36px; padding: 4px 10px; box-sizing: border-box; }
+  .acct-prefs { flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .acct-wrap .kt-btn { min-height: 40px; }
+  .acct-sess-del {
+    min-height: 40px;
+    min-width: 48px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #card-out .kt-btn { min-height: 44px; min-width: 120px; }
+  .acct-sess-ua { white-space: normal; overflow-wrap: anywhere; word-break: break-word; overflow: visible; }
+  .acct-links { flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); }
+  .acct-links a { min-height: 32px; }
+  .acct-kv > div { flex-wrap: wrap; gap: 2px 12px; }
+}

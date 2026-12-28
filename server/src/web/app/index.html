@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- API base：留空=同源；部署到独立域名时填 https://api.example.com -->
+<meta name="moox-api" content="">
+<title>Moox · 工作台</title>
+<link rel="stylesheet" href="/web/tokens.css">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/app/app.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/web/icons/moox-256x256.png">
+<meta name="theme-color" content="#202124">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<!-- Web 工作台（/app，登录即可用）：清单 + 稍后读，数据 = 云快照（moox-sync/1，兼容历史 keptab-sync/1）消费/回写。
+     数据层见 app.js（乐观锁推送 + 409 拉取合并 + SSE 跟随）；渲染全 textContent/createElement（CSP 无内联）。 -->
+<main class="wrap app-wrap">
+  <header class="acct-head">
+    <div class="acct-brand">
+      <span class="acct-logo">◆</span>
+      <h1 id="ap-title"></h1>
+      <span class="app-ver" id="ap-version" title=""></span>
+    </div>
+    <div class="acct-prefs">
+      <div class="nv-icon-btn lang-pill" id="ap-lang" role="group" title="zh / en"></div>
+      <button class="nv-icon-btn" id="ap-theme" type="button"></button>
+    <button class="kt-btn hidden" id="ap-install" type="button"></button>
+    </div>
+  </header>
+  <nav class="acct-links" id="ap-links"></nav>
+  <div class="app-tabs" id="ap-tabs">
+    <button class="kt-btn app-tab active" id="ap-tab-lists" type="button"></button>
+    <button class="kt-btn app-tab" id="ap-tab-rl" type="button"></button>
+    <span class="app-syncstate" id="ap-sync"></span>
+  </div>
+
+  <!-- 清单视图 -->
+  <section id="view-lists">
+    <div class="kt-card app-toolbar">
+      <input class="app-input" id="ap-newlist" type="text" placeholder="">
+      <button class="kt-btn primary" id="ap-addlist" type="button"></button>
+      <label class="app-check"><input type="checkbox" id="ap-show-archived"><span id="ap-show-archived-label"></span></label>
+      <input class="app-input" id="ap-search" type="search" placeholder="">
+    </div>
+    <div id="ap-lists"></div>
+  </section>
+
+  <!-- 稍后读视图 -->
+  <section id="view-rl" class="hidden">
+    <div class="kt-card app-toolbar">
+      <input class="app-input" id="ap-newrl-url" type="url" placeholder="">
+      <input class="app-input" id="ap-newrl-title" type="text" placeholder="">
+      <button class="kt-btn primary" id="ap-addrl" type="button"></button>
+    </div>
+    <div class="app-filters" id="ap-rl-filters">
+      <button class="kt-btn app-tab" data-filter="all" type="button"></button>
+      <button class="kt-btn app-tab" data-filter="unread" type="button"></button>
+      <button class="kt-btn app-tab" data-filter="read" type="button"></button>
+    </div>
+    <div id="ap-rl"></div>
+  </section>
+
+  <footer class="app-foot" id="ap-foot"></footer>
+</main>
+<div id="toast"></div>
+<script type="module" src="/web/app/app.js"></script>
+</body>
+</html>

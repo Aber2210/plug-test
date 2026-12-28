@@ -1,0 +1,32 @@
+name: cf21a-confirm
+concurrency:
+  group: "cf21a-${{ github.ref_name }}"
+  cancel-in-progress: true
+on:
+  push:
+    branches:
+      - "remain-confirm-21a*"
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+jobs:
+  confirm:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install playwright-core
+        shell: bash
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Run independent probes
+        shell: bash
+        run: node tests/cf21a/run.mjs
+      - name: Upload cf21a results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf21a-results
+          path: cf21a-results.json
+          if-no-files-found: warn
