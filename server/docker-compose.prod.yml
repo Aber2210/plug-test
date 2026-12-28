@@ -1,0 +1,75 @@
+# Moox v5 生产部署编排示例：docker compose -f docker-compose.prod.yml up -d --build
+# 使用方式（在 server/ 目录执行，通过 --env-file 或同级 .env 提供变量）：
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+#
+# 重要安全语义（上线前必读）：
+# 1. MOOX_MODE: production 为「人工显式」生产模式：首次在带用户数据的 local 库上启动时，bootModeGate 会
+#    先备份 <db>.bak，再单事务清空全部用户域数据（user/session/account/subscriptions/orders/payments/AI/sync）并
+#    把 app_config 的 mode stamp 写成 production。之后重启 stamp=production 不会重复销毁。
+#    严禁在存有真实业务数据的 local 库上误切 production！全新空库首次启动仅写 stamp='production' 不毁数据。
+# 2. 支付驱动默认 hyperswitch（必须配置 MOOX_HYPERSWITCH_URL/_API_KEY 等），也可显式设 off 关闭支付；
+#    即使误配 sandbox，生产模式未设 MOOX_ALLOW_SANDBOX_PAY=1 时沙箱下单与结算仍 fail-closed 拒绝
+#    （503 SANDBOX_PAY_DISABLED_IN_PROD），不会免费升级。
+# 3. 端口默认仅映射宿主机 127.0.0.1:8787，由宿主机 Caddy/Nginx 终止 TLS 后反代；MOOX_TRUST_PROXY 只信指定反代 IP/CIDR。
+services:
+  moox-server:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: moox-server:5.0.0-s2-prod
+    container_name: moox-server-prod
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      NODE_ENV: production
+      MOOX_HOST: 0.0.0.0
+      PORT: "8787"
+      # ---- 生产模式（显式声明；清库语义见文件头说明 1）----
+      MOOX_MODE: production
+      # ---- 必填：32+ 位会话签名密钥（缺失/过短 fail-fast 拒绝启动）----
+      MOOX_AUTH_SECRET: "${MOOX_AUTH_SECRET:?生产必须设置 32+ 位随机 MOOX_AUTH_SECRET}"
+      # ---- 支付：默认真实网关 hyperswitch（也可显式 off）；沙箱默认关闭（MOOX_ALLOW_SANDBOX_PAY=0）----
+      MOOX_PAY_DRIVER: "${MOOX_PAY_DRIVER:-hyperswitch}"
+      MOOX_ALLOW_SANDBOX_PAY: "${MOOX_ALLOW_SANDBOX_PAY:-0}"
+      MOOX_HYPERSWITCH_URL: "${MOOX_HYPERSWITCH_URL:-}"
+      MOOX_HYPERSWITCH_API_KEY: "${MOOX_HYPERSWITCH_API_KEY:-}"
+      MOOX_HYPERSWITCH_PROFILE_ID: "${MOOX_HYPERSWITCH_PROFILE_ID:-}"
+      MOOX_HYPERSWITCH_WEBHOOK_SECRET: "${MOOX_HYPERSWITCH_WEBHOOK_SECRET:-}"
+      # ---- 来源与对外地址（生产必填你的正式 Web 域）----
+      MOOX_ORIGIN: "${MOOX_ORIGIN:?生产必须显式配置 MOOX_ORIGIN（如 https://moox.example.com）}"
+      MOOX_EXTENSION_IDS: "${MOOX_EXTENSION_IDS:-}"
+      MOOX_BASE_URL: "${MOOX_BASE_URL:-https://moox.example.com}"
+      ADMIN_BOOTSTRAP_EMAIL: "${ADMIN_BOOTSTRAP_EMAIL:-}"
+      # ---- 注册审批：生产默认 0 = 管理员审批后开放业务 ----
+      MOOX_AUTO_APPROVE_SIGNUP: "${MOOX_AUTO_APPROVE_SIGNUP:-0}"
+      # ---- 受信反代（仅列宿主机反代 IP/CIDR；反代侧务必覆盖 X-Forwarded-For）----
+      MOOX_TRUST_PROXY: "${MOOX_TRUST_PROXY:-127.0.0.1,::1}"
+      # ---- v1 兼容层退役日期（生产默认按退役日期退役 → 410 + Sunset；临时回滚需显式设空串）----
+      MOOX_LEGACY_V1_RETIRE_AT: "${MOOX_LEGACY_V1_RETIRE_AT:-2026-11-24}"
+      # ---- SMTP（生产强烈建议配置真实 SMTP，避免验证码写本地 outbox）----
+      MOOX_SMTP_HOST: "${MOOX_SMTP_HOST:-}"
+      MOOX_SMTP_PORT: "${MOOX_SMTP_PORT:-465}"
+      MOOX_SMTP_USER: "${MOOX_SMTP_USER:-}"
+      MOOX_SMTP_PASS: "${MOOX_SMTP_PASS:-}"
+      MOOX_SMTP_FROM: "${MOOX_SMTP_FROM:-}"
+      MOOX_SMTP_SECURE: "${MOOX_SMTP_SECURE:-1}"
+      # ---- AI 上游（生产亦可在管理台配置多通道）----
+      MOOX_AI_UPSTREAM_BASE: "${MOOX_AI_UPSTREAM_BASE:-}"
+      MOOX_AI_UPSTREAM_KEY: "${MOOX_AI_UPSTREAM_KEY:-}"
+      MOOX_AI_MODELS: "${MOOX_AI_MODELS:-moox-lite,moox-pro,moox-max}"
+      MOOX_GLOBAL_RATE_LIMIT_MAX: "${MOOX_GLOBAL_RATE_LIMIT_MAX:-300}"
+      MOOX_OTP_RESEND_COOLDOWN_SECONDS: "${MOOX_OTP_RESEND_COOLDOWN_SECONDS:-60}"
+      # 正式生产默认禁止未配 SMTP 时回落写 outbox 假成功（503/非 2xx fail-closed）；切勿为绕过 SMTP 配置开启
+      MOOX_ALLOW_OUTBOX_MAIL: "${MOOX_ALLOW_OUTBOX_MAIL:-0}"
+    volumes:
+      - moox-data-prod:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/v2/health').then(r=>r.ok?process.exit(0):process.exit(1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  moox-data-prod:

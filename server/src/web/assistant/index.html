@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="moox-api" content="">
+<title>Moox · AI 助手</title>
+<link rel="stylesheet" href="/web/tokens.css">
+<link rel="stylesheet" href="/web/app.css">
+<link rel="stylesheet" href="/web/shared/chat/chat.css">
+<link rel="stylesheet" href="/web/assistant/assistant.css">
+</head>
+<body>
+<header class="nv" id="nav"></header>
+
+<!-- 工作区（登录后显示） -->
+<div class="app" id="app" hidden>
+  <div class="mbar">
+    <button class="kt-btn ghost" id="m-sess" aria-expanded="false" aria-controls="side"></button>
+    <span class="mbar-sp"></span>
+    <button class="kt-btn ghost" id="m-pane" aria-expanded="false" aria-controls="pane"></button>
+  </div>
+  <div class="side" id="side">
+    <div class="top"><button class="kt-btn primary w-full" id="new"></button></div>
+    <div class="list" id="sesslist"></div>
+  </div>
+  <div class="main">
+    <div id="log"></div>
+    <div class="ops" id="ops" hidden>
+      <button class="kt-btn ghost" id="regen"></button>
+      <button class="kt-btn ghost" id="cop"></button>
+    </div>
+    <div class="sendbar">
+      <textarea id="input"></textarea>
+      <button class="kt-btn primary" id="send"></button>
+    </div>
+  </div>
+  <div class="pane" id="pane">
+    <div class="kt-field"><label for="model" id="l-model"></label><select id="model" class="inp"></select></div>
+    <div class="kt-field"><label for="temp" id="l-temp"></label><input id="temp" type="number" min="0" max="2" step="0.1"></div>
+    <div class="kt-field"><label for="maxtok" id="l-mt"></label><input id="maxtok" type="number" min="0" step="128"></div>
+    <div class="kt-field"><label for="rounds" id="l-rounds"></label><input id="rounds" type="number" min="1" max="50"></div>
+    <div class="kt-field"><label for="sys" id="l-sys"></label><textarea id="sys"></textarea></div>
+    <span class="hint" id="cloud-hint"></span>
+    <div class="uc-bar" id="quota-bar" hidden><i></i></div>
+    <span class="hint" id="quota-text"></span>
+  </div>
+</div>
+
+<!-- 登录门（邮箱验证码流：01 §5.1；安全问题/邀请码域已退役） -->
+<div class="wrap wrap-narrow auth-top" id="auth" hidden>
+  <div class="kt-card">
+    <h2 id="auth-title"></h2>
+    <div id="a-login">
+      <div class="kt-field"><label for="l-email"></label><input id="l-email" type="email" autocomplete="email"></div>
+      <div class="kt-field"><label for="l-pwd"></label><input id="l-pwd" type="password" autocomplete="current-password"></div>
+      <button class="kt-btn primary w-full" id="l-btn"></button>
+      <p class="hint auth-foot">
+        <a href="#" id="to-reg"></a> · <a href="#" id="to-reset"></a>
+      </p>
+    </div>
+    <div id="a-reg" hidden>
+      <div class="kt-field"><label for="r-email"></label><input id="r-email" type="email" autocomplete="email"></div>
+      <div class="kt-field"><label for="r-otp"></label>
+        <span class="otp-row"><input id="r-otp" inputmode="numeric" maxlength="6"><button class="kt-btn ghost" id="r-send"></button></span>
+      </div>
+      <div class="kt-field"><label for="r-pwd"></label><input id="r-pwd" type="password" autocomplete="new-password"></div>
+      <div class="kt-field"><label for="r-pwd2"></label><input id="r-pwd2" type="password" autocomplete="new-password"></div>
+      <button class="kt-btn primary w-full" id="r-btn"></button>
+      <p class="hint auth-foot"><a href="#" id="back1"></a></p>
+    </div>
+    <div id="a-reset" hidden>
+      <div class="kt-field"><label for="s-email"></label>
+        <span class="otp-row"><input id="s-email" type="email"><button class="kt-btn ghost" id="s-send"></button></span>
+      </div>
+      <div class="kt-field"><label for="s-otp"></label><input id="s-otp" inputmode="numeric" maxlength="6"></div>
+      <div class="kt-field"><label for="s-pwd"></label><input id="s-pwd" type="password" autocomplete="new-password"></div>
+      <button class="kt-btn primary w-full" id="s-btn"></button>
+      <p class="hint auth-foot"><a href="#" id="back2"></a></p>
+    </div>
+    <p class="hint auth-msg" id="a-msg"></p>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script type="module" src="/web/assistant/ai.js"></script>
+</body>
+</html>
