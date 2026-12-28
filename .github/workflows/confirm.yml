@@ -1,0 +1,56 @@
+name: confirm-21c
+concurrency:
+  group: "confirm-21c-${{ github.ref }}"
+  cancel-in-progress: false
+on:
+  push:
+    branches:
+      - "remain-confirm-21c*"
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install server deps and build dist
+        working-directory: server
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Run independent ubuntu probes
+        run: node tests/cf21c/ubuntu-probe.mjs
+      - name: Upload ubuntu results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf21c-ubuntu-results
+          path: cf21c-ubuntu-results.json
+          if-no-files-found: error
+  browser:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      MOOX_EDGE: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      MOOX_CHROME: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      TPIR_CHROME: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      MOOX_PW: ".e2e-tools/node_modules/playwright-core"
+      TPIR_PW: ".e2e-tools/node_modules/playwright-core"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install playwright-core
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Run assistant browser probes
+        run: node tests/cf21c/browser-probe.mjs
+      - name: Upload browser results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf21c-browser-results
+          path: cf21c-browser-results.json
+          if-no-files-found: error
