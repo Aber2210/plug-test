@@ -1,0 +1,36 @@
+name: one-windows-remain
+'on':
+  push:
+    branches:
+    - remain-ytest-*
+jobs:
+  windows-remain:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+        cache: npm
+        cache-dependency-path: server/package-lock.json
+    - name: npm ci server
+      working-directory: server
+      run: npm ci --no-audit --no-fund
+    - name: Install playwright-core and browser env
+      shell: pwsh
+      run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1; $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV; "TPIR_CHROME=$edge" >> $env:GITHUB_ENV; $pw=(Resolve-Path .e2e-tools/node_modules/playwright-core).Path; "MOOX_PW=$pw" >> $env:GITHUB_ENV; "TPIR_PW=$pw" >> $env:GITHUB_ENV
+    - name: Build server
+      working-directory: server
+      run: npm run build
+    - name: Run browser remain suite
+      run: node tests/ci/run-remain-suite.mjs --kind browser --mode ${{ env.REMAIN_MODE }} ${{ startsWith(github.ref_name, 'remain-harness') && '--allow-empty' || '' }} --out "${{ runner.temp }}/remain-browser-results.json"
+    - name: AC-MOB touch target strict verification
+      if: ${{ !startsWith(github.ref_name, 'remain-base-red') && !startsWith(github.ref_name, 'remain-harness') }}
+      run: node tests/ci/acmob-verify.mjs
+    - name: Upload browser remain results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: remain-browser-results
+        path: ${{ runner.temp }}/remain-browser-results.json
