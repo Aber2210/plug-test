@@ -1,0 +1,185 @@
+name: remain-gate
+concurrency:
+  group: "remain-gate-${{ github.ref_name }}"
+  cancel-in-progress: true
+on:
+  push:
+    branches:
+      - "remain-*"
+  workflow_dispatch:
+
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+  REMAIN_MODE: ${{ startsWith(github.ref_name, 'remain-base-red') && 'base-red' || 'fixed' }}
+  REMAIN_ALLOW_EMPTY: ${{ startsWith(github.ref_name, 'remain-harness') && '1' || '0' }}
+
+jobs:
+  ubuntu-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: ${{ !startsWith(github.ref_name, 'remain-base-red') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        working-directory: server
+        run: npm run test:typecheck
+      - name: ESM cycles tokens i18n blob sw
+        working-directory: server
+        run: npm run test:esm && npm run tokens:check && npm run test:i18n && npm run test:blob && npm run test:sw
+      - name: Version
+        working-directory: server
+        run: npm run test:version
+      - name: Build
+        working-directory: server
+        run: npm run build
+      - name: Smoke
+        working-directory: server
+        run: npm run smoke
+      - name: xcheck contract cross-check
+        working-directory: server
+        run: node scripts/xcheck.mjs
+
+  ubuntu-remain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Build
+        working-directory: server
+        run: npm run build
+      - name: Run node remain suite
+        run: node tests/ci/run-remain-suite.mjs --kind node --mode "${{ env.REMAIN_MODE }}" --out "${{ runner.temp }}/remain-node-results.json"
+      - name: Upload node remain results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: remain-node-results
+          path: ${{ runner.temp }}/remain-node-results.json
+
+  windows-remain:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci server
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Install playwright-core and browser env
+        shell: pwsh
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1; $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV; "TPIR_CHROME=$edge" >> $env:GITHUB_ENV; $pw=(Resolve-Path .e2e-tools/node_modules/playwright-core).Path; "MOOX_PW=$pw" >> $env:GITHUB_ENV; "TPIR_PW=$pw" >> $env:GITHUB_ENV
+      - name: Build server
+        working-directory: server
+        run: npm run build
+      - name: Run browser remain suite
+        run: node tests/ci/run-remain-suite.mjs --kind browser --mode "${{ env.REMAIN_MODE }}" --out "${{ runner.temp }}/remain-browser-results.json"
+      - name: AC-MOB touch target strict verification
+        if: ${{ !startsWith(github.ref_name, 'remain-base-red') && !startsWith(github.ref_name, 'remain-harness') }}
+        run: node tests/ci/acmob-verify.mjs
+      - name: Upload browser remain results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: remain-browser-results
+          path: ${{ runner.temp }}/remain-browser-results.json
+
+  windows-test-all:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    if: ${{ !startsWith(github.ref_name, 'remain-base-red') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci server
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Install playwright-core and browser env
+        shell: pwsh
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1; $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV; "TPIR_CHROME=$edge" >> $env:GITHUB_ENV; $pw=(Resolve-Path .e2e-tools/node_modules/playwright-core).Path; "MOOX_PW=$pw" >> $env:GITHUB_ENV; "TPIR_PW=$pw" >> $env:GITHUB_ENV
+      - name: Run canonical product test-all (17 of 18 steps)
+        run: node tests/ci/product-test-all.mjs --out "${{ runner.temp }}/product-test-all-summary.json" --log-dir "${{ runner.temp }}/product-test-all-logs"
+      - name: Upload product test-all summary and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-test-all-logs
+          path: |
+            ${{ runner.temp }}/product-test-all-summary.json
+            ${{ runner.temp }}/product-test-all-logs
+
+  windows-e2e-all:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    if: ${{ !startsWith(github.ref_name, 'remain-base-red') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: npm ci server and browser env
+        working-directory: server
+        run: npm ci --no-audit --no-fund
+      - name: Set Edge env
+        shell: pwsh
+        run: $edge='C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV; "TPIR_CHROME=$edge" >> $env:GITHUB_ENV
+      - name: Build server
+        working-directory: server
+        run: npm run build
+      - name: Run e2e-all (26 suites)
+        working-directory: server
+        run: npm run test:e2e-all
+      - name: Collect e2e logs
+        if: always()
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force -Path e2e-logs-artifact | Out-Null; Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'moox-e2e-logs*' | ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1 | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination e2e-logs-artifact -Recurse -Force -ErrorAction SilentlyContinue } }; if ((Get-ChildItem e2e-logs-artifact -Recurse -File).Count -eq 0) { Get-ChildItem -LiteralPath $env:TEMP -Recurse -Filter '01-*-run1.log' -ErrorAction SilentlyContinue | Copy-Item -Destination e2e-logs-artifact -Force }
+      - name: Upload e2e logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-all-logs
+          path: e2e-logs-artifact
+          if-no-files-found: warn
+
+  docker-real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    if: ${{ !startsWith(github.ref_name, 'remain-harness') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Real Docker build and runtime verification
+        run: node tests/ci/docker-verify.mjs
+      - name: Upload docker verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-verify-report
+          path: ${{ runner.temp }}/docker-verify-report.json
