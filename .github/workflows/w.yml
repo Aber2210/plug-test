@@ -1,0 +1,23 @@
+name: one-docker-real
+'on':
+  push:
+    branches:
+    - remain-ytest-*
+jobs:
+  docker-real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    if: ${{ !startsWith(github.ref_name, 'remain-harness') }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Real Docker build and runtime verification
+      run: node tests/ci/docker-verify.mjs
+    - name: Upload docker verification report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: docker-verify-report
+        path: ${{ runner.temp }}/docker-verify-report.json
