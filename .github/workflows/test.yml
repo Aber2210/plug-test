@@ -1,0 +1,11 @@
+name: t
+on:
+  push:
+jobs:
+  j1:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: ps env
+        shell: pwsh
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1; $edge='C://Program Files (x86)\Microsoft\Edge\Application\msedge.exe'; "MOOX_EDGE=$edge" >> $env:GITHUB_ENV; "MOOX_CHROME=$edge" >> $env:GITHUB_ENV
