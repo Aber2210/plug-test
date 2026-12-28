@@ -1,0 +1,2943 @@
+{
+  "schema_version": 2,
+  "created_at": "2026-12-26T01:29:47.841Z",
+  "updated_at": "2026-12-28T09:15:02.337Z",
+  "goal": "修复首评确认的 63 项软件/测试/配置/文档问题并完成可执行的流程项：全量发布门禁绿、真实浏览器与双端同步验证通过、Playbook 双检复评独立裁决通过（P0=0、剩余 P1=0、无孤儿对账），达到项目发布口径",
+  "base_commit": "33e9540e6c9a96dc1849e14c07a3eaf537956ed0",
+  "phase": "s-remain-actions",
+  "next_action": "精确现场：分支本地 s-remain HEAD 上下文最新；base=6e6fc2b808d721f8ca2c5f7ca83015f6903edd29，fixed产品=CAND3 fac40ba1a5fb0bf8045f1a076591eaa6d59ea3d5（产品字节同CAND2 fd8690b）。公开验证仓 Aber2210/plug-test（github.com包传输不通，必须用 .git/s-tools/gh_gitdata.py 走 api.github.com Git Data API 推快照；产物/日志下载用 .git/s-tools/gh_logs.py 去认证跳转）。关键 run：CAND2 fixed 52252502370（windows-test-all 17/17、windows-e2e-all 26/26 均 success，旧 docker job 失败可忽略）、CAND3 fixed 52253041284（docker-real 13/13 success，windows-test-all success，e2e 仍在跑）、base-red2 52252543834（ubuntu-remain 与 windows-remain 两证红 job 均 success）。3 个非修复确认席：confirm-rem-a(26项,分支remain-confirm-a*,文件 .git/s-notes 无，prompt 见聊天与 confirm-pack.json)、confirm-rem-b(7项,remain-confirm-b*)、confirm-rem-c(12项含Docker,remain-confirm-c*)，产物写 artifacts/tpir/remain-fix/confirm/<seat>-results.json 与 report.md。商店截图 run 52254338570（分支 store-assets-ci，产物名 store-screenshots）。下一步：收三席 JSON（机器核 ledgerIds 全45覆盖、verdict、evidence≥25字、run 真实存在）-> 全 closed 项 item-status closed --closed-by <seat>（证据先归档到 docs/reviews/2026-12-28/ 并提交，因 CI context-gate/本地门禁要证据文件存在）-> L1 完成 code-audit 新台账 verify --strict -> 完成度全面评估报告与商店文案。",
+  "blockers": "仅 P-123 人工真机/双设备签字 open（检查单 §3 全 [ ] 未代签）、外部资质与 Docker daemon/公网凭据环境边界；code-audit 40 条非阻断 P2/P3 已逐条入 remaining-items 排期，非当前收敛阻塞",
+  "current_node": {
+    "id": "S-REMAIN",
+    "phase": "s-remain-actions",
+    "title": "推进全部剩余项（40静态项/触控40px/embed/Docker实建/边界）与 GitHub Actions 全量测试及完成度评估",
+    "status": "in_progress",
+    "started_at": "2026-12-28T06:46:47.419Z",
+    "finished_at": "",
+    "items": [
+      "A-201",
+      "A-202",
+      "A-203",
+      "A-204",
+      "A-205",
+      "A-206",
+      "A-207",
+      "A-208",
+      "A-209",
+      "A-210",
+      "A-211",
+      "A-212",
+      "A-213",
+      "A-214",
+      "A-215",
+      "A-216",
+      "A-217",
+      "A-218",
+      "A-219",
+      "A-220",
+      "A-221",
+      "A-222",
+      "A-223",
+      "A-224",
+      "A-225",
+      "A-226",
+      "A-227",
+      "A-228",
+      "A-229",
+      "A-230",
+      "A-231",
+      "A-232",
+      "A-233",
+      "A-234",
+      "A-235",
+      "A-236",
+      "A-237",
+      "A-238",
+      "A-239",
+      "A-240",
+      "U-201",
+      "U-202",
+      "A-241",
+      "A-242",
+      "P-201"
+    ],
+    "summary": ""
+  },
+  "nodes": {
+    "CTX-00": {
+      "id": "CTX-00",
+      "phase": "context",
+      "title": "无限上下文 v2 机制落盘与正负向门禁自测",
+      "status": "completed",
+      "started_at": "2026-12-26T01:29:49.129Z",
+      "finished_at": "2026-12-26T01:30:06.374Z",
+      "items": [],
+      "summary": "无限上下文 v2 策略/索引/状态/哈希链日志/事实作废表/保护哈希落盘，接入 AGENTS.md 第5节与 test:all，负向门禁自测通过"
+    },
+    "PLAN-01": {
+      "id": "PLAN-01",
+      "phase": "plan",
+      "title": "63+1 项整治方案可行性评估、冲突消解与优化排批（含批次 base 策略）",
+      "status": "completed",
+      "started_at": "2026-12-26T01:30:07.477Z",
+      "finished_at": "2026-12-26T01:40:50.550Z",
+      "items": [],
+      "summary": "15 项方案修正 ADJ 落盘、63/63 项分配与 4 个 Wave 文件锁互斥机器校验通过、base worktree 与 artifact-base 已在改代码前冻结"
+    },
+    "BATCH-W1": {
+      "id": "BATCH-W1",
+      "phase": "remediation-w1",
+      "title": "Wave 1 并行修复：WP1 服务端支付/审批/限流/商业安全 + WP2 SSRF/渲染/Docker/预解析 + WP3 消息超时/密钥/云推送/ESM 环",
+      "status": "completed",
+      "started_at": "2026-12-26T01:41:23.662Z",
+      "finished_at": "2026-12-26T03:08:51.591Z",
+      "items": [
+        "A-101",
+        "A-104",
+        "A-105",
+        "P-104",
+        "A-120",
+        "A-123",
+        "A-124",
+        "P-122",
+        "A-102",
+        "A-107",
+        "P-106",
+        "U-110",
+        "U-111",
+        "A-103",
+        "A-125",
+        "A-126",
+        "P-118",
+        "P-108",
+        "P-121",
+        "A-119",
+        "P-117",
+        "A-115",
+        "A-114",
+        "A-122"
+      ],
+      "summary": "Wave 1 WP1/WP2/WP3 集成验收通过：主控重跑 tsc/build/ESM/tokens/i18n/0环/单测/smoke 453/0、三套探针全绿、test:ext 12/12；17 主项 fixed_pending_review，7 跨 WP 项 in_progress 接缝已下发 Wave 2/3 简报"
+    },
+    "BATCH-W2": {
+      "id": "BATCH-W2",
+      "phase": "remediation-w2",
+      "title": "Wave 2 并行修复：WP4 AI 后端流契约/超时/会话/同步环 + WP4B Web 登录注册落地与 api 超时 + WP5 同步 LWW/导入/后台批量 + WP6 AI 页持久化/层级/助手",
+      "status": "completed",
+      "started_at": "2026-12-26T03:09:23.705Z",
+      "finished_at": "2026-12-26T05:33:01.144Z",
+      "items": [
+        "A-113",
+        "A-116",
+        "A-117",
+        "P-107",
+        "A-127",
+        "A-102",
+        "A-114",
+        "U-111",
+        "A-110",
+        "A-111",
+        "A-112",
+        "A-118",
+        "P-109",
+        "P-110",
+        "A-106",
+        "P-105",
+        "A-128",
+        "A-130",
+        "A-121",
+        "A-122",
+        "A-108",
+        "A-129",
+        "U-103",
+        "U-105",
+        "U-106",
+        "U-107",
+        "U-110",
+        "U-101",
+        "U-108"
+      ],
+      "summary": "Wave 2 四路并行修复与主控集成验收通过（smoke 461/0、五套探针与 test:ext 全绿，仅 Wave 3 已知脚本契约债未修）；29 项新收口 fixed_pending_review（累计 48），接缝与测试脚本债已写入 Wave 3/4 简报"
+    },
+    "BATCH-W3": {
+      "id": "BATCH-W3",
+      "phase": "remediation-w3",
+      "title": "Wave 3 并行：WP7 测试门禁真实化与全链修复 + WP8 文档承诺/权限披露/验收标准与版本说明（主控并行准备复评 fixed-review 材料模板）",
+      "status": "completed",
+      "started_at": "2026-12-26T05:33:12.699Z",
+      "finished_at": "2026-12-26T10:29:29.800Z",
+      "items": [
+        "P-101",
+        "P-102",
+        "P-103",
+        "A-109",
+        "P-111",
+        "P-112",
+        "P-113",
+        "P-114",
+        "P-115",
+        "P-116",
+        "P-119",
+        "U-102",
+        "U-104",
+        "U-109",
+        "A-107"
+      ],
+      "summary": "Wave 3 测试门禁与文档合规集成完成：主控亲跑 test:all rc=0(407.1s)、test:sw 7/7、assertions 30/30 无 SKIP、三源 check-progress missing=0、hygiene/version/tokens/cycles/esm 全绿；累计 61 项软件主项 fixed_pending_review，剩 U-110/P-120/U-124 交 Wave 4 串行收尾"
+    },
+    "BATCH-W4": {
+      "id": "BATCH-W4",
+      "phase": "remediation-w4",
+      "title": "Wave 4 串行收尾：WP9 完成 U-110 配额提示、P-120 死代码安全清理与 U-124 支付回跳存活 URL（含少量文档/注释尾巴）",
+      "status": "completed",
+      "started_at": "2026-12-26T10:29:37.826Z",
+      "finished_at": "2026-12-26T11:25:08.001Z",
+      "items": [
+        "U-110",
+        "P-120",
+        "U-124"
+      ],
+      "summary": "Wave 4 串行收尾完成：最后 3 项（U-110/P-120/U-124）全部修复并主控独立复跑门禁全绿；64 个软件主项 100% fixed_pending_review 待独立复评关闭"
+    },
+    "REREV-G3": {
+      "id": "REREV-G3",
+      "phase": "rereview",
+      "title": "按 Playbook 第5段与 TPIR §7 做集中整改批次冻结与双检复评（确认席/全量回归/固定快照验证/code-audit 新台账）",
+      "status": "completed",
+      "started_at": "2026-12-26T11:25:25.401Z",
+      "finished_at": "2026-12-26T23:30:42.304Z",
+      "items": [
+        "A-101",
+        "P-101",
+        "U-101",
+        "A-102",
+        "P-102",
+        "U-102",
+        "A-103",
+        "P-103",
+        "U-103",
+        "A-104",
+        "P-104",
+        "U-104",
+        "A-105",
+        "P-105",
+        "U-105",
+        "A-106",
+        "U-106",
+        "P-106",
+        "A-107",
+        "U-107",
+        "P-107",
+        "A-108",
+        "P-108",
+        "U-108",
+        "A-109",
+        "P-109",
+        "U-109",
+        "A-110",
+        "P-110",
+        "U-110",
+        "A-111",
+        "P-111",
+        "U-111",
+        "A-112",
+        "P-112",
+        "A-113",
+        "P-113",
+        "A-114",
+        "P-114",
+        "A-115",
+        "P-115",
+        "A-116",
+        "P-116",
+        "A-117",
+        "P-117",
+        "A-118",
+        "P-118",
+        "A-119",
+        "P-119",
+        "A-120",
+        "P-120",
+        "A-121",
+        "P-121",
+        "A-122",
+        "P-122",
+        "A-123",
+        "A-124",
+        "U-124",
+        "A-125",
+        "A-126",
+        "A-127",
+        "A-128",
+        "A-129",
+        "A-130"
+      ],
+      "summary": "REREV-G3 双检复评收敛：64/64 软件项经非修复者确认 closed 并移入 ### 3.1（P-123 人工签字保留 open 不代签）；TPIR compute_dod=CONDITIONAL_PASS（asserted/degraded/shared），code-audit 新台账 verify --strict exit 0 且 P0/P1 open=0，两线并列不合成单一 PASS；双检报告与 final-reconciliation.json 已生成。"
+    },
+    "ARCH-DOC-MOB": {
+      "id": "ARCH-DOC-MOB",
+      "phase": "arch-docs-mobile",
+      "title": "核实功能地图与架构健康（未坍塌/未溢出）、整理对齐文档、优化移动端整体与UI方案、多视角审查并评估上线测试差距",
+      "status": "completed",
+      "started_at": "2026-12-27T06:01:37.700Z",
+      "finished_at": "2026-12-27T14:03:10.897Z",
+      "items": [],
+      "summary": "完成 ARCH-DOC-MOB：核实功能地图达成与架构局部腐化未坍塌/三维溢出；交付对齐 20 份文档与移动端权威方案；三席 subagent 审查+主控复核修正 C1-C7，登记未修复新发现 N-01..N-32 与 AC-MOB 验收项；产品代码零改动、scope_in 与 AFTER5 字节一致"
+    },
+    "PLAN-S": {
+      "id": "PLAN-S",
+      "phase": "s-plan",
+      "title": "S1–S3 软件与工程整改可行性方案、N-1xx 登记、版本 4.19.5 与基线冻结",
+      "status": "completed",
+      "started_at": "2026-12-27T14:22:07.424Z",
+      "finished_at": "2026-12-27T14:26:08.678Z",
+      "items": [],
+      "summary": "完成 PLAN-S：确认 S 项口径为 S1/S2/S3 软件与工程项（排除外部资质），30 个可修复项 N-101..N-131（除 126）经 item-add 登记入总账，N-126 与 N-132 给出显式不改码技术论证，版本升至 4.19.5 check-version 通过"
+    },
+    "BATCH-S-A": {
+      "id": "BATCH-S-A",
+      "phase": "s-wave-a",
+      "title": "Wave S-A：服务端核心、扩展存储底座、测试运维基建并行整改",
+      "status": "completed",
+      "started_at": "2026-12-27T14:27:22.263Z",
+      "finished_at": "2026-12-27T15:42:40.178Z",
+      "items": [
+        "N-101",
+        "N-102",
+        "N-103",
+        "N-104",
+        "N-105",
+        "N-106",
+        "N-107",
+        "N-108",
+        "N-109",
+        "N-110",
+        "N-112",
+        "N-113",
+        "N-117",
+        "N-118",
+        "N-119",
+        "N-120",
+        "N-121",
+        "N-128",
+        "N-129",
+        "N-130",
+        "N-131"
+      ],
+      "summary": "完成 BATCH-S-A：三 worker 文件锁零重叠；18 个非跨 Wave 项集成测试全绿转 fixed_pending_review（单测25/25、smoke 481/0、boot 3/3、ext 12/12、b33 20/20、b39 53/53、b49 15/15），3 个跨 Wave 项（N-102/N-110/N-131）保持 in_progress 带接缝进 S-B"
+    },
+    "BATCH-S-B": {
+      "id": "BATCH-S-B",
+      "phase": "s-wave-b",
+      "title": "Wave S-B：Web 与移动端归属/阅读器/PWA/SSE/移动 UI 与 E2E 测试收尾",
+      "status": "completed",
+      "started_at": "2026-12-27T15:44:47.850Z",
+      "finished_at": "2026-12-27T17:35:03.654Z",
+      "items": [
+        "N-102",
+        "N-110",
+        "N-111",
+        "N-114",
+        "N-115",
+        "N-116",
+        "N-122",
+        "N-123",
+        "N-124",
+        "N-125",
+        "N-127",
+        "N-131"
+      ],
+      "summary": "完成 BATCH-S-B：全部 30 个 S 修复项针对性测试与主控预检（tsc 0 错、单测 25/25、i18n/tokens/esm/cycles/blob/sw/version/progress 全 PASS）全绿，统一转 fixed_pending_review 待独立确认；补删 web/status 残留并修复打包与测试接缝"
+    },
+    "REREV-S": {
+      "id": "REREV-S",
+      "phase": "s-rereview",
+      "title": "S 阶段独立非修复者确认关闭 + Playbook code-audit × TPIR 双检与对账",
+      "status": "blocked",
+      "started_at": "2026-12-27T19:09:17.753Z",
+      "finished_at": "2026-12-27T23:27:46.418Z",
+      "items": [],
+      "summary": "S 双检与完成度复核报告已产出：30 个 S 软件项仍 closed（总账 94/95，P-123 人工签字 open）；G3 单次全量 test:full 在 FIX_COMMIT c5da741 全绿（18/18 + e2e 26/26 flaky=0），但非修复确认席 confirm-s-rerev 四步裁决 F-05(P1)/F-08(P2)/F-10(P3) 为 partial（7/10 closed），TPIR final_dod=FAIL（官方 closing/telemetry/check_batch 机器门禁均 ok:true，minutes=179/180 预算内）；code-audit fixed 独立台账 verify --strict PASS（P0=0,P1=0,P2=4,P3=17，冻结后新报 P2 与 SPA 初始路由竞态 NEW-SPA-INITIAL-ROUTE-RACE 均登记 remaining-items）。按纪律未打 baseline-v4.19.5、未把节点标 completed。"
+    },
+    "S-CONVERGE": {
+      "id": "S-CONVERGE",
+      "phase": "s-converge",
+      "title": "G3补充修复（/assistant P2、SPA初始路由竞态）与非修复确认收敛、全量回归至baseline-v4.19.5",
+      "status": "completed",
+      "started_at": "2026-12-28T02:12:38.302Z",
+      "finished_at": "2026-12-28T05:18:16.603Z",
+      "items": [],
+      "summary": "S-CONVERGE 收敛完成：BATCH-S-FIX2 非修复确认 F-01..04 与 CA-01..05 全 closed、前轮 3 F+4 CA partial 修正探针重确全 closed；FIX2(e51f17c) 全量 test:full rc=0(18/18,26/26)；code-audit verify --strict 通过 P0/P1=0；TPIR CONDITIONAL_PASS 且官方门禁全 ok:true，对账 0 孤儿，具备本地打 tag 条件（P-123 仍人工 open）"
+    },
+    "S-REMAIN": {
+      "id": "S-REMAIN",
+      "phase": "s-remain-actions",
+      "title": "推进全部剩余项（40静态项/触控40px/embed/Docker实建/边界）与 GitHub Actions 全量测试及完成度评估",
+      "status": "in_progress",
+      "started_at": "2026-12-28T06:46:47.419Z",
+      "finished_at": "",
+      "items": [
+        "A-201",
+        "A-202",
+        "A-203",
+        "A-204",
+        "A-205",
+        "A-206",
+        "A-207",
+        "A-208",
+        "A-209",
+        "A-210",
+        "A-211",
+        "A-212",
+        "A-213",
+        "A-214",
+        "A-215",
+        "A-216",
+        "A-217",
+        "A-218",
+        "A-219",
+        "A-220",
+        "A-221",
+        "A-222",
+        "A-223",
+        "A-224",
+        "A-225",
+        "A-226",
+        "A-227",
+        "A-228",
+        "A-229",
+        "A-230",
+        "A-231",
+        "A-232",
+        "A-233",
+        "A-234",
+        "A-235",
+        "A-236",
+        "A-237",
+        "A-238",
+        "A-239",
+        "A-240",
+        "U-201",
+        "U-202",
+        "A-241",
+        "A-242",
+        "P-201"
+      ],
+      "summary": ""
+    }
+  },
+  "items": {
+    "A-101": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "security/支付门控",
+      "title": "非 sandbox 支付驱动回退 SandboxGateway 签发票据，v1 沙箱完成回调漏 sandboxOnly 守卫，可在支付关闭(off)时免费升级 Pro（TPIR 原判 P0）",
+      "anchor": "server/src/index.ts:94",
+      "sources": [
+        "TPIR:R1-A-01",
+        "CA:L1:2346b3:3ae83d"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.242Z",
+      "closed_at": "2026-12-26T23:28:35.220Z"
+    },
+    "A-102": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "security/账号审批与授权一致性",
+      "title": "审批门控多份手抄分叉：v1 鉴权与 AI 处理器漏查 pending 使未审批账号可调用上游 AI/下单支付；requireUser 域亦不拦，且配置开关无文档、状态码互斥",
+      "anchor": "server/src/routes/legacy-v1.ts:94",
+      "sources": [
+        "AUD-16",
+        "AUD-29",
+        "RED-02",
+        "TPIR:R1-C-01",
+        "CA:L1:24ec68:15a793"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.523Z"
+    },
+    "A-103": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "security/SSRF 过滤绕过",
+      "title": "扩展 SW isPrivateHost 漏剥尾点与 IPv4-mapped IPv6 十六进制形态，localhost. 与 [::ffff:7f00:1] 可绕过内网拒绝并读回本机服务正文",
+      "anchor": "js/ai.js:174",
+      "sources": [
+        "BASE-01",
+        "RED-01",
+        "AUD-13",
+        "AUD-28",
+        "TPIR:R1-A-02",
+        "CA:L1:9b85bc:b0fd08"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-104": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "security/商业权益越权",
+      "title": "不对外售卖的 0 元 internal 内部档可被普通用户下单并沙箱支付成功，立即获得 10 万次/日 AI、99 设备等权益；公开 /plans 也泄露 internal",
+      "anchor": "server/src/services/orders.ts:50",
+      "sources": [
+        "AUD-12"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-105": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "security/限流绕过与伪造来源 IP",
+      "title": "生产 trustProxy 布尔 true 信任任意代理链，伪造 X-Forwarded-For 完全绕过登录/注册/IP-OTP 限流并污染审计 IP；compose 默认把 8787 绑到所有网卡",
+      "anchor": "server/src/index.ts:58",
+      "sources": [
+        "AUD-14"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-106": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "correctness/同步 LWW 与数据覆盖",
+      "title": "清单修改时间字段双轨错乱：touch 只写 time、改名只写 updatedAt、Web renameList 改 time、两端 merge 比较键不同，致刚编辑被远端旧值回滚、还原项被云墓碑再删",
+      "anchor": "js/home.js:312",
+      "sources": [
+        "AUD-01",
+        "RED-04"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-107": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "correctness/concurrency 超时与副作用错配",
+      "title": "sendMsg 默认 5s 超时短于 SW HTTP 30s 与后端长任务，超时只让页面报错而 SW 副作用继续；遇 port closed 还自动重发非幂等操作（假失败、重单/重试扣配额/重复导入）",
+      "anchor": "js/common.js:649",
+      "sources": [
+        "AUD-02"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-108": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "correctness/AI 核心工作流与数据落盘",
+      "title": "主控新发现（三路漏检）：paintActivePrompt 定义在 main() 闭包却被外部函数调用——选用提示词后 AI 回复已显示但不落盘（messages 为空）、抛 ReferenceError 且徽标状态失真",
+      "anchor": "js/aipage.js:476",
+      "sources": [
+        "MAIN:paint-active-prompt"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-101": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "testability/发布门禁阻断",
+      "title": "SW-05 仍断言旧菜单 ID 与数量 ≥15，node tests/sw/messaging.mjs 确定性 exit 1，卡断 test:all/test:full 链；SW 残留不可达旧菜单分支",
+      "anchor": "tests/sw/messaging.mjs:132",
+      "sources": [
+        "BASE-03",
+        "RED-05",
+        "AUD-34"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-102": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "testability/发布门禁阻断",
+      "title": "extension-boot 在 3 项断言全过后仍因 rmSync(Profile) EBUSY 崩溃且退出码为 1；默认 Edge 参数缺策略禁用旗标 CDP 不可达，BOOT-01 可空过",
+      "anchor": "tests/client/extension-boot.mjs:28",
+      "sources": [
+        "BASE-04"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-103": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "testability/E2E 发布门禁大面积失真",
+      "title": "7 个 E2E 套件连续两跑失败使 test:e2e-all exit=1：根因集中在测试选择器未跟上共享图标组件/AI 模态框重构、审批夹具未适配、无 BOM 中文脚本被 PS5.1 读乱，并造成关键旅程覆盖空洞",
+      "anchor": "tests/e2e-all.ps1:12",
+      "sources": [
+        "BASE-11"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "U-101": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "correctness/Web 登录注册旅程",
+      "title": "登录页注册/状态链接指向已 404 的 /ai、/status，页面本身无注册流程致 Web 新用户注册死路；普通用户从 / 登录后被默认 next=/console 送进 403",
+      "anchor": "server/src/web/login/index.html:39",
+      "sources": [
+        "AUD-09",
+        "TPIR:R1-C-02",
+        "CA:L1:15826b:bfad5c"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-102": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "correctness/误导性数据恢复承诺",
+      "title": "用户手册承诺“浏览器清理防护默认开启、清了能自动回来”，该实现与测试早已整体回滚删除，当前代码对 chrome.storage.sync 零调用",
+      "anchor": "docs/使用说明.md:110",
+      "sources": [
+        "BASE-02",
+        "TPIR:R1-C-03",
+        "CA:L1:92623e:6e64df"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "P-104": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "security/architecture 默认生产部署配置组合",
+      "title": "主控新发现（A3）：官方 docker-compose 设 NODE_ENV=production 却不设 MOOX_MODE，实测默认起服 mode='local'、沙箱支付开启、v1 默认开启并全网卡监听——演示配置组合叠在正式进程上",
+      "anchor": "server/docker-compose.yml:11",
+      "sources": [
+        "MAIN:deploy-default-prod"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "U-103": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/UI 层级遮挡",
+      "title": "主控新发现（A3）：AI 设置模态框内打开提示词库时，弹层 .ai-popmenu 以 z-index:60 挂在 body 下，被 z-index:2147483600 的模态遮罩完全盖住、鼠标无法点击",
+      "anchor": "css/ui.css:109",
+      "sources": [
+        "MAIN:popover-zindex"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-104": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "security/商店权限披露合规",
+      "title": "manifest 声明 unlimitedStorage 权限，但商店提审材料《权限用途说明》权限表漏披露该项且版本仍写 v4.18.6，aipage.js 注释也称无此权限",
+      "anchor": "manifest.json:35",
+      "sources": [
+        "TPIR:R1-C-05",
+        "CA:L1:ffa5b7:49d4cc"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "A-109": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/菜单动态状态",
+      "title": "菜单拆出模块 menus.js 使用未定义未导入的 isValidUrl，空 catch 吞错使多标签窗口下 4 项右键菜单动态置灰静默失效",
+      "anchor": "js/sw/menus.js:3",
+      "sources": [
+        "RED-06"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-110": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/覆盖导入与同步复活",
+      "title": "覆盖导入先写旧项墓碑再清空全部墓碑，覆盖删掉的旧数据在下一次云端合并被当新项拉回复活；列表覆盖还在页面上下文直接写库",
+      "anchor": "js/background.js:331",
+      "sources": [
+        "AUD-03"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-111": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/导入校验与规范化",
+      "title": "readlater.importMerge 漏 http(s) 协议白名单、id 类型归一与字段类型校验，并漏调 scheduleAutoSync，与非合并导入路径规则不一致",
+      "anchor": "js/background.js:306",
+      "sources": [
+        "AUD-04",
+        "TPIR:R1-B-02",
+        "CA:L1:c4c308:fbf5de"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-112": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/分组层级完整性",
+      "title": "删除父分组仅清空直接条目 groupId 并删除本组记录，未上提子分组 parentId，导致子分组悬空并从分组树/筛选入口不可达",
+      "anchor": "js/readlater.js:589",
+      "sources": [
+        "TPIR:R1-B-03",
+        "CA:L1:75a294:2cfe06"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-113": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/LWW 时间戳防伪造",
+      "title": "AI 会话 PUT 未钳制客户端未来 updatedAt：未来时间戳可绕过删除墓碑复活会话并把所有后续正常更新判为 stale 锁死",
+      "anchor": "server/src/services/ai-sessions.ts:69",
+      "sources": [
+        "AUD-06"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-114": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/会话云同步收敛",
+      "title": "aiCloudPush 把服务端 HTTP 200 {saved:false}（LWW 拒绝/墓碑拒绝）当成功返回 true，调用方据此删本地墓碑且不合并重推，服务端又不广播",
+      "anchor": "js/common.js:933",
+      "sources": [
+        "AUD-05"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-115": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/SSE 流终止处理",
+      "title": "aiChatStream 收到 SSE [DONE] 只 break 内层 while，外层仍继续 await reader.read() 直到连接关闭或空闲超时",
+      "anchor": "client-core/ai-stream.js:62",
+      "sources": [
+        "AUD-10"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-116": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/流完整性 与配额契约一致",
+      "title": "AI 翻译流在上游中途断流/异常后伪造 [DONE] 正常收尾（与自身超时兜底注释相反），断流配额回滚与 CONTRACT/旧注释口径三方不一致",
+      "anchor": "server/src/services/ai-proxy.ts:399",
+      "sources": [
+        "TPIR:R1-A-03",
+        "CA:L1:a18649:c0821c"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-117": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/resources 上游无超时与假 signal",
+      "title": "AI 代理上游 fetch 无超时且 signal 三元式恒传 undefined（配合普通对象假 signal），上游挂起或客户端断开时连接与预留配额无限悬挂",
+      "anchor": "server/src/services/ai-proxy.ts:251",
+      "sources": [
+        "AUD-22"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "P-105": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/resources 同步冲突重试风暴",
+      "title": "Web 工作台 409 冲突后立即无条件递归 doPush（不查拉取是否成功、无上限无退避），毫秒级发起数百次请求；5xx 路径又无重试",
+      "anchor": "server/src/web/app/app.js:6",
+      "sources": [
+        "RED-16"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-118": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/存储整包覆盖与同步调度",
+      "title": "showAiResult 在 withRlLock 之外整表读改写 readlater 写回 aiSummary（并发写覆盖窗口），且写后漏调 scheduleAutoSync",
+      "anchor": "js/background.js:979",
+      "sources": [
+        "AUD-23"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-119": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/加密主密钥竞态",
+      "title": "加密主密钥首次生成拆成 readonly get 与独立 readwrite put 两个事务，并发上下文互相 put 覆盖密钥使已加密凭据信封永久不可解",
+      "anchor": "js/common.js:60",
+      "sources": [
+        "AUD-24"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.243Z",
+      "closed_at": "2026-12-26T23:28:35.243Z"
+    },
+    "A-120": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/设备数权益执行",
+      "title": "设备活跃数统计未过滤已过期会话导致合法用户被误拒登录，“活跃设备”显示虚高；session.create.before 检查与建会话非原子可并发超配",
+      "anchor": "server/src/services/entitlements.ts:68",
+      "sources": [
+        "AUD-25"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-121": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/数据删除与墓碑原子性",
+      "title": "回收站超龄自动清理把 IDB 删除事务失败当成功（仍写墓碑并虚报 purged 数），墓碑 map 无锁读改写互丢更新，与清理/还原非原子",
+      "anchor": "js/sw/trash.js:34",
+      "sources": [
+        "AUD-26"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-122": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/ID 生成与静默覆盖",
+      "title": "nextListId 用 Date.now()*1000 + 计数取模 1000：跨上下文同毫秒同序号必碰撞，单上下文同毫秒第 1000 次起回绕重复，写入 put 静默覆盖清单",
+      "anchor": "client-core/util.js:15",
+      "sources": [
+        "AUD-27"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-123": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/配置价格补丁语义",
+      "title": "运行时价格补丁把未提交的 month/year 写成 0（0 非空在后续合并覆盖现有价），可能把付费年价/月价清零",
+      "anchor": "server/src/services/runtime-config.ts:482",
+      "sources": [
+        "AUD-07"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-124": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/退款与订阅权益状态机",
+      "title": "管理台退款登记只把 paid 订单改成 closed 而不回收/重算订阅权益，退款后用户继续享受完整套餐；订单 closed 语义混用且审计动作归类错误",
+      "anchor": "server/src/routes/admin.ts:559",
+      "sources": [
+        "AUD-08"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-125": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "security/SSRF 纵深防御",
+      "title": "抓取 SSRF 纵深缺口：仅查 hostname 字符串未校验 DNS 解析后的真实 IP（文档自认 DNS rebinding 面），自动跟随 302 只查最终 res.url 漏中间内网跳",
+      "anchor": "server/src/services/extract.ts:30",
+      "sources": [
+        "TPIR:R1-A-05",
+        "AUD-15"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-126": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "security/渲染进程隔离",
+      "title": "服务端无头 Chrome 渲染不可信网页固定带 --no-sandbox，Docker 镜像无 USER 指令默认 root 运行，浏览器利用面直达容器 root",
+      "anchor": "server/src/services/render.ts:178",
+      "sources": [
+        "AUD-17"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-127": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "performance/concurrency SSE 自维持同步环",
+      "title": "快照同内容去重不增版本但路由仍无条件广播 change，客户端不记版本且收到通知后跑双向 accountSync（含 push），形成自维持 pull→push→change 循环",
+      "anchor": "server/src/services/sync.ts:77",
+      "sources": [
+        "AUD-18"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-128": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/SW 消息装配与冗余监听",
+      "title": "真实 SW 同时注册两个 onMessage（blob-glue 与 background 都处理 alive），blob-glue 对 data 缺省/非数组直接展开 o(...n) 抛 TypeError 丢响应，而测试只 import background 断言 listeners=1 假绿",
+      "anchor": "service_worker.js:7",
+      "sources": [
+        "RED-08",
+        "TPIR:R1-B-01",
+        "CA:L1:3ee51a:288f91"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "A-129": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/resources SPA 全局监听泄漏",
+      "title": "AI 助手工作区每次路由重入都在 document 上新增 3 个全局监听且永不解绑，离开 AI 页后仍每次滚动/点击做全文档 querySelectorAll",
+      "anchor": "js/app.js:103",
+      "sources": [
+        "BASE-07"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "U-105": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/全局命名空间污染",
+      "title": "rl-assistant.js 未声明模块级面板状态变量 open（全文无 let/const/var），默认开启下面板初始化即把宿主 window.open 覆盖为布尔值并与全局耦合",
+      "anchor": "js/rl-assistant.js:557",
+      "sources": [
+        "TPIR:R1-B-05",
+        "CA:L1:da1c46:5b8057"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-106": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/配额错误反馈缺失",
+      "title": "悬浮助手 429 配额文案读 e.body 且未解析 JSON，而 ai-stream 提供的是 responseBody 字符串——双重不匹配致配额耗尽时配额提示恒为空",
+      "anchor": "js/rl-assistant.js:224",
+      "sources": [
+        "TPIR:R1-B-04",
+        "CA:L1:da1c46:592fed"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-107": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/Web 助手请求与乐观更新",
+      "title": "Web 助手删除会话未等结果且失败不回滚（乐观移除被服务端复活且无提示）；流式 fetch 写死 credentials:'same-origin' 与跨源 mxApiBase 下 cookie 口径冲突",
+      "anchor": "server/src/web/assistant/ai.js:144",
+      "sources": [
+        "CA:L1:3f95b2:a47839",
+        "CA:L1:3f95b2:7e1640"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "P-106": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "concurrency/内存无界增长",
+      "title": "FixedWindowLimiter 的 #hits Map 永不删除过期键，过期键仅在同 key 再来时覆盖，随不同来源 email/IP 单调累积导致常驻内存无界增长；配套限流权重双 check 半扣不退",
+      "anchor": "server/src/plugins/rate-limit.ts:17",
+      "sources": [
+        "RED-18",
+        "AUD-21",
+        "CA:L1:48366b:3c8598"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-107": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "performance/SQLite 全量拉正文与 N+1",
+      "title": "AI 会话每次写入容量检查把其他会话全部消息正文拉入 JS 逐条算字节；pullSessions 按会话逐个查消息产生 N+1 查询",
+      "anchor": "server/src/services/ai-sessions.ts:35",
+      "sources": [
+        "RED-17",
+        "AUD-19"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "P-108": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "performance/correctness 预解析放大与伪幂等资产",
+      "title": "保存即预解析无 GET 预查直发 POST 放大服务端抓取与配额；服务端 upsert 伪幂等每次删旧图重建随机 ID（旧缓存 HTML 图片 404、contentHash/ETag 恒变使 304 失效）且串行下图超时失控",
+      "anchor": "js/ai.js:97",
+      "sources": [
+        "RED-15",
+        "AUD-20"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "P-109": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "performance/进程内缓存无界键",
+      "title": "pageEligibleCache 以 tabId/url 为键只 set 不 delete，30s TTL 只在同键命中时判断，SW 活跃期间随不同导航 URL 数无界累积",
+      "anchor": "js/background.js:95",
+      "sources": [
+        "CA:L1:c4c308:c9f6e2"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-110": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "performance/批量操作 N+1 与全表 IPC",
+      "title": "删除分组逐条发 readlater.update（全表读改写+整表回传）且已有 readlater.batch 未用；批量加稍后读逐条 RPC；remove 单条连读两次全表",
+      "anchor": "js/readlater.js:592",
+      "sources": [
+        "RED-14"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "A-130": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "maintainability/重复代码无同步门禁",
+      "title": "代码高亮模块 js/highlight.js 与 server/src/web/app/hl.js 为 102 行逐字节手工双份，未纳入 sync-tokens/check-tokens 受控分发清单",
+      "anchor": "js/highlight.js:1",
+      "sources": [
+        "RED-03"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-111": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "testability/断言假绿门禁",
+      "title": "assertions.mjs 末尾恒 process.exit(0) 使失败断言也通过 && 链；默认 F-11-a 因无 claims.md 跳过变成 29/29+1SKIP 而非 AGENTS 30/30",
+      "anchor": "tests/client/assertions.mjs:645",
+      "sources": [
+        "AUD-35",
+        "BASE-05"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-112": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "testability/漏登守卫空转",
+      "title": "check-progress.mjs 三个来源全部不存在时全部 SKIP 仍输出 SUMMARY missing=0 并 exit 0，在发布检查单 ⛔ 门禁中形同虚设",
+      "anchor": "tools/check-progress.mjs:12",
+      "sources": [
+        "RED-07",
+        "BASE-05"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "P-113": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "testability/已有检查未接入测试链",
+      "title": "test:all 未接入 tsc --noEmit、tests/shared 三个纯函数单测与 check-tokens 一致性门禁（手动实跑均通过但 CI 链根本不调）",
+      "anchor": "server/package.json:14",
+      "sources": [
+        "AUD-36",
+        "BASE-05"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.244Z",
+      "closed_at": "2026-12-26T23:28:35.244Z"
+    },
+    "P-114": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "testability/E2E 汇总器失真与路径硬编码",
+      "title": "e2e-all 汇总器可吞早停失败、丢弃失败子进程 stdout、硬编码主仓 ExtensionDir 使副本误测主仓且无 notRun 统计；28/30 个 PS1 默认硬编码主仓绝对路径",
+      "anchor": "tests/e2e-all.ps1:9",
+      "sources": [
+        "BASE-06",
+        "AUD-37"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.245Z",
+      "closed_at": "2026-12-26T23:28:35.245Z"
+    },
+    "P-115": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/测试计数脚本错误",
+      "title": "18 个 PS 测试脚本未用 @() 包裹 $failed，恰 1 条失败时 $failed 为单 Hashtable，.Count 返回键数 3，把 1 失败算成 3 失败（实跑复现）",
+      "anchor": "tests/e2e-b19-export.ps1:106",
+      "sources": [
+        "BASE-12"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.245Z",
+      "closed_at": "2026-12-26T23:28:35.245Z"
+    },
+    "P-116": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "testability/ESM 门禁扫描范围污染",
+      "title": "check-esm.mjs 全根目录递归收集 .js 未排除 _tpir 等工作目录，评审期间同一产品源码解析数从 89 漂到 384/418（AUD 实测也曾 176），门禁被非产品副本污染",
+      "anchor": "tools/check-esm.mjs:10",
+      "sources": [
+        "RED-11"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-117": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "architecture/ESM 循环依赖",
+      "title": "基础存储/加密/HTTP 模块 js/common.js 反向 import js/auth.js 的 getSession，而 auth.js 又 import common.js 8 个基础函数，形成直接双向 ESM 环",
+      "anchor": "js/common.js:7",
+      "sources": [
+        "AUD-32"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.525Z",
+      "closed_at": "2026-12-26T23:28:35.525Z"
+    },
+    "P-118": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "architecture/Docker 构建与交付面",
+      "title": "Docker 运行层注释称原生绑定完整复制，实际重跑联网 npm ci（slim 无编译链兜底）；镜像未装 Chromium，SPA 渲染救援在官方容器中恒不可用",
+      "anchor": "server/Dockerfile:2",
+      "sources": [
+        "AUD-33"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "P-119": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "architecture/验收基线与路径治理",
+      "title": "验收标准 v4.16 与现行 v5 承诺/实现多处冲突；GIT-VERSIONING/PLAYBOOK 的根 `_tpir` 约定与 Chrome 根 `_` 拒载冲突；SOP 引用不存在的 §10.3",
+      "anchor": "docs/验收标准-v4.16.md:4",
+      "sources": [
+        "BASE-09"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "P-120": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "maintainability/死代码清理",
+      "title": "4 个无任何生产者的消息 handler 与一批经全仓（含 .ps1/属性调用）检索零引用的死导出函数残留",
+      "anchor": "js/background.js:263",
+      "sources": [
+        "RED-09"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "P-121": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "style/开发脚本与注释卫生",
+      "title": "开发脚本/注释卫生包：client-core 头注释与孤儿同步脚本自相矛盾、一次性探针散落顶层带失效路径和本地口令、走查脚本硬编码 outbox 路径",
+      "anchor": "client-core/http.js:3",
+      "sources": [
+        "RED-10",
+        "RED-12",
+        "CA:L1:dbdfce:fe459c"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-108": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "concurrency/Web API 封装无超时",
+      "title": "Web 共享 api() fetch 封装无默认超时也不透传外部 signal，服务端半开/挂起时请求 Promise 永久悬挂",
+      "anchor": "server/src/web/common.js:364",
+      "sources": [
+        "RED-19"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-109": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "style/文档配置与版本口径漂移",
+      "title": "手册/规格/README 与配置/路由漂移汇总包（含 options.html 缺失、版本表、菜单结构描述、幽灵支付函数名、README SMTP/notify/smoke 计数、商店占位等）",
+      "anchor": "docs/使用说明.md:3",
+      "sources": [
+        "BASE-08",
+        "TPIR:R1-C-04",
+        "TPIR:R1-C-06",
+        "TPIR:R1-C-07",
+        "CA:L1:92623e:eee701",
+        "CA:L1:93e4a5:1045d6",
+        "CA:L1:93e4a5:6f515f"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "U-110": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "style/代码注释与 L0 提示项校准",
+      "title": "代码注释/错误文案/超时参数失真与 TODO 清理，附 code-audit L0 提示项（14 条）人工校准去向（不为凑台账全改代码）",
+      "anchor": "js/ai.js:203",
+      "sources": [
+        "RED-13",
+        "AUD-30",
+        "CA:LOG001:c4c308:2b3073",
+        "CA:LOG001:34ea8c:34d341",
+        "CA:LOG001:7a703e:524cca",
+        "CA:LOG001:7a703e:4cf1a1",
+        "CA:LOG001:7a703e:d865b1",
+        "CA:LOG001:7a703e:c7b7ce",
+        "CA:LOG001:7a703e:4a1a3d",
+        "CA:LOG001:7a703e:84f75e",
+        "CA:LOG001:7a703e:c7b7ce~2",
+        "CA:LOG001:7a703e:a79f90",
+        "CA:MNT001:24ec68:c9e073",
+        "CA:MNT001:98a57a:6f12fb",
+        "CA:MNT001:e8c33d:7dac75",
+        "CA:MNT001:e8c33d:1e7076"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.245Z",
+      "closed_at": "2026-12-26T23:28:35.245Z"
+    },
+    "U-111": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "style/correctness 小错误处理与边界解析",
+      "title": "边界解析与错误回退小项包：IPv6 Host 端口剥离错误、hash 畸形 URI 崩溃控制台、审计下拉漏动作、外部取消误报超时、未知错误码与裸 console 日志、票据端点鉴权顺序",
+      "anchor": "server/src/plugins/origin-guard.ts:49",
+      "sources": [
+        "AUD-11",
+        "AUD-31",
+        "CA:L1:6d4838:42ecfc",
+        "CA:L1:7b965e:3e3fa2",
+        "CA:L1:dea969:67122e",
+        "TPIR:R1-A-04",
+        "CA:L1:98a57a:3403e2"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.245Z",
+      "closed_at": "2026-12-26T23:28:35.245Z"
+    },
+    "P-122": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "correctness/监控指标口径",
+      "title": "health 字段 sse.connections 经 SseHub.size 返回的是去重会话数（#bySession.size）而非实际 SSE 连接数，同用户多连接时严重低估",
+      "anchor": "server/src/services/sse-hub.ts:36",
+      "sources": [
+        "TPIR:R1-A-06",
+        "CA:L1:cf6f1b:6a6d92"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-1",
+      "updated_at": "2026-12-26T23:28:35.245Z",
+      "closed_at": "2026-12-26T23:28:35.245Z"
+    },
+    "P-123": {
+      "status": "open",
+      "sev": "P2",
+      "cat": "人工真机与双设备验收",
+      "title": "发布检查单 §3 四项真机必测 + 双设备 5 条未由人工执行签字（不可由自动化替代）",
+      "anchor": "docs/发布检查单.md:32",
+      "sources": [
+        "BASE-10"
+      ],
+      "batch": "",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-26T01:29:47.841Z"
+    },
+    "U-124": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "correctness/支付回跳路由死链",
+      "title": "整改期交叉发现（WP8 提出、主控核实）：Hyperswitch 支付 return_url 指向已下线 /status?pay=... 致付款回跳 404",
+      "anchor": "server/src/services/payments.ts:208",
+      "sources": [
+        "WP8-CROSS-NEW",
+        "MAIN-VERIFY"
+      ],
+      "batch": "REREV-G3",
+      "evidence": "docs/reviews/2026-12-26/closure-evidence.md",
+      "closed_by": "confirm-2",
+      "updated_at": "2026-12-26T23:28:35.526Z",
+      "closed_at": "2026-12-26T23:28:35.526Z"
+    },
+    "N-101": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "UI/接口死入口",
+      "title": "移除「查看云端版本」坏入口与死代码（后端无对应接口必报404）",
+      "anchor": "js/account.js:1150",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.120Z",
+      "closed_at": "2026-12-27T19:50:29.117Z"
+    },
+    "N-102": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "跨账号数据归属隔离",
+      "title": "Web mxAppState 与扩展快照/游标无 ownerId 隔离导致换号串号覆盖云端",
+      "anchor": "web/app/app.js:735; js/sync.js:88",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-103": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "订阅到期云同步边界",
+      "title": "Pro 到期后 GET pull 也 403，到期账号缺乏只读宽限期找回云端备份",
+      "anchor": "server/src/routes/sync.ts:13",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-104": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "生产沙箱支付残余门控",
+      "title": "非 compose NODE_ENV=production 未显式设 MOOX_MODE 时沙箱仍放行且 warnings 为空",
+      "anchor": "server/src/services/mode.ts:155",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-105": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "注销隐私残留",
+      "title": "注销后 verification 邮箱、审计 actor 明文邮箱与 ai_usage_log.user_id 未清理或匿名化",
+      "anchor": "server/src/auth/hooks.ts:17",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-106": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "注销清理事务原子性",
+      "title": "注销 beforeDelete 清理未显式包事务存在半清理风险",
+      "anchor": "server/src/auth/hooks.ts:17",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.306Z",
+      "closed_at": "2026-12-27T19:50:30.302Z"
+    },
+    "N-107": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "生产 SMTP 静默回落",
+      "title": "SMTP 未配置生产发码假成功并落明文 outbox 且 O(n²) 全文件重写无清理",
+      "anchor": "server/src/services/mail.ts:60",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.306Z",
+      "closed_at": "2026-12-27T19:50:30.306Z"
+    },
+    "N-108": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "设置跨上下文写竞态",
+      "title": "saveSettings 锁仅同上下文有效，整包覆盖导致并发写丢键",
+      "anchor": "js/common.js:524",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.306Z",
+      "closed_at": "2026-12-27T19:50:30.306Z"
+    },
+    "N-109": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "日常多代备份缺失",
+      "title": "仅切模式清库前单份覆盖 bak，需工程化多代一致性备份脚本与恢复自检",
+      "anchor": "server/src/services/mode.ts:244",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.306Z",
+      "closed_at": "2026-12-27T19:50:30.306Z"
+    },
+    "N-110": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "测试门禁短路与 flaky",
+      "title": "test:all && 链短路漏跑尾部套件、smoke 冷启 60s 不足、两套 PS 固定 sleep/端口 flaky",
+      "anchor": "server/package.json:28",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.306Z",
+      "closed_at": "2026-12-27T19:50:30.306Z"
+    },
+    "N-111": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "退款确认文案误导",
+      "title": "退款确认弹窗漏写立即重算并回收订阅权益（zh/en）",
+      "anchor": "server/src/web/console/i18n.js:195",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.307Z",
+      "closed_at": "2026-12-27T19:50:30.307Z"
+    },
+    "N-112": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "MOOX_BETA 契约错位",
+      "title": "客户端 beta 只加提示不隐藏/禁用购买按钮且与注释示例不符",
+      "anchor": "js/account.js:777; js/common.js:308",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.448Z",
+      "closed_at": "2026-12-27T19:56:23.444Z"
+    },
+    "N-113": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "未注册 OTP 新手引导",
+      "title": "默认验证码 tab 对未注册邮箱裸报 INVALID_OTP 无内联注册引导",
+      "anchor": "js/account.js:301",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.448Z",
+      "closed_at": "2026-12-27T19:56:23.448Z"
+    },
+    "N-114": {
+      "status": "closed",
+      "sev": "P1",
+      "cat": "Web 阅读器缓存回退与退出",
+      "title": "Web 阅读器不回退 GET /rl/article 陈旧缓存且缺底部关闭与系统返回",
+      "anchor": "server/src/web/app/app.js:505",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.448Z",
+      "closed_at": "2026-12-27T19:56:23.448Z"
+    },
+    "N-115": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "PWA SW 离线壳失效",
+      "title": "SW 零预缓存、固定 VER、缓存写未 waitUntil、fallback 可为 undefined 致断网 ERR_FAILED",
+      "anchor": "server/src/web/sw.js:7",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.448Z",
+      "closed_at": "2026-12-27T19:56:23.448Z"
+    },
+    "N-116": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "Web AI SSE 断流丢稿与超时",
+      "title": "Web assistant 独立 SSE 断流 partial 不入库且缺客户端流超时",
+      "anchor": "server/src/web/assistant/ai.js:329",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.449Z",
+      "closed_at": "2026-12-27T19:56:23.449Z"
+    },
+    "N-117": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "审计与用量流水无界增长",
+      "title": "audit_logs 与 ai_usage_log 只插不删无保留期 GC",
+      "anchor": "server/src/services/channels.ts:340",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-118": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "运行配置密钥明文落库",
+      "title": "app_config 明文存 aiUpstream.key 与 smtp.pass",
+      "anchor": "server/src/services/runtime-config.ts:645",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-119": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "正式生产 HTTPS 未强校验",
+      "title": "正式生产未强制非回环 Origin 与 BaseURL 为 HTTPS",
+      "anchor": "server/src/config.ts:25",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-120": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "空体写请求 CSRF 纵深",
+      "title": "空体 POST 免 Content-Type 豁免面过宽且 DELETE 未检查",
+      "anchor": "server/src/plugins/content-type.ts:13",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.307Z",
+      "closed_at": "2026-12-27T19:50:30.307Z"
+    },
+    "N-121": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "设置与合并多轨",
+      "title": "LEGACY_TOP_KEYS 活双轨、FALLBACK_LIST_MERGE 副本与 RL 合并未单源",
+      "anchor": "js/common.js:364; js/sync.js:11",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.307Z",
+      "closed_at": "2026-12-27T19:50:30.307Z"
+    },
+    "N-122": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "移动触控热区不足",
+      "title": "移动端多处可点目标小于 WCAG 2.5.8 24px 底线、主控件偏小",
+      "anchor": "server/src/web/app.css",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.449Z",
+      "closed_at": "2026-12-27T19:56:23.449Z"
+    },
+    "N-123": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "移动排版网格失衡",
+      "title": "顶栏链接零间距粘连、卡片删除按钮孤行掉落、chips 竖排两字",
+      "anchor": "server/src/web/app/app.css",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.449Z",
+      "closed_at": "2026-12-27T19:56:23.449Z"
+    },
+    "N-124": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "Web CSS 选择器与死规则",
+      "title": "web/app CSS 缺逗号后代链误写与同级 hidden 死规则",
+      "anchor": "server/src/web/app/app.css:2",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.449Z",
+      "closed_at": "2026-12-27T19:56:23.449Z"
+    },
+    "N-125": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "助手抽屉遮罩与互斥",
+      "title": "移动会话抽屉无遮罩点击外部收起与左右抽屉互斥",
+      "anchor": "server/src/web/assistant",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.449Z",
+      "closed_at": "2026-12-27T19:56:23.449Z"
+    },
+    "N-127": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "下线资产与评审探针残留",
+      "title": "web/status 静态残留可访问；6 个 wp 探针混入 server/scripts 且写 .git 固定端口",
+      "anchor": "server/src/web/status",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sA.md",
+      "closed_by": "confirm-sA",
+      "updated_at": "2026-12-27T19:50:29.121Z",
+      "closed_at": "2026-12-27T19:50:29.121Z"
+    },
+    "N-128": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "AI 429 Retry-After 失真",
+      "title": "Retry-After 固定 3600 与零点重置 resetAt 不一致",
+      "anchor": "server/src/services/ai-proxy.ts:305",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.307Z",
+      "closed_at": "2026-12-27T19:50:30.307Z"
+    },
+    "N-129": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "配额跨午夜回滚日期错",
+      "title": "rollbackAiQuota 按回滚时刻日期而非预留日期减计数",
+      "anchor": "server/src/services/quota.ts:40",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.307Z",
+      "closed_at": "2026-12-27T19:50:30.307Z"
+    },
+    "N-130": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "MCP 不可达死代码",
+      "title": "实验旗硬编码 false 下 mcpListTools/注入分支死代码残留",
+      "anchor": "js/aipage.js:16; js/common.js:945",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sB.md",
+      "closed_by": "confirm-sB",
+      "updated_at": "2026-12-27T19:50:30.307Z",
+      "closed_at": "2026-12-27T19:50:30.307Z"
+    },
+    "N-131": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "UI 细节与容量护栏",
+      "title": "assistant #auth 重复 class、aipage 本地消息无上限、Web confirm 原生弹窗",
+      "anchor": "server/src/web/assistant/index.html:56; js/aipage.js:74",
+      "sources": [
+        "ARCH-DOC-MOB"
+      ],
+      "batch": "BATCH-S-INT",
+      "evidence": "docs/reviews/2026-12-27/confirm-sC.md",
+      "closed_by": "confirm-sC",
+      "updated_at": "2026-12-27T19:56:23.449Z",
+      "closed_at": "2026-12-27T19:56:23.449Z"
+    },
+    "A-201": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:c4c308:f4f26a] openMainPage 在普通窗口主页 homePages 为空但存在隐身窗口 Moox 页时，pool 退化为 anyPages，此处 pool[0] 兜底选中隐身标签并聚焦；与 1081-1083 行注释明确「隐身",
+      "anchor": "js/background.js:1090",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:c4c308:f4f26a"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.926Z",
+      "closed_at": "2026-12-28T08:50:18.923Z"
+    },
+    "A-202": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit concurrency",
+      "title": "[L1:4a9937:da9d5d] 过期条目在墓碑锁外读取且入锁后不复核：若并发还原已 touch 并清除墓碑，此处仍写入更晚 stamp 的墓碑，下次同步按 LWW 误删已还原清单。",
+      "anchor": "js/sw/trash.js:86",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:4a9937:da9d5d"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.927Z",
+      "closed_at": "2026-12-28T08:50:18.927Z"
+    },
+    "A-203": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:4e63e8:043112] WebDAV Basic 鉴权直接用 btoa(`${user}:${password}`)，btoa 只支持 Latin1 字符；当 WebDAV 用户名或密码含中文/日文/emoji 等非 Latin1 字符时抛 I",
+      "anchor": "js/sync.js:256",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:4e63e8:043112"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.099Z",
+      "closed_at": "2026-12-28T08:50:17.079Z"
+    },
+    "A-204": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:7a703e:10e5ca] 销毁前备份先 rmSync 删除已有旧 .bak 再执行 VACUUM INTO；若新备份失败（如磁盘满），旧备份已被删且新快照未生成，而 catch 仅告警返回空串后 bootModeGate 仍继续不可恢复的 pur",
+      "anchor": "server/src/services/mode.ts:279",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:7a703e:10e5ca"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-205": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:e8c33d:89d5c1] qrContent 未像 payUrl 一样拼接 #t=<sandboxToken>：支付弹窗复制链接复制 qrContent，打开后无 token，被收银台直接判为无效票据。",
+      "anchor": "server/src/services/payments.ts:111",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:e8c33d:89d5c1"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-206": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:7a6a2c:55665b] load() 未用 try/catch 捕获 api() 的网络/超时 reject（api 超时与断网会 throw 而非返回状态对象），且入口为 void load()；一旦请求 reject，用户中心永久停留在“加",
+      "anchor": "server/src/web/account/account.js:408",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:7a6a2c:55665b"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.172Z",
+      "closed_at": "2026-12-28T08:50:20.170Z"
+    },
+    "A-207": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit concurrency",
+      "title": "[L1:3f95b2:e6e12b] 删除会话未清理其 900ms saveSoon 定时器也未中止在途生成：DELETE 成功后定时器以更新的 updatedAt 再 PUT，超过删除墓碑使云端会话复活。",
+      "anchor": "server/src/web/assistant/ai.js:149",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:3f95b2:e6e12b"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-208": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:3f95b2:aef682] 启动时 get-session 的 api() 未 try/catch：网络失败或30s超时 reject 时产生未处理拒绝，且 #app 与 #auth 默认均 hidden，页面永久空白。",
+      "anchor": "server/src/web/assistant/ai.js:699",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:3f95b2:aef682"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-209": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "code-audit correctness",
+      "title": "[L1:364828:330801] OTP 登录与注册验证遇 ACCOUNT_PENDING 时硬编码 target 为 '/app'（第214、279行），未像密码登录 showAuthError 与 finishLogin 那样传 explicitNe",
+      "anchor": "server/src/web/login/login.js:214",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:364828:330801"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-210": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:c73a0a:a78a05] 验证码登录按钮 onclick 中 busy(this, () => tryCall(...)) 未像密码/找回/注册三个面板（424/466/528行）附加 .catch；tryCall 在 msg 展示错误后会重新",
+      "anchor": "js/account.js:399",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:c73a0a:a78a05"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.927Z",
+      "closed_at": "2026-12-28T08:50:18.927Z"
+    },
+    "A-211": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:23e133:c9078b] changePassword 轮换 token 落盘时未保留 session.uid（登录/验证/OTP 登录路径均写入 uid），导致改密后 sessionUidOf(session) 返回空，每次同步需额外请求 /g",
+      "anchor": "js/auth.js:357",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:23e133:c9078b"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-212": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:c4c308:2b3073] console.log 输出(确认是否应改为日志)",
+      "anchor": "js/background.js:210",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:c4c308:2b3073"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.927Z",
+      "closed_at": "2026-12-28T08:50:18.927Z"
+    },
+    "A-213": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:c4c308:2ae6cb] readlater.markRead（740 行）与 readlater.update（750 行）用 x.id === id 严格比较，而同文件 readlater.remove（606 行）、readlater.ba",
+      "anchor": "js/background.js:740",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:c4c308:2ae6cb"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.927Z",
+      "closed_at": "2026-12-28T08:50:18.927Z"
+    },
+    "A-214": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:4a9937:34a50e] console.log 输出(确认是否应改为日志)",
+      "anchor": "js/sw/trash.js:91",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:4a9937:34a50e"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.927Z",
+      "closed_at": "2026-12-28T08:50:18.927Z"
+    },
+    "A-215": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:06e89d:f06d83] console.log 输出(确认是否应改为日志)",
+      "anchor": "js/theme-boot.js:14",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:06e89d:f06d83"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-b.json",
+      "closed_by": "confirm-rem-b",
+      "updated_at": "2026-12-28T08:50:18.927Z",
+      "closed_at": "2026-12-28T08:50:18.927Z"
+    },
+    "A-216": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:dbdfce:aedcd7] 脚本仅有 set -e，全部 curl 均未加 --fail/--fail-with-body；遇到 HTTP 4xx/5xx（如 429 限流、403 注册门控）curl 退出码仍为 0，reg() 静默继续用空/错误",
+      "anchor": "server/scripts/seed-walkthrough.sh:35",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:dbdfce:aedcd7"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-217": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit testability",
+      "title": "[L1:510197:80e497] smoke 门禁 11.9.4/11.9.5 直接请求真实外部站点 https://example.com/ 并断言正文包含特定英文串（以及连续20次循环触发限流），离线/受限网络或对方页面文案变动即导致发布冒烟失败，尽",
+      "anchor": "server/scripts/smoke.mjs:1256",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:510197:80e497"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-218": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit testability",
+      "title": "[L1:2ef36e:ac5d6a] 就绪探测只检查固定端口健康响应且不核对子进程存活：端口被既有实例占用、子进程启动失败时，脚本会把既有服务当测试目标并造成脏数据或误判。",
+      "anchor": "server/scripts/xcheck.mjs:99",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:2ef36e:ac5d6a"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-219": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:2346b3:1eebf7] 会话列表仅按 userId 查询未过滤 expiresAt：未清理的已过期会话仍出现在 v1 会话列表，并被第273行计为 tokens 数量。",
+      "anchor": "server/src/routes/legacy-v1.ts:230",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:2346b3:1eebf7"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-220": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[MNT001:98a57a:6f12fb] 技术债标记",
+      "anchor": "server/src/routes/pay.ts:206",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:MNT001:98a57a:6f12fb"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-221": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:524cca] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:283",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:524cca"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-222": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:4cf1a1] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:286",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:4cf1a1"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-223": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:d865b1] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:308",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:d865b1"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-224": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:c7b7ce] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:311",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:c7b7ce"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-225": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:4a1a3d] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:312",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:4a1a3d"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.100Z",
+      "closed_at": "2026-12-28T08:50:17.100Z"
+    },
+    "A-226": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:84f75e] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:313",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:84f75e"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-227": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:c7b7ce~2] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:314",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:c7b7ce~2"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-228": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:7a703e:a79f90] console.log 输出(确认是否应改为日志)",
+      "anchor": "server/src/services/mode.ts:317",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:7a703e:a79f90"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-229": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[MNT001:e8c33d:1e7076] 技术债标记",
+      "anchor": "server/src/services/payments.ts:72",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:MNT001:e8c33d:1e7076"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-230": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[MNT001:e8c33d:7dac75] 技术债标记",
+      "anchor": "server/src/services/payments.ts:115",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:MNT001:e8c33d:7dac75"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-231": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:7a6a2c:86bf60] revokeOne 先将按钮 disabled 再 await api() 却无 try/catch；网络/超时异常时函数经 void revokeOne 抛出未处理 rejection，且恢复按钮 enabled 的分",
+      "anchor": "server/src/web/account/account.js:319",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:7a6a2c:86bf60"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-232": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:0eb9dc:85ba5d] 模块顶层直接 decodeURIComponent 解析路径末段且未包 try/catch；若访问路径含未编码的 % 等畸形转义序列，同步抛出 URIError 中断整个脚本执行，boot() 不再运行，收银台页无任何错",
+      "anchor": "server/src/web/cashier/cashier.js:10",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:0eb9dc:85ba5d"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-233": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:e2a1e8:12f86e] 门控卡点击刷新审核状态时，分支判断用的是当前 u.role，但提示文案分支用的是闭包捕获的初始 isDisabled；若待审批用户在页面停留期间被管理员封禁（或反向状态切换），会错误显示「尚未通过审核」而非「已停用」。因",
+      "anchor": "server/src/web/common.js:515",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:e2a1e8:12f86e"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-234": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:e2a1e8:aef682] renderNav 探测登录态的 api() 未包 try/catch（调用方 ai.js 顶层未 await 直接 renderNav('ai')）；断网或超时 reject 时导航用户区永久停留在加载中提示并触发未处",
+      "anchor": "server/src/web/common.js:576",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:e2a1e8:aef682"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-235": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:4e1dfa:70eece] outBtn.ok 只校验 `r.height <= 48` 漏掉触控下限 `r.height >= 24`，而 touchScanInPage 又跳过 height===0 的节点，使高度塌陷为 0 的退出按钮仍可通过",
+      "anchor": "tests/client/mobile-web-probe.mjs:385",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:4e1dfa:70eece"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-236": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:12ac8f:4ecd82] 扩展重定向链断言中的 `c.url.includes()` 未传参数，实际等价于搜索子串 \"undefined\"，恒不检查预期的内网/CANARY URL 片段，使该子条件形同虚设；调为 P3：仍有 calls.leng",
+      "anchor": "tests/probes/wp2-ssrf-probe.mjs:362",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:12ac8f:4ecd82"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.101Z",
+      "closed_at": "2026-12-28T08:50:17.101Z"
+    },
+    "A-237": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit correctness",
+      "title": "[L1:12ac8f:a11da4] 服务端 RedirectChain 断言中的 `c.includes()` 同样未传参数，实际判断 URL 是否包含字面量 \"undefined\"，不能证明内网末跳 URL 未被请求；调为 P3：仍有 calls.len",
+      "anchor": "tests/probes/wp2-ssrf-probe.mjs:479",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:12ac8f:a11da4"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.102Z",
+      "closed_at": "2026-12-28T08:50:17.102Z"
+    },
+    "A-238": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit testability",
+      "title": "[L1:9cc48e:e63c24] mockHs 监听（160 行）、bundleDir/TMP 临时目录创建（134/163 行）与 esbuild.build（166 行）均位于 181 行 try 之外；一旦 esbuild.build 或动态 im",
+      "anchor": "tests/probes/wp9-final-probe.mjs:163",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:L1:9cc48e:e63c24"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.102Z",
+      "closed_at": "2026-12-28T08:50:17.102Z"
+    },
+    "A-239": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:b1b4e3:fb714b] console.log 输出(确认是否应改为日志)",
+      "anchor": "tests/server-ts/s-server-mail-sync.test.ts:227",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:b1b4e3:fb714b"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.102Z",
+      "closed_at": "2026-12-28T08:50:17.102Z"
+    },
+    "A-240": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "code-audit maintainability",
+      "title": "[LOG001:b1b4e3:9762e0] console.log 输出(确认是否应改为日志)",
+      "anchor": "tests/server-ts/s-server-mail-sync.test.ts:344",
+      "sources": [
+        "S2CA",
+        "CODE-AUDIT-FIX2:LOG001:b1b4e3:9762e0"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.102Z",
+      "closed_at": "2026-12-28T08:50:17.102Z"
+    },
+    "U-201": {
+      "status": "closed",
+      "sev": "P2",
+      "cat": "UI/移动端触控热区",
+      "title": "AC-MOB-8 主题/语言等图标按钮 ≥40px 触控目标线达标（实测修复而非改判据）",
+      "anchor": "docs/验收标准-v4.16.md AC-MOB-8; css/",
+      "sources": [
+        "REMAINING-ITEMS:AC-MOB-8"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.174Z",
+      "closed_at": "2026-12-28T08:50:20.174Z"
+    },
+    "U-202": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "Web/内嵌视图样式钩子",
+      "title": "OBS-EMBED-CLS: /assistant?embed=1 加载时正确切换 body.embed class 使 CSS 内嵌规则生效",
+      "anchor": "server/src/web/assistant/ai.js; assistant.css",
+      "sources": [
+        "REMAINING-ITEMS:OBS-EMBED-CLS"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.174Z",
+      "closed_at": "2026-12-28T08:50:20.174Z"
+    },
+    "A-241": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "安全/多标签跨 Cookie 归属加固与验证",
+      "title": "RESID-MULTITAB-COOKIE: 共享 Cookie 多标签场景归属隔离验证与安全加固（ownerId 一致性校验/跨 Cookie 注入断言）",
+      "anchor": "server/src/routes/sync.ts; js/sw 推送与归属逻辑",
+      "sources": [
+        "REMAINING-ITEMS:RESID-MULTITAB-COOKIE"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.173Z",
+      "closed_at": "2026-12-28T08:50:20.173Z"
+    },
+    "A-242": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "测试运维/真实 Docker 构建与运行验收",
+      "title": "ENV-DOCKER-DAEMON: 在 GitHub Actions Ubuntu runner（具备真实 Docker daemon）执行 docker build / compose up，验证非 root USER node 写 /app/data、重启持久化与容器内 Chromium",
+      "anchor": "server/Dockerfile; server/docker-compose.yml",
+      "sources": [
+        "REMAINING-ITEMS:ENV-DOCKER-DAEMON"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-c.json",
+      "closed_by": "confirm-rem-c",
+      "updated_at": "2026-12-28T08:50:20.174Z",
+      "closed_at": "2026-12-28T08:50:20.174Z"
+    },
+    "P-201": {
+      "status": "closed",
+      "sev": "P3",
+      "cat": "文档/手册路径表述统一",
+      "title": "OBS-MANUAL-SHORTPATH: docs/使用说明.md:14 简写统一为「数据管理 → ☁ 云」与正文/FAQ 一致",
+      "anchor": "docs/使用说明.md:14",
+      "sources": [
+        "REMAINING-ITEMS:OBS-MANUAL-SHORTPATH"
+      ],
+      "batch": "BATCH-S-REMAIN",
+      "evidence": "docs/reviews/2026-12-28/remaining-closure/closure-seat-a.json",
+      "closed_by": "confirm-rem-a",
+      "updated_at": "2026-12-28T08:50:17.102Z",
+      "closed_at": "2026-12-28T08:50:17.102Z"
+    },
+    "A-301": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "右键「AI 总结此链接」误传宿主标签 tabId 导致总结当前页而非目标链接",
+      "anchor": "js/background.js:1504",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.898Z"
+    },
+    "A-302": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "稍后读入库误存归一化 URL（丢 hash、正则误删 from/ref 前缀正常参数）",
+      "anchor": "js/common.js:1202",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-303": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "同步合并异常回滚无归属/代次复核可覆盖并发新写入数据或切号后数据",
+      "anchor": "js/sync.js:221",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-304": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "WebDAV davMkcolDeep 裸 fetch 无超时且忽略非 2xx 状态码",
+      "anchor": "js/sync.js:272",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-305": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "账号同步归属写 OWNER_KEY 前缺少切号守卫复核（accountPull/accountPush）",
+      "anchor": "js/sync.js:602",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-306": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "Web 工作台跨清单 moveTab 未同步维护 urls 多值索引导致合并打开漏项/重复",
+      "anchor": "server/src/web/app/app.js:410",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-307": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "Web aiSummarize 跨 await 写旧对象引用，SSE 拉取替换 snap 后摘要丢失",
+      "anchor": "server/src/web/app/app.js:543",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-308": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "Web batchAiSummarize 在 await /models 后才设停止控制器导致双击并发与停止失效",
+      "anchor": "server/src/web/app/app.js:688",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-309": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "AI 助手 pullSessions 整体覆盖未避让 900ms 防抖未落盘修改导致界面消息丢失",
+      "anchor": "server/src/web/assistant/ai.js:230",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-310": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "注册改邮箱后重发/验证仍用固定旧 regEmail 导致收码与验码账号不一致",
+      "anchor": "server/src/web/login/login.js:266",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-311": {
+      "status": "fixed_pending_review",
+      "sev": "P2",
+      "cat": "code-audit L1 新发现",
+      "title": "web-s-journeys 清理无条件 taskkill 无平台分支与 error 监听致非 Windows 崩溃",
+      "anchor": "tests/client/web-s-journeys.mjs:453",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-312": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "权益卡 keydown 未判断 e.target 冒泡拦截内嵌子按钮 Enter/Space 默认动作",
+      "anchor": "js/account.js:98",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-313": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "renderedHtmlFromTab 用 base+通配符查标签未复核 URL 相等可能抓错前缀页",
+      "anchor": "js/background.js:1018",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-314": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "saveSettings 列表凭据回填坏信封不区分 patch 显式清空导致无法清除坏 Key",
+      "anchor": "js/common.js:624",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-315": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "设置页导出 createObjectURL 未 revokeObjectURL 反复导出滞留内存",
+      "anchor": "js/options.js:454",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-316": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "xcheck req 与 SSE 首帧读取无超时存在挂起不退出风险",
+      "anchor": "server/scripts/xcheck.mjs:58",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-317": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "legacy-v1 authError 用英文 err.message 覆盖中文 zhFallback",
+      "anchor": "server/src/routes/legacy-v1.ts:589",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-318": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "Web mergeRemote 只合墓碑表不合 remote.settings 其余键与 settingsKeyAt 致设置回退",
+      "anchor": "server/src/web/app/app.js:200",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-319": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "AI 助手 saveSoon 失败提示 will retry 但未重排重试定时器",
+      "anchor": "server/src/web/assistant/ai.js:215",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-320": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "N-104 测试未轮询等待 outbox 异步落盘即读文件易偶发 ENOENT",
+      "anchor": "tests/server-ts/s-server-mail-sync.test.ts:291",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    },
+    "A-321": {
+      "status": "fixed_pending_review",
+      "sev": "P3",
+      "cat": "code-audit L1 新发现",
+      "title": "s-ext-settings fake IndexedDB 升级触发条件恒真违背真实 IDB 契约",
+      "anchor": "tests/shared/s-ext-settings.test.mjs:78",
+      "sources": [
+        "CODE-AUDIT-REMAIN-L1"
+      ],
+      "batch": "BATCH-S-REMAIN-L1",
+      "evidence": "",
+      "closed_by": "",
+      "updated_at": "2026-12-28T09:14:59.925Z"
+    }
+  },
+  "transition_seq": 160,
+  "reviewed_transition_seq": 160,
+  "events_since_checkpoint": 0,
+  "last_checkpoint": {
+    "at": "2026-12-28T09:15:02.341Z",
+    "reason": "S-REMAIN CAND4 冻结提交前 checkpoint",
+    "transition_seq": 160
+  },
+  "journal_tip": {
+    "seq": 360,
+    "hash": "a9ad565161a1f31a3afb41dd6b1b51f0d1df795c46cba1b8be60d508cffa5ed2"
+  }
+}
