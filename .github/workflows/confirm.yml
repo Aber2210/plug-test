@@ -1,0 +1,49 @@
+name: cf21b-confirm
+concurrency:
+  group: cf21b-${{ github.ref }}
+  cancel-in-progress: true
+on:
+  push:
+    branches:
+      - "remain-confirm-21b*"
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+jobs:
+  sync-node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run independent sync probes
+        run: node tests/cf21b/run-sync.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf21b-node-results
+          path: cf21b-node-results.json
+          if-no-files-found: error
+  web-browser:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      MOOX_EDGE: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      MOOX_CHROME: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+      MOOX_HEADLESS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install playwright-core
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Run independent web app browser probes
+        run: node tests/cf21b/run-web.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cf21b-web-results
+          path: cf21b-web-results.json
+          if-no-files-found: error

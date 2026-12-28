@@ -1,0 +1,1 @@
+CREATE INDEX `idx_sync_snapshots_updated` ON `sync_snapshots` (`updated_at`);
