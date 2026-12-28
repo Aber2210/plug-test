@@ -1,0 +1,36 @@
+name: confirm-b
+on:
+  push:
+    branches:
+      - "remain-confirm-b*"
+env:
+  NO_PROXY: "127.0.0.1,localhost"
+jobs:
+  confirm-b:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      MOOX_EDGE: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+      MOOX_CHROME: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+      TPIR_CHROME: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+      MOOX_HEADLESS: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install playwright-core
+        run: npm install --prefix .e2e-tools --no-save --no-audit --no-fund playwright-core@1.65.1
+      - name: Run independent confirm-b probes
+        shell: bash
+        run: node tests/cf-b/run.mjs
+      - name: Print results JSON
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: cat cf-results.json
+      - name: Upload results artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cf-b-results
+          path: cf-results.json
+          if-no-files-found: warn
